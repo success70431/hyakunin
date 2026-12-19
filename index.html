@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>百人一首たび</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd561,#221c44);--ink:light-dark(#2a2350,#fdf3da);--pa:light-dark(#fff,#352d63);--soft:light-dark(#fff0c2,#453b7a);--red:#d93a2b;--redd:#a5271b;--sub:light-dark(#5b5280,#cfc6ee);--key:light-dark(#c92a1c,#ffb3a1);--ok:light-dark(#1f7a4c,#8fe0b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:900;line-height:1.25;text-wrap:balance}
+h2{font-size:26px}h3{font-size:20px}
+rt{font-size:.5em;font-weight:700}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #2f7fb8;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:auto;padding:16px max(16px,3vw) 56px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 22px;border:0;border-radius:99px;background:var(--pa);font-weight:700;box-shadow:0 4px 0 light-dark(#d9a62c,#15112e)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--redd);font-size:20px;min-height:58px;padding:8px 32px}
+.btn[aria-pressed=true]{background:#2a2350;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mid{justify-content:center}
+.panel{background:var(--pa);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.stack{display:grid;gap:18px}
+.small{font-size:14px;color:var(--sub)}
+header{display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw);max-width:1080px;margin:auto}
+header h1{font-size:24px;flex:1}
+header .btn{padding:8px 16px}
+.pic{display:block;width:100%;height:100%}
+/* ホーム */
+.hero{position:relative;height:clamp(330px,50vh,460px);background:light-dark(#ffd561,#4a3a78);overflow:hidden}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:clamp(38px,8vw,64px);line-height:1.05;color:light-dark(#2a2350,#fff)}
+.cast{position:absolute;bottom:34px;left:50%;translate:-50%;display:flex;gap:clamp(4px,2vw,24px)}
+.cast .ch{width:clamp(96px,17vw,150px)}
+.ch{display:block;animation:bob 3s ease-in-out infinite}.ch:nth-child(2){animation-delay:-1s}.ch:nth-child(3){animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.go{margin-top:-34px;position:relative;text-align:center}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.games button{border:0;border-radius:24px;padding:0 0 14px;color:#fff;overflow:hidden;text-align:center;font-weight:900;font-size:20px;line-height:1.3}
+.games span{display:block;font-size:14px;font-weight:500;padding:4px 10px 0}
+.games .ch,.games .art{height:104px;width:100%;margin:12px 0 8px;display:flex;justify-content:center;align-items:center}
+@media(max-width:760px){.games{grid-template-columns:1fr 1fr}}
+.today{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.today>div{padding:clamp(16px,3vw,28px)}
+@media(max-width:600px){.today{grid-template-columns:1fr}.today .pic{height:170px}}
+.bar{height:18px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:9px}
+/* 歌 */
+.uta{writing-mode:vertical-rl;font:600 clamp(20px,4.6vw,27px)/2 "Klee One","YuKyokasho","Hiragino Mincho ProN",serif;display:flex;flex-direction:column;margin:auto;width:max-content;max-width:100%}
+.uta p:nth-child(2){padding-top:.7em}.uta p:nth-child(3){padding-top:1.4em}.uta p:nth-child(5){padding-top:.7em}
+.uta p:nth-child(4){margin-right:.2em}
+.uta.hide p:nth-child(n+4){visibility:hidden}
+.k{color:var(--key);font-weight:600;background:linear-gradient(var(--soft),var(--soft))}
+.yoko{font:600 clamp(19px,4.4vw,25px)/2 "Klee One","YuKyokasho",serif}.yoko span{display:inline-block;margin-right:.6em}
+.kan{font-family:"Klee One",serif;font-size:17px}
+.card{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.card>.pw{min-height:200px}.card>.tx{padding:20px;display:grid;gap:12px;align-content:center}
+.card>.mean{grid-column:1/-1;padding:18px clamp(16px,3vw,28px);background:var(--soft);display:grid;gap:8px}
+@media(max-width:640px){.card{grid-template-columns:1fr}.card>.pw{height:170px;min-height:0}}
+/* 旅の地図 */
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 14px;background:#7fae5c;border-radius:28px;padding:26px 16px;position:relative}
+.map button{position:relative;border:0;background:#fff;color:#2a2350;border-radius:20px;padding:0 0 8px;font-weight:900;font-size:16px;line-height:1.3;box-shadow:0 5px 0 #4e8a50}
+.map .pic{height:74px;border-radius:20px 20px 0 0;margin-bottom:6px}
+.map button::before{content:"";position:absolute;z-index:-1;right:100%;top:42%;width:40px;border-top:10px dotted #fff0c2}
+.map{z-index:0}.map button:nth-child(5n+1)::before{right:auto;left:40%;top:-30px;width:0;height:36px;border:0;border-left:10px dotted #fff0c2}.map button:first-child::before{display:none}
+.map .now{outline:6px solid var(--red)}
+.map .now::after{content:"つぎはここ";position:absolute;top:-16px;left:50%;translate:-50%;background:var(--red);color:#fff;border-radius:99px;padding:1px 10px;font-size:13px;white-space:nowrap}
+@media(max-width:640px){.map{grid-template-columns:repeat(3,1fr)}.map button:nth-child(5n+1)::before{right:100%;left:auto;top:42%;width:40px;height:0;border:0;border-top:10px dotted #fff0c2}.map button:nth-child(3n+1)::before{right:auto;left:40%;top:-30px;width:0;height:36px;border:0;border-left:10px dotted #fff0c2}}
+.st{display:flex;justify-content:center;gap:2px}.st svg{width:20px}
+/* クイズ */
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.dots i{width:18px;height:18px;border-radius:50%;background:var(--pa)}.dots .o{background:#2f9e63}.dots .x{background:var(--red);border-radius:5px}.dots .c{outline:3px solid var(--ink)}
+.q{text-align:center;display:grid;gap:14px;justify-items:center}
+.q .pw{width:min(100%,360px);height:170px;border-radius:18px;overflow:hidden}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{border:4px solid transparent;border-radius:20px;background:var(--pa);min-height:64px;padding:10px 16px;font:600 clamp(18px,4vw,22px)/1.7 "Klee One","YuKyokasho",serif;box-shadow:0 4px 0 light-dark(#d9a62c,#15112e)}
+.good{border-color:#2f9e63!important;background:light-dark(#dff5e6,#1f5a40)!important}.bad{border-color:var(--red)!important;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.blank{display:inline-block;border:3px dashed var(--key);border-radius:10px;min-width:6em;text-align:center;line-height:1.5}
+.say{display:flex;gap:14px;align-items:center}.say .ch{width:84px;flex:none}.say>div{background:var(--pa);border-radius:20px;padding:14px 18px;flex:1}
+/* 取り札 */
+.fudas{display:grid;gap:clamp(6px,1.4vw,14px);grid-template-columns:repeat(var(--c,4),1fr)}
+.fuda{border:0;padding:0;background:none;display:block;width:100%;border-radius:7px;transition:transform .25s,opacity .25s}
+.fuda>div{container-type:inline-size;aspect-ratio:52/70;background:#fffdf4;border-radius:7px;box-shadow:inset 0 0 0 5px var(--fc,#1f6b4a),0 4px 0 color-mix(in srgb,var(--fc,#1f6b4a) 60%,#000);display:grid;place-items:center;color:#1d1830}
+.fuda b{writing-mode:vertical-rl;font:600 21cqw/1.28 "Klee One","YuKyokasho",serif;white-space:pre;text-align:left}
+.fuda.gone{opacity:0;transform:translateY(-60px) rotate(20deg);pointer-events:none}
+.fuda.dim{opacity:.25}.fuda.hit>div{background:#ffe38c}.fuda.bad{animation:shake .3s}.fuda.bad>div{box-shadow:inset 0 0 0 5px var(--red)}
+.tatami{background:repeating-linear-gradient(90deg,#c9ca86 0 3px,#bfc07a 3px 6px);border:solid #28523f;border-width:14px 0;padding:14px clamp(8px,2vw,20px);border-radius:8px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.score>div{display:flex;align-items:center;gap:10px;font-weight:900}.score>div:last-child{justify-content:flex-end;text-align:right}
+.score .ch{width:60px}.score b{font-size:34px;line-height:1;display:block}
+.read{min-height:148px;display:grid;align-content:center;gap:4px;text-align:center}
+.read .u{visibility:hidden}.read .u.on{visibility:visible}
+.call{font-weight:900;font-size:20px;min-height:32px}
+.pickch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pickch label,.seg label{position:relative;cursor:pointer;border-radius:18px;background:var(--soft);padding:10px 6px;text-align:center;font-weight:700;line-height:1.35;border:4px solid transparent}
+.pickch label:has(:checked),.seg label:has(:checked){border-color:var(--red)}
+.pickch label:has(:focus-visible),.seg label:has(:focus-visible){outline:4px solid #2f7fb8}
+.pickch input,.seg input{position:absolute;opacity:0}
+.pickch .ch{height:84px;margin:0 auto 6px;max-width:100%}
+@media(max-width:560px){.pickch{grid-template-columns:1fr 1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:10px}.seg label{padding:8px 18px;min-height:48px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:900;padding:0 0 8px}
+select,input[type=search],input[type=text],textarea{min-height:48px;border-radius:14px;border:3px solid var(--sub);background:var(--pa);padding:6px 12px;max-width:100%}
+/* 決まり字 */
+.big{font:600 clamp(52px,14vw,96px)/1.2 "Klee One",serif;text-align:center}
+.clock{height:16px;border-radius:8px;background:var(--pa);overflow:hidden}.clock i{display:block;height:100%;width:100%;background:var(--red)}
+/* 坊主めくり */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trio>div{background:var(--pa);border-radius:20px;text-align:center;padding:10px 4px;font-weight:700;border:4px solid transparent}.trio .on{border-color:var(--red)}.trio .ch{height:84px;margin:auto;max-width:100%}.trio b{font-size:30px;line-height:1.1;display:block}
+.table{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px;align-items:center;justify-items:center;text-align:center;font-weight:700}
+.deck{border:0;width:min(100%,130px);aspect-ratio:52/73;border-radius:10px;background:var(--fc,#1f6b4a);color:#fff;font-weight:900;box-shadow:inset 0 0 0 6px #ffffff40,5px 6px 0 color-mix(in srgb,var(--fc,#1f6b4a) 60%,#000);padding:4px}
+.yomi{width:min(100%,220px);aspect-ratio:52/73;border-radius:10px;background:#fffdf4;color:#1d1830;box-shadow:inset 0 0 0 5px #d8a94e;padding:14px 10px;display:grid;align-content:space-between;justify-items:center;font-size:14px;line-height:1.4}
+.yomi .ch{height:54cqw;max-height:130px}.yomi.pop{animation:pop .3s}@keyframes pop{from{transform:scale(.7) rotate(-8deg)}}
+/* ずかん */
+.zu{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.zu button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;border:0;border-radius:18px;background:var(--pa);padding:0 0 10px;text-align:left;overflow:hidden;font-size:14px;line-height:1.4;content-visibility:auto;contain-intrinsic-size:148px 176px}
+.zu .pic{height:92px;flex:none;margin-bottom:6px}.zu span{display:block;padding:0 10px}.zu .t{font:600 16px/1.4 "Klee One",serif}
+.zu .l0 .pic{filter:grayscale(1) opacity(.45)}.zu .l3{box-shadow:inset 0 0 0 5px #f2a900}.zu .l3 .pic{box-shadow:0 0 0 5px #f2a900}
+dialog{border:0;padding:0;border-radius:24px;max-width:820px;width:calc(100% - 24px);color:var(--ink);background:var(--pa)}dialog::backdrop{background:#1a1433b0}dialog .row{padding:14px}
+.cell{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}.cell i{aspect-ratio:1;border-radius:4px;background:var(--soft)}.cell .l1{background:#f5a08f}.cell .l3{background:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.figs b{display:block;font-size:40px;line-height:1.1}@media(max-width:560px){.figs{grid-template-columns:1fr 1fr}}
+.list{display:grid;gap:8px}.list button{border:0;border-radius:14px;background:var(--soft);padding:10px 14px;text-align:left;font-family:"Klee One",serif;min-height:48px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:36px;background:#3d7442}
+.score span{white-space:nowrap}.fudas{max-width:calc(var(--c,4)*140px);margin:auto}
+@media(max-width:600px){.score{padding:8px 12px}.score .ch{width:46px}.read{padding:10px 12px;min-height:200px}#a-f{--c:2!important}.call{font-size:17px}}
+.xp{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}.xp b{font-size:20px}.xp .bar i,.tros .bar i{background:#f2a900}.xp .bar{box-shadow:inset 0 0 0 2px #f2a90066}
+.me,.gain{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.me .ch{width:96px}.gain .ch{width:64px}.gain{padding:14px 20px}.gain b{font-size:19px}
+.plus{color:var(--ok);font-weight:900;white-space:nowrap}
+.picks{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.picks button{border:4px solid transparent;border-radius:18px;background:var(--soft);padding:10px 4px;font-weight:700;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:6px}.picks [aria-pressed=true]{border-color:var(--red)}.picks button:disabled{cursor:default}.picks .ch{height:84px;max-width:100%}.picks :disabled .ch{filter:brightness(0);opacity:.3;animation:none}
+.chip{display:block;width:44px;height:60px;border-radius:7px;box-shadow:inset 0 0 0 4px #ffffff60}
+.tros{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 14px}.tros>div{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;line-height:1.4}.cup{width:88px}.tros .bar{width:80%;height:10px;margin-top:auto}
+.gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.gifts>div{width:130px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;line-height:1.4}.gifts .ch{height:96px}
+#cel{max-width:520px;overflow-x:hidden}#cel .q>.ch{height:120px}#cel .gifts>div{width:138px}#cel .cup{width:76px}#cel .row{position:sticky;bottom:12px;padding:0}.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}.petals i{position:absolute;top:-20px;width:14px;height:10px;border-radius:80% 10%;animation:fall 5s linear infinite}@keyframes fall{to{transform:translate(40px,620px) rotate(540deg)}}
+#cel .panel{position:relative;background:none}
+@media(max-width:600px){.picks{grid-template-columns:repeat(3,1fr)}.tros{grid-template-columns:1fr 1fr}.me .ch{width:72px}.me{gap:12px}}
+@media(prefers-reduced-motion:reduce){.petals{display:none}}
+p,.games span{word-break:auto-phrase}#how{font-weight:900;font-size:20px;min-width:48px}.soft{background:var(--soft)}.ch{overflow:visible}
+#bonus{position:sticky;top:8px;z-index:5;width:max-content;max-width:calc(100% - 24px);margin:0 auto 4px;padding:6px 20px;border-radius:20px;background:#b92c20;color:#fff;text-align:center;line-height:1.4;box-shadow:0 4px 0 #7c1b12}#bonus span{margin-left:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:18px}.two .me{align-content:center}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.xp .pink i{background:#e0628a}.xp .pink{box-shadow:inset 0 0 0 2px #e0628a66}
+.big-me .ch{width:clamp(110px,24vw,190px)!important;margin:8px 14px}
+.die{display:block;width:100%}.die.mini{width:72px}.gain .die.mini{width:56px}
+.dicebox{height:270px;display:grid;place-items:center;overflow:hidden}#s-stage{position:relative;width:130px;height:170px;perspective:700px;display:grid;place-items:center}.cup2{position:absolute;width:120px;z-index:1}.cup2.shake{animation:cup .18s 5 alternate}.cup2.out{transform:translate(150px,-30px) rotate(112deg);opacity:0;transition:transform .7s,opacity .5s .5s}@keyframes cup{from{transform:rotate(-13deg) translateY(4px)}to{transform:rotate(13deg) translateY(-8px)}}
+.cube{position:relative;width:104px;height:104px;transform-style:preserve-3d;transform:rotateX(0) rotateY(0);transition:transform 1.6s cubic-bezier(.15,.7,.3,1)}.cube>div{position:absolute;inset:0;background:#f6e2b0;border-radius:18px}.f1{transform:translateZ(51px)}.f6{transform:rotateY(180deg) translateZ(51px)}.f2{transform:rotateX(90deg) translateZ(51px)}.f5{transform:rotateX(-90deg) translateZ(51px)}.f3{transform:rotateY(90deg) translateZ(51px)}.f4{transform:rotateY(-90deg) translateZ(51px)}
+.bons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bons>div{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:var(--soft);border:4px solid transparent;border-radius:18px;padding:10px;font-size:15px;line-height:1.5}.bons .on{border-color:var(--red)}@media(max-width:820px){.bons{grid-template-columns:1fr 1fr}}@media(max-width:560px){.bons{grid-template-columns:1fr}.bons>div{padding:6px 10px}}
+#help{max-width:600px}#help .row{position:sticky;bottom:8px;padding:0}.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}.steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}.steps li::before{content:counter(s);position:absolute;left:-6px;top:-4px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center;z-index:1}.steps p b:first-child{display:block}.sa{height:92px;border-radius:18px;background:var(--soft);display:grid;place-items:center;overflow:hidden}.sa .ch{height:78px;animation:none}.sa .fuda{width:50px}.sa .die{width:60px}.num{font-size:27px;font-weight:900;color:var(--key)}.tip{background:var(--soft);border-radius:16px;padding:10px 16px}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,200px));justify-content:center;gap:18px}.players button{border:0;border-radius:26px;background:var(--pa);padding:18px 10px;display:grid;gap:6px;justify-items:center;font-size:19px;box-shadow:0 5px 0 light-dark(#d9a62c,#15112e);overflow-wrap:anywhere}.players .ch{height:120px;max-width:100%}
+.q input[type=text]{font-size:24px;text-align:center;width:min(100%,300px);min-height:58px}textarea{width:100%;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){header{gap:8px;padding:10px 12px}header h1{font-size:18px}header .btn{padding:8px 10px}#how{min-width:44px}.two .me{grid-template-columns:72px 1fr}.steps li{grid-template-columns:78px 1fr;gap:12px}.sa{height:80px}.sa .ch{height:68px}.big-me{grid-template-columns:1fr!important;justify-items:center}.big-me .stack{width:100%}#bonus span{margin:0;display:block}}
+#old{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;background:#1f6b4a;color:#fff;padding:10px 16px;text-align:center}#old a{color:#2a2350;background:#fff;text-decoration:none}
+.prize{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;background:light-dark(#ffe38c,#6a4a12);border-radius:24px;padding:16px;font-size:19px}
+.btn{transition:opacity .25s}.hold .btn{opacity:.45}
+</style></head><body>
+<div id="old" role="status" hidden><b>ゲームが新しくなったよ！</b><span>開き直すと、続きから遊べるよ。</span><a class="btn" target="_top">開き直す</a></div>
+<header id="top" hidden><button class="btn" id="back">もどる</button><h1 id="ttl"></h1><button class="btn" id="how" aria-label="やり方を見る" hidden>？</button><button class="btn" id="snd"></button></header>
+<div id="bonus" hidden></div>
+<main id="app"></main>
+<dialog id="dlg" aria-label="歌のくわしい説明"></dialog>
+<dialog id="help" aria-labelledby="help-t"></dialog>
+<dialog id="cel" aria-label="お祝い"></dialog>
+<noscript>このゲームはJavaScriptを使います。</noscript>
+<script>
+// 百人一首データ（1行＝1首、上から1番〜100番）
+// 上の句|下の句|上の句かな|下の句かな|作者|作者かな|部立て|絵|やさしい意味
+// かな：「ほ^お」は「ほ」と書いて「お」と読む。「{けふ:きょう}」は「けふ」と書いて「きょう」と読む。
+// 絵：はじめの1文字が空（d昼 n夜 e夕 m朝 w冬）、つづけて絵の部品
+const POEMS = `
+秋の田の かりほの庵の 苫をあらみ|わが衣手は 露にぬれつつ|あきのたの かりほのいほ^おの とまをあらみ|わがころもでは つゆにぬれつつ|天智天皇|てんじてんのう|秋|n hut grass dew|田んぼの小屋は屋根のあみ目があらいので、番をしているわたしの そでは 夜つゆにぬれてばかりだ。
+春過ぎて 夏来にけらし 白妙の|衣ほすてふ 天の香具山|はるすぎて なつきにけらし しろたへ^えの|ころもほす{てふ:ちょう} あまのかぐやま|持統天皇|じとうてんのう|夏|d hill robe|春がすぎて、もう夏が来たらしい。天の香具山に、まっ白な着物がほしてあるよ。
+あしびきの 山鳥の尾の しだり尾の|ながながし夜を ひとりかも寝む|あしびきの やまどりのを^おの しだりを^おの|ながながしよを ひとりかもねむ^ん|柿本人麻呂|かきのもとのひとまろ|恋|n hill pheasant|山鳥の長くたれた尾のように長い長い秋の夜を、ひとりぼっちでねるのかなあ。
+田子の浦に うち出でてみれば 白妙の|富士の高嶺に 雪は降りつつ|たごのうらに うちいでてみれば しろたへ^えの|ふじのたかねに ゆきはふりつつ|山部赤人|やまべのあかひと|冬|w fuji sea snow|田子の浦に出てながめると、まっ白な富士山の高いところに、今も雪がふっているよ。
+奥山に 紅葉踏みわけ 鳴く鹿の|声聞く時ぞ 秋は悲しき|おくやまに もみぢふみわけ なくしかの|こゑ^えきくときぞ あきはかなしき|猿丸大夫|さるまるだゆう|秋|e hill deer momiji|山のおくで、もみじをふんで歩くシカの鳴き声を聞くと、秋はさびしいなあと感じる。
+かささぎの 渡せる橋に おく霜の|白きを見れば 夜ぞふけにける|かささぎの わたせるはしに おくしもの|しろきをみれば よぞふけにける|中納言家持|ちゅうなごんやかもち|冬|n star bridge bird|天の川にかかるという かささぎの橋。そこにおりた しものような白さを見ると、夜もすっかりふけたなあ。
+天の原 ふりさけ見れば 春日なる|三笠の山に 出でし月かも|あまのはら ふりさけみれば かすがなる|みかさのやまに いでしつきかも|安倍仲麿|あべのなかまろ|旅|n moon hill|外国で広い空を見上げると月が出ている。ふるさとの三笠山に出ていた、あの月と同じ月なんだなあ。
+わが庵は 都のたつみ しかぞすむ|世をうぢ山と 人はいふなり|わがいほ^おは みやこのたつみ しかぞすむ|よをうぢやまと ひとはいふ^うなり|喜撰法師|きせんほうし|雑|d hill hut|わたしの家は都の東南にあって、こうしてのんびりくらしている。でも人は、世の中がいやで にげた「うじ山」だと言うんだって。
+花の色は うつりにけりな いたづらに|わが身世にふる ながめせしまに|はなのいろは うつりにけりな いたづらに|わがみよにふる ながめせしまに|小野小町|おののこまち|春|d sakura rain|さくらの色は、長雨の間にあせてしまった。わたしが物思いをしている間に、わたしの美しさも。
+これやこの 行くも帰るも 別れては|知るも知らぬも 逢坂の関|これやこの ゆくもかへ^えるも わかれては|しるもしらぬも {あふ:おう}さかのせき|蝉丸|せみまる|雑|d hill gate|これがあの有名な逢坂の関か。行く人も帰る人も、知っている人も知らない人も、ここで別れ、また会うんだね。
+わたの原 八十島かけて 漕ぎ出でぬと|人には告げよ 海人の釣舟|わたのはら やそしまかけて こぎいでぬと|ひとにはつげよ あまのつりぶね|参議篁|さんぎたかむら|旅|d isle sea boat|広い海へ、たくさんの島をめざして こぎ出したと、都のあの人に伝えておくれ、つり舟さん。
+天つ風 雲のかよひ路 吹きとぢよ|をとめの姿 しばしとどめむ|あまつかぜ くものかよひ^いぢ ふきとぢよ|を^おとめのすがた しばしとどめむ^ん|僧正遍昭|そうじょうへんじょう|雑|d cloud wind robe|空の風よ、雲の中の通り道をふさいでおくれ。天女のようにまう むすめたちを、もう少し見ていたいから。
+筑波嶺の 峰より落つる みなの川|恋ぞつもりて 淵となりぬる|つくばねの みねよりおつる みなのがは^わ|こひ^いぞつもりて ふちとなりぬる|陽成院|ようぜいいん|恋|d hill river heart|筑波山から落ちる小さな流れが深い川になるように、わたしの恋もつもって深くなったよ。
+陸奥の しのぶもぢずり 誰ゆゑに|乱れそめにし われならなくに|みちのくの しのぶもぢずり たれゆゑ^えに|みだれそめにし われならなくに|河原左大臣|かわらのさだいじん|恋|d robe grass|東北の「しのぶずり」の布のもようのように、心がみだれているのはだれのせい？ あなたのせいですよ。
+君がため 春の野に出でて 若菜つむ|わが衣手に 雪は降りつつ|きみがため はるののにいでて わかなつむ|わがころもでに ゆきはふりつつ|光孝天皇|こうこうてんのう|春|w grass snow|あなたにあげようと、春の野原で わかなをつんでいたら、そでに雪がふりかかってきたよ。
+立ち別れ いなばの山の 峰に生ふる|まつとし聞かば 今帰り来む|たちわかれ いなばのやまの みねにお{ふ:う}る|まつとしきかば いまかへ^えりこむ^ん|中納言行平|ちゅうなごんゆきひら|別|d hill pine|お別れして いなばの国へ行くけれど、山の「松」のように「待つ」と聞いたら、すぐに帰ってくるよ。
+ちはやぶる 神代も聞かず 竜田川|からくれなゐに 水くくるとは|ちはやぶる かみよもきかず たつたがは^わ|からくれなゐ^いに みづくくるとは|在原業平朝臣|ありわらのなりひらあそん|秋|d river momiji|ふしぎなことが多い神様の時代でも聞いたことがない。竜田川の水が、もみじでまっ赤にそめられるなんて。
+住の江の 岸に寄る波 よるさへや|夢の通ひ路 人目よくらむ|すみのえの きしによるなみ よるさへ^えや|ゆめのかよひ^いぢ ひとめよくらむ^ん|藤原敏行朝臣|ふじわらのとしゆきあそん|恋|n moon pine sea|岸によせる波の「よる」ではないが、夜のゆめの中でまで、あなたは人目をさけて会ってくれないの？
+難波潟 短き蘆の ふしの間も|逢はでこの世を 過ぐしてよとや|なには^わがた みじかきあしの ふしのまも|あは^わでこのよを すぐしてよとや|伊勢|いせ|恋|e sea grass|アシのふしとふしの間のような、ほんの短い時間も会わずに、一生をすごせと言うのですか。
+わびぬれば 今はた同じ 難波なる|みをつくしても 逢はむとぞ思ふ|わびぬれば いまはたおなじ なには^わなる|みを^おつくしても あは^わむ^んとぞおもふ^う|元良親王|もとよししんのう|恋|e sea pole heart|こんなに苦しいのなら、もうどうなっても同じこと。この身がほろびても、あなたに会いたい。
+今来むと 言ひしばかりに 長月の|有明の月を 待ち出でつるかな|いまこむ^んと いひ^いしばかりに ながつきの|ありあけのつきを まちいでつるかな|素性法師|そせいほうし|恋|m moon hut|「すぐ行くよ」とあなたが言うから待っていたのに、とうとう明け方の月が出てしまいましたよ。
+吹くからに 秋の草木の しをるれば|むべ山風を 嵐といふらむ|ふくからに あきのくさきの しを^おるれば|むべやまかぜを あらしといふ^うらむ^ん|文屋康秀|ふんやのやすひで|秋|e hill wind grass|山風がふくと、秋の草木がしおれる。なるほど、「山」と「風」で「嵐（あらし）」と書くわけだ。
+月見れば 千々に物こそ 悲しけれ|わが身ひとつの 秋にはあらねど|つきみれば ちぢにものこそ かなしけれ|わがみひとつの あきにはあらねど|大江千里|おおえのちさと|秋|n moon grass|月を見ると、あれこれと悲しい気持ちになる。わたし一人だけに来た秋ではないのだけれど。
+このたびは 幣もとりあへず 手向山|紅葉の錦 神のまにまに|このたびは ぬさもとりあへ^えず たむけやま|もみぢのにしき かみのまにまに|菅家|かんけ|旅|d hill momiji|急な旅で、神様へのおそなえも用意できませんでした。かわりに、この美しい もみじを受け取ってください。
+名にし負はば 逢坂山の さねかづら|人に知られで くるよしもがな|なにしおは^わば {あふ:おう}さかやまの さねかづら|ひとにしられで くるよしもがな|三条右大臣|さんじょうのうだいじん|恋|d hill vine heart|「会う」という名前の逢坂山のつる草よ。そのつるをたぐるように、こっそり会いに行く方法があればなあ。
+小倉山 峰のもみぢ葉 心あらば|今ひとたびの みゆき待たなむ|を^おぐらやま みねのもみぢば こころあらば|いまひとたびの みゆきまたなむ^ん|貞信公|ていしんこう|雑|d hill momiji|小倉山のもみじよ、もし心があるなら、天皇がいらっしゃる日まで ちらずに待っていておくれ。
+みかの原 わきて流るる いづみ川|いつ見きとてか 恋しかるらむ|みかのはら わきてながるる いづみがは^わ|いつみきとてか こひ^いしかるらむ^ん|中納言兼輔|ちゅうなごんかねすけ|恋|d river heart|わき出て流れる いずみ川。その「いつ見」たのかも分からないのに、どうしてこんなに恋しいのだろう。
+山里は 冬ぞさびしさ まさりける|人目も草も かれぬと思へば|やまざとは ふゆぞさびしさ まさりける|ひとめもくさも かれぬとおもへ^えば|源宗于朝臣|みなもとのむねゆきあそん|冬|w hill hut|山里は、冬がいちばんさびしい。人も来なくなるし、草もかれてしまうから。
+心あてに 折らばや折らむ 初霜の|置きまどはせる 白菊の花|こころあてに を^おらばやを^おらむ^ん はつしもの|おきまどは^わせる しらぎくのはな|凡河内躬恒|おおしこうちのみつね|秋|m kiku dew|おるなら、かんでおってみようか。はつしもがおりて、どれが白ぎくか分からなくなっているよ。
+有明の つれなく見えし 別れより|暁ばかり 憂きものはなし|ありあけの つれなくみえし わかれより|あかつきばかり うきものはなし|壬生忠岑|みぶのただみね|恋|m moon hill|つめたく別れたあの朝、空には月がそしらぬ顔で残っていた。それから夜明け前ほど つらいものはない。
+朝ぼらけ 有明の月と 見るまでに|吉野の里に 降れる白雪|あさぼらけ ありあけのつきと みるまでに|よしののさとに ふれるしらゆき|坂上是則|さかのうえのこれのり|冬|m hill hut snow|夜が明けるころ、月の光かと思うほど明るい。見ると、吉野の里にまっ白な雪がつもっていた。
+山川に 風のかけたる しがらみは|流れもあへぬ 紅葉なりけり|やまがは^わに かぜのかけたる しがらみは|ながれもあへ^えぬ もみぢなりけり|春道列樹|はるみちのつらき|秋|d hill river momiji|山の川に、風がかけた「さく」がある。それは、流れきれずにたまった もみじだったよ。
+ひさかたの 光のどけき 春の日に|しづ心なく 花の散るらむ|ひさかたの ひかりのどけき はるのひに|しづごころなく はなのちるらむ^ん|紀友則|きのとものり|春|d sun sakura|日の光がのどかな春の日に、どうしてさくらの花は、落ち着きなく ちってしまうのだろう。
+誰をかも 知る人にせむ 高砂の|松も昔の 友ならなくに|たれをかも しるひとにせむ^ん たかさごの|まつもむかしの ともならなくに|藤原興風|ふじわらのおきかぜ|雑|e pine hill|年をとって、昔の友だちはもういない。だれを友にしよう。長生きの高砂の松も、昔からの友ではないし。
+人はいさ 心も知らず ふるさとは|花ぞ昔の 香ににほひける|ひとはいさ こころもしらず ふるさとは|はなぞむかしの かににほひ^いける|紀貫之|きのつらゆき|春|d hut ume|あなたの心は、さあどうでしょう。でも、なつかしいこの里の梅の花は、昔と同じようにいいかおりですよ。
+夏の夜は まだ宵ながら 明けぬるを|雲のいづこに 月宿るらむ|なつのよは まだよひ^いながら あけぬるを|くものいづこに つきやどるらむ^ん|清原深養父|きよはらのふかやぶ|夏|n moon cloud|夏の夜は短くて、まだ夜のはじめと思ううちに明けてしまった。月は雲のどこで休んでいるのかな。
+白露に 風の吹きしく 秋の野は|つらぬきとめぬ 玉ぞ散りける|しらつゆに かぜのふきしく あきののは|つらぬきとめぬ たまぞちりける|文屋朝康|ふんやのあさやす|秋|d wind grass dew|風がふく秋の野原。草のつゆが、糸を通していない しんじゅのように、きらきらと とびちっているよ。
+忘らるる 身をば思はず 誓ひてし|人の命の 惜しくもあるかな|わすらるる みをばおもは^わず ちかひ^いてし|ひとのいのちの を^おしくもあるかな|右近|うこん|恋|e heart tear|わすれられる わたしのことはいいの。でも、神様にちかったのに やぶったあなたの命が心配です。
+浅茅生の 小野の篠原 しのぶれど|あまりてなどか 人の恋しき|あさぢふ^うの を^おののしのはら しのぶれど|あまりてなどか ひとのこひ^いしき|参議等|さんぎひとし|恋|e grass heart|野原の「しの」のように、しのんで がまんしているのに、どうしてこんなに あなたが恋しいのだろう。
+忍ぶれど 色に出でにけり わが恋は|物や思ふと 人の問ふまで|しのぶれど いろにいでにけり わがこひ^いは|ものやおもふ^うと ひとのとふ^うまで|平兼盛|たいらのかねもり|恋|d cloud heart|かくしていたのに、わたしの恋は顔に出てしまった。「なやみごとでもあるの？」と人に聞かれるほどに。
+恋すてふ わが名はまだき 立ちにけり|人知れずこそ 思ひそめしか|こひ^いす{てふ:ちょう} わがなはまだき たちにけり|ひとしれずこそ おもひ^いそめしか|壬生忠見|みぶのただみ|恋|d wind heart|恋をしているという うわさが、もう広まってしまった。だれにも知られないように思いはじめたばかりなのに。
+契りきな かたみに袖を しぼりつつ|末の松山 波越さじとは|ちぎりきな かたみにそでを しぼりつつ|すゑ^えのまつやま なみこさじとは|清原元輔|きよはらのもとすけ|恋|e pine sea tear|なみだのそでをしぼりながら約束したよね。波が末の松山をこえないように、心は決してかわらないと。
+逢ひ見ての 後の心に くらぶれば|昔は物を 思はざりけり|あひ^いみての のちのこころに くらぶれば|むかしはものを おもは^わざりけり|権中納言敦忠|ごんちゅうなごんあつただ|恋|n moon heart|あなたに会ったあとの苦しい気持ちにくらべれば、会う前のなやみなんて、ないのと同じだったよ。
+逢ふことの 絶えてしなくは なかなかに|人をも身をも 恨みざらまし|{あふ:おう}ことの たえてしなくは なかなかに|ひとをもみをも うらみざらまし|中納言朝忠|ちゅうなごんあさただ|恋|e cloud tear|もし一度も会うことがなかったら、あなたのことも自分のことも、うらんだりしなかったのになあ。
+あはれとも いふべき人は 思ほえで|身のいたづらに なりぬべきかな|あは^われとも いふ^うべきひとは おもほ^おえで|みのいたづらに なりぬべきかな|謙徳公|けんとくこう|恋|n hut tear|「かわいそうに」と言ってくれそうな人も思いうかばない。わたしはこのまま むなしく死んでしまいそうだ。
+由良の門を 渡る舟人 かぢを絶え|ゆくへも知らぬ 恋の道かな|ゆらのとを わたるふなびと かぢをたえ|ゆくへ^えもしらぬ こひ^いのみちかな|曽禰好忠|そねのよしただ|恋|d sea boat heart|舟をこぐ道具をなくした船乗りのように、わたしの恋も、これからどこへ行くのか分からないよ。
+八重葎 しげれる宿の さびしきに|人こそ見えね 秋は来にけり|やへ^えむぐら しげれるやどの さびしきに|ひとこそみえね あきはきにけり|恵慶法師|えぎょうほうし|秋|e hut vine|つる草がしげった さびしい家。だれもたずねて来ないけれど、秋だけはちゃんとやって来たんだね。
+風をいたみ 岩うつ波の おのれのみ|くだけて物を 思ふころかな|かぜをいたみ いは^わうつなみの おのれのみ|くだけてものを おもふ^うころかな|源重之|みなもとのしげゆき|恋|d rock sea wind|強い風で岩にぶつかる波は、自分だけがくだけちる。わたしも、かたおもいで心がくだけそうだ。
+御垣守 衛士のたく火の 夜は燃え|昼は消えつつ 物をこそ思へ|みかきもり ゑ^えじのたくひの よるはもえ|ひるはきえつつ ものをこそおもへ^え|大中臣能宣朝臣|おおなかとみのよしのぶあそん|恋|n gate fire|門を守る人のたき火のように、わたしの恋も夜はもえあがり、昼は消えるように しずんでいるよ。
+君がため 惜しからざりし 命さへ|長くもがなと 思ひけるかな|きみがため を^おしからざりし いのちさへ^え|ながくもがなと おもひ^いけるかな|藤原義孝|ふじわらのよしたか|恋|m sun heart|あなたのためなら おしくないと思っていた命。でも会えた今は、長く生きたいと思うようになったよ。
+かくとだに えやはいぶきの さしも草|さしも知らじな 燃ゆる思ひを|かくとだに えやは^わいぶきの さしもぐさ|さしもしらじな もゆるおもひ^いを|藤原実方朝臣|ふじわらのさねかたあそん|恋|e hill grass fire|こんなに好きだと言えないから、あなたは知らないでしょうね。いぶき山の「もぐさ」のように もえるこの思いを。
+明けぬれば 暮るるものとは 知りながら|なほうらめしき 朝ぼらけかな|あけぬれば くるるものとは しりながら|なほ^おうらめしき あさぼらけかな|藤原道信朝臣|ふじわらのみちのぶあそん|恋|m sun hill|夜が明けても、また日がくれて会えると分かっている。それでも、別れの朝はうらめしいなあ。
+嘆きつつ ひとり寝る夜の 明くる間は|いかに久しき ものとかは知る|なげきつつ ひとりぬるよの あくるまは|いかにひさしき ものとかは^わしる|右大将道綱母|うだいしょうみちつなのはは|恋|n moon hut tear|ためいきをつきながら ひとりでねる夜が、明けるまでどんなに長いか、あなたは知っていますか。
+忘れじの 行く末までは かたければ|今日を限りの 命ともがな|わすれじの ゆくすゑ^えまでは かたければ|{けふ:きょう}をかぎりの いのちともがな|儀同三司母|ぎどうさんしのはは|恋|e sun heart|「ずっとわすれない」という約束が先まで続くのは むずかしいから、しあわせな今日で命が終わればいいのに。
+滝の音は 絶えて久しく なりぬれど|名こそ流れて なほ聞こえけれ|たきのおとは たえてひさしく なりぬれど|なこそながれて なほ^おきこえけれ|大納言公任|だいなごんきんとう|雑|d hill fall|たきの水の音は、ずっと前に聞こえなくなった。でも、すばらしいたきだったという話は、今も伝わっているよ。
+あらざらむ この世のほかの 思ひ出に|今ひとたびの 逢ふこともがな|あらざらむ^ん このよのほかの おもひ^いでに|いまひとたびの {あふ:おう}こともがな|和泉式部|いずみしきぶ|恋|n star heart|わたしはもうすぐ死んでしまうでしょう。あの世への思い出に、もう一度だけ あなたに会いたい。
+めぐり逢ひて 見しやそれとも 分かぬ間に|雲がくれにし 夜半の月かな|めぐりあひ^いて みしやそれとも わかぬまに|くもがくれにし よは^わのつきかな|紫式部|むらさきしきぶ|雑|n moon cloud|ひさしぶりに会えたのに、あなたかどうか分からないうちに帰ってしまった。雲にかくれた夜中の月みたいに。
+有馬山 猪名の笹原 風吹けば|いでそよ人を 忘れやはする|ありまやま ゐ^いなのささはら かぜふけば|いでそよひとを わすれやは^わする|大弐三位|だいにのさんみ|恋|d hill grass wind|有馬山の近くのささ原に風がふくと「そよそよ」と鳴る。そうよ、わたしがあなたをわすれるものですか。
+やすらはで 寝なましものを 小夜更けて|かたぶくまでの 月を見しかな|やすらは^わで ねなましものを さよふけて|かたぶくまでの つきをみしかな|赤染衛門|あかぞめえもん|恋|n moon hill|あなたが来ないと知っていたら ねてしまったのに。待っているうちに、西にしずむ月まで見てしまいましたよ。
+大江山 いく野の道の 遠ければ|まだふみも見ず 天の橋立|おほ^おえやま いくののみちの とほ^おければ|まだふみもみず あまのはしだて|小式部内侍|こしきぶのないし|雑|d hill letter|大江山をこえて行く道は遠いので、天の橋立に行ったことも、母からの「文（手紙）」を見たこともありません。
+いにしへの 奈良の都の 八重桜|けふ九重に にほひぬるかな|いにしへ^えの ならのみやこの やへ^えざくら|{けふ:きょう}ここのへ^えに にほひ^いぬるかな|伊勢大輔|いせのたいふ|春|d gate sakura|昔の都、奈良でさいていた やえざくらが、今日はこの宮中で、美しくさいていますよ。
+夜をこめて 鳥のそらねは はかるとも|よに逢坂の 関はゆるさじ|よをこめて とりのそらねは はかるとも|よに{あふ:おう}さかの せきはゆるさじ|清少納言|せいしょうなごん|雑|n gate bird|にわとりの鳴きまねで門番をだましても、わたしに会うための逢坂の関は、ぜったいに開きませんよ。
+今はただ 思ひ絶えなむ とばかりを|人づてならで いふよしもがな|いまはただ おもひ^いたえなむ^ん とばかりを|ひとづてならで いふ^うよしもがな|左京大夫道雅|さきょうのだいぶみちまさ|恋|e letter tear|今はただ「もうあきらめます」と、それだけを、人にたのまず自分で会って伝えたいのです。
+朝ぼらけ 宇治の川霧 たえだえに|あらはれわたる 瀬々の網代木|あさぼらけ うぢのかは^わぎり たえだえに|あらは^われわたる せぜのあじろぎ|権中納言定頼|ごんちゅうなごんさだより|冬|m river pole mist|夜が明けて、宇治川のきりが とぎれとぎれに晴れると、魚をとるための「くい」が見えてきたよ。
+恨みわび ほさぬ袖だに あるものを|恋に朽ちなむ 名こそ惜しけれ|うらみわび ほさぬそでだに あるものを|こひ^いにくちなむ^ん なこそを^おしけれ|相模|さがみ|恋|e robe tear|なみだでかわかない そでだけでも くやしいのに、恋のうわさで評判まで悪くなるのは、もっとくやしい。
+もろともに あはれと思へ 山桜|花よりほかに 知る人もなし|もろともに あは^われとおもへ^え やまざくら|はなよりほかに しるひともなし|前大僧正行尊|さきのだいそうじょうぎょうそん|雑|d hill sakura|山ざくらよ、いっしょに なつかしいと思っておくれ。この山おくには、おまえのほかに友だちはいないのだ。
+春の夜の 夢ばかりなる 手枕に|かひなく立たむ 名こそ惜しけれ|はるのよの ゆめばかりなる たまくらに|かひ^いなくたたむ^ん なこそを^おしけれ|周防内侍|すおうのないし|雑|n moon sakura|春の夜のゆめのように短い うでまくらのせいで、つまらないうわさが立ったら、くやしいですもの。
+心にも あらで憂き世に ながらへば|恋しかるべき 夜半の月かな|こころにも あらでうきよに ながらへ^えば|こひ^いしかるべき よは^わのつきかな|三条院|さんじょういん|雑|n moon pine|つらいこの世に、思いがけず長く生きたなら、きっと恋しく思い出すだろうな。今夜のこの美しい月を。
+嵐吹く 三室の山の もみぢ葉は|竜田の川の 錦なりけり|あらしふく みむろのやまの もみぢばは|たつたのかは^わの にしきなりけり|能因法師|のういんほうし|秋|e hill river momiji|あらしがふきちらした三室山のもみじが、竜田川にうかんで、きれいな おり物のようだよ。
+さびしさに 宿を立ち出でて ながむれば|いづこも同じ 秋の夕暮れ|さびしさに やどをたちいでて ながむれば|いづこもおなじ あきのゆふ^うぐれ|良暹法師|りょうぜんほうし|秋|e sun hut|さびしくて家を出て、まわりをながめてみたけれど、どこも同じようにさびしい、秋の夕ぐれだった。
+夕されば 門田の稲葉 おとづれて|蘆のまろやに 秋風ぞ吹く|ゆふ^うされば かどたのいなば おとづれて|あしのまろやに あきかぜぞふく|大納言経信|だいなごんつねのぶ|秋|e hut grass wind|夕方になると、門の前の田んぼの いねの葉をそよそよ鳴らして、小さな家に秋風がふいてくるよ。
+音に聞く 高師の浜の あだ波は|かけじや袖の ぬれもこそすれ|おとにきく たかしのはまの あだなみは|かけじやそでの ぬれもこそすれ|祐子内親王家紀伊|ゆうしないしんのうけのきい|恋|d sea robe|有名な高師の浜の気まぐれな波には かからないわ。そでがぬれるから。気まぐれなあなたの言葉にもね。
+高砂の 尾の上の桜 咲きにけり|外山の霞 立たずもあらなむ|たかさごの を^おのへ^えのさくら さきにけり|とやまのかすみ たたずもあらなむ^ん|権中納言匡房|ごんちゅうなごんまさふさ|春|d hill sakura mist|遠くの高い山に さくらがさいたよ。近くの山のかすみよ、見えなくなるから立たないでおくれ。
+憂かりける 人を初瀬の 山おろしよ|はげしかれとは 祈らぬものを|うかりける ひとをはつせの やまおろしよ|はげしかれとは いのらぬものを|源俊頼朝臣|みなもとのとしよりあそん|恋|e hill wind|初瀬の山の強い風よ。つめたいあの人が やさしくなるようにいのったのに。もっとはげしくなれとは いのっていないよ。
+契りおきし させもが露を 命にて|あはれ今年の 秋もいぬめり|ちぎりおきし させもがつゆを いのちにて|あは^われことしの あきもいぬめり|藤原基俊|ふじわらのもととし|雑|e grass dew|約束してくれた言葉だけを たよりに待っていたのに、ああ、今年の秋も むなしくすぎていくようだ。
+わたの原 漕ぎ出でて見れば ひさかたの|雲居にまがふ 沖つ白波|わたのはら こぎいでてみれば ひさかたの|くもゐ^いにまが{ふ:う} おきつしらなみ|法性寺入道前関白太政大臣|ほっしょうじにゅうどうさきのかんぱくだいじょうだいじん|雑|d cloud sea boat|広い海にこぎ出してながめると、遠くの方で、白い波が雲と見分けがつかないくらいだよ。
+瀬をはやみ 岩にせかるる 滝川の|われても末に 逢はむとぞ思ふ|せをはやみ いは^わにせかるる たきがは^わの|われてもすゑ^えに あは^わむ^んとぞおもふ^う|崇徳院|すとくいん|恋|d river rock heart|岩で二つに分かれた川の水が、また一つになるように、今は別れても、いつかきっとまた会おう。
+淡路島 通ふ千鳥の 鳴く声に|幾夜寝覚めぬ 須磨の関守|あは^わぢしま かよふ^うちどりの なくこゑ^えに|いくよねざめぬ すまのせきもり|源兼昌|みなもとのかねまさ|冬|n isle sea bird|淡路島から飛んでくる ちどりの さびしい鳴き声に、須磨の関の番人は、いく晩 目をさましたことだろう。
+秋風に たなびく雲の 絶え間より|もれ出づる月の 影のさやけさ|あきかぜに たなびくくもの たえまより|もれいづるつきの かげのさやけさ|左京大夫顕輔|さきょうのだいぶあきすけ|秋|n moon cloud wind|秋風に流れる雲の切れ間から、もれてくる月の光。なんて明るくすみきっているのだろう。
+長からむ 心も知らず 黒髪の|乱れて今朝は 物をこそ思へ|ながからむ^ん こころもしらず くろかみの|みだれてけさは ものをこそおもへ^え|待賢門院堀河|たいけんもんいんのほりかわ|恋|m hair heart|あなたの心がずっとかわらないか分からない。今朝は、黒かみのように心もみだれて考えこんでいます。
+ほととぎす 鳴きつる方を 眺むれば|ただ有明の 月ぞ残れる|ほととぎす なきつるかたを ながむれば|ただありあけの つきぞのこれる|後徳大寺左大臣|ごとくだいじのさだいじん|夏|m moon bird|ほととぎすの声がした方をながめると、鳥のすがたはなく、明け方の月だけが残っていたよ。
+思ひわび さても命は あるものを|憂きに堪へぬは 涙なりけり|おもひ^いわび さてもいのちは あるものを|うきにたへ^えぬは なみだなりけり|道因法師|どういんほうし|恋|e cloud tear|つらい恋になやんでも、命はまだある。でも、つらさにたえられず、なみだだけは こぼれてしまうよ。
+世の中よ 道こそなけれ 思ひ入る|山の奥にも 鹿ぞ鳴くなる|よのなかよ みちこそなけれ おもひ^いいる|やまのおくにも しかぞなくなる|皇太后宮大夫俊成|こうたいごうぐうのだいぶしゅんぜい|雑|e hill deer|この世のつらさから にげる道はないのだなあ。思いつめて入った山おくでも、シカが悲しそうに鳴いている。
+長らへば またこのごろや しのばれむ|憂しと見し世ぞ 今は恋しき|ながらへ^えば またこのごろや しのばれむ^ん|うしとみしよぞ いまはこひ^いしき|藤原清輔朝臣|ふじわらのきよすけあそん|雑|e sun cloud|長生きすれば、つらい今のことも なつかしくなるのかな。つらかった昔が、今は恋しいのだから。
+夜もすがら 物思ふころは 明けやらで|閨のひまさへ つれなかりけり|よもすがら ものおもふ^うころは あけやらで|ねやのひまさへ^え つれなかりけり|俊恵法師|しゅんえほうし|恋|n star hut|一晩中なやんでいると、なかなか夜が明けない。光のささない戸のすき間まで、つめたく感じるよ。
+嘆けとて 月やは物を 思はする|かこち顔なる わが涙かな|なげけとて つきやは^わものを おもは^わする|かこちがほ^おなる わがなみだかな|西行法師|さいぎょうほうし|恋|n moon tear|月が「なげきなさい」と言うのかな。いや、ちがう。それなのに月のせいにして、なみだがこぼれてくるよ。
+村雨の 露もまだひぬ 槇の葉に|霧立ちのぼる 秋の夕暮れ|むらさめの つゆもまだひぬ まきのはに|きりたちのぼる あきのゆふ^うぐれ|寂蓮法師|じゃくれんほうし|秋|e pine rain mist|にわか雨のしずくが まだかわかない木の葉のあたりに、白いきりが立ちのぼってくる、秋の夕ぐれだ。
+難波江の 蘆のかりねの ひとよゆゑ|みをつくしてや 恋ひわたるべき|なには^わえの あしのかりねの ひとよゆゑ^え|みを^おつくしてや こひ^いわたるべき|皇嘉門院別当|こうかもんいんのべっとう|恋|n sea pole grass|アシのかぶの一ふしのように短い一夜をすごしただけで、わたしは一生、あなたを恋し続けるのでしょうか。
+玉の緒よ 絶えなば絶えね ながらへば|忍ぶることの 弱りもぞする|たまのを^およ たえなばたえね ながらへ^えば|しのぶることの よわりもぞする|式子内親王|しょくしないしんのう|恋|n star heart|わたしの命よ、終わるなら終わってしまえ。このまま生きていたら、ひみつの恋をかくせなくなりそうだから。
+見せばやな 雄島のあまの 袖だにも|ぬれにぞぬれし 色はかはらず|みせばやな を^おじまのあまの そでだにも|ぬれにぞぬれし いろはかは^わらず|殷富門院大輔|いんぷもんいんのたいふ|恋|d isle sea robe|わたしのそでを見せたいわ。海ではたらく人のそででも色はかわらないのに、わたしのは なみだで色がかわったの。
+きりぎりす 鳴くや霜夜の さむしろに|衣かたしき ひとりかも寝む|きりぎりす なくやしもよの さむしろに|ころもかたしき ひとりかもねむ^ん|後京極摂政前太政大臣|ごきょうごくせっしょうさきのだいじょうだいじん|秋|n moon hut cricket|こおろぎが鳴く、しものおりる寒い夜。着物を半分しいて、ひとりぼっちでねるのかなあ。
+わが袖は 潮干に見えぬ 沖の石の|人こそ知らね かわく間もなし|わがそでは しほ^おひにみえぬ おきのいしの|ひとこそしらね かわくまもなし|二条院讃岐|にじょういんのさぬき|恋|d sea rock tear|わたしのそでは、海のそこにしずんだ石のよう。だれも知らないけれど、なみだで かわくひまもないの。
+世の中は 常にもがもな 渚漕ぐ|あまの小舟の 綱手かなしも|よのなかは つねにもがもな なぎさこぐ|あまのを^おぶねの つなでかなしも|鎌倉右大臣|かまくらのうだいじん|旅|d sea boat pine|世の中がずっとかわらず平和だといいな。岸近くで小舟をつなで引く りょうしのすがたに、心が動かされるよ。
+み吉野の 山の秋風 小夜ふけて|ふるさと寒く 衣うつなり|みよしのの やまのあきかぜ さよふけて|ふるさとさむく ころもうつなり|参議雅経|さんぎまさつね|秋|n hill wind robe|吉野の山に秋風がふき、夜がふけた。寒い里から、布をトントンとたたく音が聞こえてくるよ。
+おほけなく うき世の民に おほふかな|わが立つ杣に 墨染の袖|おほ^おけなく うきよのたみに おほ^おふ^うかな|わがたつそまに すみぞめのそで|前大僧正慈円|さきのだいそうじょうじえん|雑|d hill pine robe|身分にすぎたことだけれど、この山の ぼうさんとして、黒い衣のそでで世の中の人々をつつみ守りたい。
+花さそふ 嵐の庭の 雪ならで|ふりゆくものは わが身なりけり|はなさそふ^う あらしのには^わの ゆきならで|ふりゆくものは わがみなりけり|入道前太政大臣|にゅうどうさきのだいじょうだいじん|雑|d wind sakura|あらしで さくらが雪のように「ふる」庭。でも本当に「古く」なっていくのは、わたし自身なんだなあ。
+来ぬ人を まつほの浦の 夕なぎに|焼くや藻塩の 身もこがれつつ|こぬひとを まつほのうらの ゆふ^うなぎに|やくやもしほ^おの みもこがれつつ|権中納言定家|ごんちゅうなごんていか|恋|e sea pine fire|来ない人を待つわたし。夕方のはまべで焼く しおのように、わたしの心も こがれています。
+風そよぐ ならの小川の 夕暮れは|みそぎぞ夏の しるしなりける|かぜそよぐ ならのを^おがは^わの ゆふ^うぐれは|みそぎぞなつの しるしなりける|従二位家隆|じゅにいいえたか|夏|e river wind grass|風が木の葉をゆらす ならの小川の夕ぐれは、もう秋のよう。でも川で身を清める行事が、まだ夏だと教えてくれる。
+人もをし 人もうらめし あぢきなく|世を思ふゆゑに 物思ふ身は|ひともを^おし ひともうらめし あぢきなく|よをおもふ^うゆゑ^えに ものおもふ^うみは|後鳥羽院|ごとばいん|雑|e sun hill|人をいとしく思ったり、うらめしく思ったりする。この世を思って、あれこれなやむわたしには。
+百敷や 古き軒端の しのぶにも|なほあまりある 昔なりけり|ももしきや ふるきのきばの しのぶにも|なほ^おあまりある むかしなりけり|順徳院|じゅんとくいん|雑|e gate grass|古い御所の のきに生えた「しのぶ草」。しのんでも しのびきれないほど、昔のさかえた時代がなつかしい。
+`.trim().split('\n').map((l, i) => {
+  const [kk, ks, ak, as, who, whoK, th, pic, mean] = l.split('|');
+  // かなを「1文字ずつ {h:書き方, m:読み方}」に分ける
+  const cut = s => s.split(' ').map(g => [...g.matchAll(/\{(.+?):(.+?)\}|(.)\^(.)|(.)/g)]
+    .map(m => m[1] ? {h: m[1], m: m[2]} : m[3] ? {h: m[3], m: m[4]} : {h: m[5], m: m[5]}));
+  return {n: i + 1, kanji: [...kk.split(' '), ...ks.split(' ')], kami: cut(ak), shimo: cut(as), who, whoK, th, pic, mean};
+});
+{ // 決まり字：ほかの歌と区別できるまでの文字数を、読み方（音）から計算する
+  const m = POEMS.map(p => p.kami.flat().map(u => u.m).join('').replace('おう', 'おお')); // 「あふ(おう)」は「おお」と同じに聞こえる
+  POEMS.forEach((p, i) => { let k = 1; while (m.some((s, j) => j !== i && s.startsWith(m[i].slice(0, k)))) k++; p.kim = k; });
+}
+// 坊主めくり用：姫（女性の歌人）21人と坊主（僧と、坊主あつかいの蝉丸）13人
+const HIME = [2,9,19,38,53,54,56,57,58,59,60,61,62,65,67,72,80,88,89,90,92];
+const BOZU = [8,10,12,21,47,66,69,70,82,85,86,87,95];
+
+</script>
+<script>
+// 絵の部品（200×120の中の決まった場所に描く）とキャラクター
+const dots = (a, f) => a.map(f).join('');
+const BACK = { // 奥から手前の順に重ねる
+  star: dots([[20,18],[48,34],[70,12],[96,28],[118,14],[178,22],[34,56],[140,46]], ([x,y]) => `<path d="M${x} ${y-5}l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#fff3b8"/>`),
+  moon: `<circle cx="148" cy="32" r="21" fill="#ffe38c"/><path d="M148 11a21 21 0 0 1 0 42a27 27 0 0 0 0-42" fill="#f6c85a"/>`,
+  sun: `<circle cx="148" cy="34" r="20" fill="#f0503c"/><path d="M148 14a20 20 0 0 1 0 40a26 26 0 0 0 0-40" fill="#d63a2c"/>`,
+  cloud: `<g fill="#fff"><path d="M98 48q0-12 13-12q4-12 18-11q13 1 16 12q16-2 17 11z"/><path d="M14 36q1-9 11-9q4-9 14-7q10 2 11 9q10 0 10 7z" opacity=".85"/></g>`,
+  fuji: `<path d="M10 100Q62 70 86 22H114Q138 70 190 100Z" fill="#4c6fa8"/><path d="M114 22Q138 70 190 100H128Q116 60 104 22Z" fill="#3b588c"/><path d="M70 50Q80 36 86 22H114Q120 36 130 50L118 44 108 56 98 45 86 57Z" fill="#fff"/>`,
+  hill: `<path d="M-10 104Q30 34 76 60T210 104Z" fill="#6f9d58"/><path d="M60 104Q122 30 168 66T230 104Z" fill="#4e7f4c"/>`,
+  isle: `<path d="M96 80Q112 54 134 62Q156 50 176 80Z" fill="#4e7f4c"/><path d="M134 62Q156 50 176 80H142Z" fill="#3b673f"/>`,
+  fall: `<path d="M78 120V44Q96 34 114 44V120Z" fill="#d9f1fb"/><path d="M86 120V46M98 120V42M107 120V48" stroke="#7cc0e0" stroke-width="3"/><ellipse cx="96" cy="114" rx="40" ry="8" fill="#fff"/>`,
+  sea: `<path d="M0 78h200v42H0z" fill="#2f7fb8"/><path d="M0 84q12-10 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0V94H0z" fill="#58a6d6"/><path d="M0 104q12-9 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#cfeaf7" stroke-width="3"/>`,
+  river: `<path d="M118 66Q70 78 108 92T60 122H180Q196 98 150 88T134 66Z" fill="#3d93c9"/><path d="M124 74Q96 82 124 94T96 118M140 92Q166 102 150 118" fill="none" stroke="#bfe4f5" stroke-width="3"/>`,
+  mist: `<g fill="#fff" opacity=".8"><rect x="-10" y="58" width="120" height="10" rx="5"/><rect x="70" y="72" width="140" height="11" rx="5"/><rect x="10" y="88" width="90" height="8" rx="4"/></g>`,
+  gate: `<g fill="#c9402f"><path d="M52 36Q100 46 148 36V47Q100 54 52 47Z"/><rect x="66" y="46" width="9" height="62"/><rect x="125" y="46" width="9" height="62"/><rect x="60" y="60" width="80" height="7"/></g><path d="M75 46V108h-3V46zM134 46V108h-3V46z" fill="#97291d"/>`,
+  bridge: `<path d="M20 98Q100 34 180 98H162Q100 54 38 98Z" fill="#c9402f"/><path d="M40 82V62M70 66V46M100 60V40M130 66V46M160 82V62" stroke="#97291d" stroke-width="5"/><path d="M36 66Q100 18 164 66" fill="none" stroke="#97291d" stroke-width="4"/>`,
+  hut: `<path d="M28 78h46v28H28z" fill="#a5713f"/><path d="M58 78h16v28H58z" fill="#84562c"/><path d="M42 86h14v20H42z" fill="#3f2a1d"/><path d="M16 82L50 48 86 82Z" fill="#d8a94e"/><path d="M50 48L86 82H62Z" fill="#b5842f"/>`,
+  pine: `<path d="M164 108Q158 82 168 62" stroke="#7a4a2b" stroke-width="8" fill="none"/><g fill="#2f6b45"><ellipse cx="168" cy="52" rx="25" ry="11"/><ellipse cx="150" cy="70" rx="20" ry="9"/><ellipse cx="182" cy="74" rx="17" ry="8"/></g><path d="M168 41a25 11 0 0 1 0 22q12-10 0-22" fill="#235437"/>`,
+  rock: `<path d="M116 102Q118 70 138 66Q160 64 168 102Z" fill="#6d6a75"/><path d="M142 66Q160 64 168 102H148Z" fill="#514e5a"/>`,
+  pole: dots([112,130,148,166], x => `<path d="M${x} 62v46" stroke="#7a4a2b" stroke-width="6"/><path d="M${x+2} 62v46" stroke="#5b341c" stroke-width="2"/>`),
+  boat: `<path d="M64 84h74q-6 20-24 20H86q-16 0-22-20z" fill="#a5623a"/><path d="M64 84h74l-2 6H66z" fill="#c98455"/><path d="M98 84V46" stroke="#5b341c" stroke-width="4"/><path d="M101 46q26 8 24 32h-24z" fill="#fff7e0"/>`,
+  vine: `<path d="M8 12Q50 60 30 112M60 4Q90 50 66 96" stroke="#3f7d45" stroke-width="5" fill="none"/><g fill="#5fa14f">${dots([[24,34],[38,56],[32,82],[70,26],[80,52],[70,78],[14,20],[60,62]], ([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="7" transform="rotate(-30 ${x} ${y})"/>`)}</g>`,
+  deer: `<g fill="#b87340"><path d="M62 76h36q6 0 6 7v25h-6V90H72v18h-6V86q-6-4-4-10z"/><path d="M94 80L100 50h10l12 8-2 6-10 1-4 22z"/></g><path d="M103 50q-8-12-3-22M100 38l-9-5M108 50q2-12 10-18M112 40l10 0" stroke="#7a4a2b" stroke-width="3" fill="none"/><circle cx="111" cy="57" r="1.8" fill="#222"/><g fill="#fff"><circle cx="74" cy="81" r="2"/><circle cx="82" cy="84" r="2"/><circle cx="90" cy="80" r="2"/></g>`,
+  pheasant: `<path d="M96 70Q40 70 12 106Q60 92 104 86Z" fill="#b5542f"/><path d="M96 74Q52 78 26 102" stroke="#6e2d17" stroke-width="3" fill="none" stroke-dasharray="6 5"/><ellipse cx="112" cy="76" rx="22" ry="14" fill="#c9743a"/><path d="M120 70q4-24 16-24q10 1 8 12q-4 14-14 22z" fill="#2f6b6b"/><circle cx="138" cy="53" r="5" fill="#e2402f"/><circle cx="139" cy="52" r="1.6" fill="#111"/><path d="M144 52l9 3-9 3z" fill="#f2b632"/><path d="M108 90v14M116 90v14" stroke="#6e2d17" stroke-width="3"/>`,
+  bird: dots([[58,40,1],[94,26,.8],[120,50,.7]], ([x,y,s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-24-8Q-8-16 0 2Q10-16 26-10Q12-2 6 10Q-2 14-8 8Q-12-2-24-8z" fill="#fff"/><path d="M0 2Q10-16 26-10Q12-2 6 10z" fill="#cfd6ea"/></g>`),
+  cricket: `<ellipse cx="112" cy="100" rx="16" ry="8" fill="#5b3a1f"/><circle cx="130" cy="97" r="7" fill="#3f2713"/><path d="M134 92q14-18 26-14M134 94q16-8 28-2M104 100l-10-16-6 22M116 106l4 8M108 107l-2 8" stroke="#3f2713" stroke-width="2.5" fill="none"/>`,
+  robe: `<path d="M92 34h64v5H92z" fill="#7a4a2b"/><path d="M104 38h40l18 8v30h-16v30h-44V76H86V46z" fill="#fff"/><path d="M124 38h20l18 8v30h-16v30h-22z" fill="#dfe3f2"/><path d="M114 38l10 18 10-18" fill="none" stroke="#e2402f" stroke-width="5"/>`,
+  hair: `<path d="M70 120Q64 30 106 28Q148 30 142 120Z" fill="#231b2e"/><path d="M82 120Q80 60 100 40M118 40Q134 70 128 120" stroke="#4e4163" stroke-width="3" fill="none"/><path d="M94 80h24l-6 7 6 7H94l6-7z" fill="#e2402f"/>`,
+  letter: `<g transform="rotate(-8 120 70)"><rect x="82" y="44" width="76" height="48" fill="#fffaf0"/><path d="M96 52v32M108 52v26M120 52v32M132 52v20M144 52v28" stroke="#3a3350" stroke-width="3"/><rect x="114" y="42" width="10" height="52" fill="#e2402f" opacity=".85"/></g>`,
+  fire: `<path d="M88 106Q74 80 98 62Q98 76 106 72Q104 52 122 40Q118 62 132 74Q142 92 126 106Z" fill="#f0603c"/><path d="M100 106Q92 90 106 82Q110 90 114 78Q126 92 118 106Z" fill="#ffd34d"/><path d="M78 108l58-6M78 102l58 6" stroke="#5b341c" stroke-width="6"/>`,
+  grass: `<g fill="none" stroke-width="3.5"><path d="M14 120Q20 84 40 64M24 120Q34 92 60 80M34 120Q32 88 20 74" stroke="#8a9a3c"/><path d="M50 120Q56 92 78 84" stroke="#6f7f2d"/></g><g fill="#f3dfa6"><ellipse cx="42" cy="62" rx="5" ry="13" transform="rotate(35 42 62)"/><ellipse cx="62" cy="79" rx="5" ry="12" transform="rotate(60 62 79)"/><ellipse cx="19" cy="71" rx="5" ry="12" transform="rotate(-25 19 71)"/><ellipse cx="80" cy="83" rx="4" ry="10" transform="rotate(65 80 83)"/></g>`,
+  kiku: dots([[44,84,1],[78,96,.8],[24,104,.7]], ([x,y,s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v40" stroke="#3f7d45" stroke-width="4"/>${dots([0,30,60,90,120,150], r => `<ellipse rx="22" ry="6" fill="#fff" stroke="#d9d3e6" transform="rotate(${r})"/>`)}<circle r="6" fill="#f2b632"/></g>`),
+  sakura: tree('#7a4a2b', '#ffc4d4', '#ff9cb8'), ume: tree('#5b341c', '#f0607e', '#ffd9e1'),
+  momiji: dots([[34,34,1.1,-15],[76,60,.8,30],[120,92,.9,10],[26,88,.7,50],[172,74,.8,-30]], ([x,y,s,r], i) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 20L-2 8-13 12-9 4-20 0-10-4-13-13-4-9 0-21 4-9 13-13 10-4 20 0 9 4 13 12 2 8Z" fill="${i % 2 ? '#f0883c' : '#e2402f'}"/>`),
+  heart: `<path d="M112 92Q78 68 88 50Q100 36 112 54Q124 36 136 50Q146 68 112 92Z" fill="#ef4d6a"/><path d="M112 92Q146 68 136 50Q132 44 126 45Q136 64 112 92Z" fill="#cf2f50"/><ellipse cx="98" cy="54" rx="4" ry="6" fill="#ffb3c2" transform="rotate(30 98 54)"/>`,
+  wind: `<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M6 50H84q16 0 15-13t-14-9"/><path d="M30 64H140q16 0 15 13t-15 9"/><path d="M4 78H70"/></g>`,
+  rain: `<g stroke="#5f9fc9" stroke-width="3" stroke-linecap="round">${dots([[20,10],[52,30],[84,8],[116,26],[150,10],[180,30],[36,60],[70,66],[104,56],[138,64],[170,62]], ([x,y]) => `<path d="M${x} ${y}l-6 16"/>`)}</g>`,
+  snow: `<g fill="#fff">${dots([[16,20],[46,12],[72,36],[104,18],[132,40],[164,16],[186,44],[28,56],[60,74],[96,62],[126,82],[158,70],[190,84],[12,92]], ([x,y], i) => `<circle cx="${x}" cy="${y}" r="${3 + i % 3}"/>`)}</g><path d="M0 112q50-12 100-3t100-3v14H0z" fill="#fff"/>`,
+  dew: drops([[30,100],[60,106],[92,98],[124,108]], '#dff5ff'), tear: drops([[150,66],[168,84],[144,94]], '#8fd3f5'),
+};
+function tree(b, c, d) {
+  return `<path d="M-4 8Q50 16 84 52M36 18Q60 8 96 14M56 28Q60 54 48 74" stroke="${b}" stroke-width="6" fill="none"/>` +
+    dots([[26,14],[50,12],[72,12],[96,14],[60,32],[84,52],[56,52],[48,74],[70,40],[110,78],[134,50],[92,96],[160,96]], ([x,y], i) =>
+      `<g transform="translate(${x} ${y}) rotate(${i * 31}) scale(${i > 8 ? .6 : 1})">${dots([0,72,144,216,288], r => `<ellipse cy="-6" rx="4.6" ry="6" fill="${c}" transform="rotate(${r})"/>`)}<circle r="2.6" fill="${d}"/></g>`);
+}
+function drops(a, c) { return dots(a, ([x,y]) => `<path d="M${x} ${y-13}q10 13 0 19q-10-6 0-19" fill="${c}" stroke="#4a9cc7" stroke-width="1.5"/>`); }
+const SKY = {d: ['#a9dcf0','#b9d98a'], n: ['#2b2f66','#31456b'], e: ['#f7a35c','#a88a4a'], m: ['#f9c7b4','#a9c48a'], w: ['#9fb4d6','#e6edf7']};
+function pic(p) {
+  const [s, ...k] = p.pic.split(' ');
+  return `<svg class="pic" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h200v120H0z" fill="${SKY[s][0]}"/><path d="M0 100q60-10 110-3t90-3v30H0z" fill="${SKY[s][1]}"/>${Object.keys(BACK).filter(x => k.includes(x)).map(x => BACK[x]).join('')}</svg>`;
+}
+// キャラクター（120×140）
+const eyes = (y, d = 17) => `<g class="eye"><ellipse cx="${60-d}" cy="${y}" rx="4" ry="5.5" fill="#2a1d2e"/><ellipse cx="${60+d}" cy="${y}" rx="4" ry="5.5" fill="#2a1d2e"/><circle cx="${61.5-d}" cy="${y-2}" r="1.5" fill="#fff"/><circle cx="${61.5+d}" cy="${y-2}" r="1.5" fill="#fff"/></g>`;
+const cheek = (y, d = 26) => `<g fill="#f7919a" opacity=".7"><ellipse cx="${60-d}" cy="${y}" rx="6" ry="4"/><ellipse cx="${60+d}" cy="${y}" rx="6" ry="4"/></g>`;
+const smile = y => `<path d="M54 ${y}q6 6 12 0" stroke="#2a1d2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+const CH = {
+  hime: `<path d="M22 60Q14 130 26 140H94Q106 130 98 60Z" fill="#231b2e"/><path d="M4 140Q16 92 60 88Q104 92 116 140Z" fill="#e2402f"/><path d="M60 88Q104 92 116 140H78Z" fill="#b92c20"/><path d="M30 140Q36 100 60 94Q84 100 90 140Z" fill="#ffb84d"/><path d="M40 140Q44 106 60 99Q76 106 80 140Z" fill="#fff"/><path d="M52 94l8 12 8-12" fill="none" stroke="#3f7d45" stroke-width="5"/><circle cx="60" cy="54" r="36" fill="#ffe6d3"/><path d="M22 66Q16 12 60 12Q104 12 98 66Q94 40 62 27Q28 40 22 66Z" fill="#231b2e"/><path d="M40 16Q60-6 80 16Q60 8 40 16Z" fill="#f2b632"/><circle cx="60" cy="8" r="5" fill="#e2402f"/><path d="M40 41q5-4 9 0M71 41q5-4 9 0" stroke="#6a5570" stroke-width="3" fill="none" stroke-linecap="round"/>${eyes(56)}${cheek(67)}<ellipse cx="60" cy="73" rx="5" ry="3.5" fill="#d8293f"/>`,
+  tono: `<path d="M6 140Q14 92 60 88Q106 92 114 140Z" fill="#3a5fa8"/><path d="M60 88Q106 92 114 140H76Z" fill="#2c4a87"/><path d="M50 92l10 16 10-16" fill="none" stroke="#fff" stroke-width="6"/><path d="M78 100h9v40h-9z" fill="#d8a94e"/><circle cx="60" cy="56" r="35" fill="#ffe6d3"/><path d="M25 52Q28 20 60 20T95 52Q78 34 60 34T25 52Z" fill="#231b2e"/><path d="M42 26Q44-2 64 0Q80 4 78 26Z" fill="#231b2e"/><path d="M76 6q24-2 20 28" stroke="#231b2e" stroke-width="5" fill="none"/>${eyes(58)}${cheek(68)}<path d="M50 73q5-4 10 0q5-4 10 0" stroke="#231b2e" stroke-width="3" fill="none"/>`,
+  bozu: `<path d="M6 140Q14 94 60 90Q106 94 114 140Z" fill="#5d5470"/><path d="M34 98L92 140H60L24 106Z" fill="#f2b632"/><circle cx="60" cy="56" r="37" fill="#ffe0c4"/><path d="M60 19a37 37 0 0 1 25 64q16-34-25-64" fill="#f3c7a2"/><ellipse cx="46" cy="32" rx="9" ry="5" fill="#fff" opacity=".8" transform="rotate(-25 46 32)"/><path d="M38 47q6-4 11 0M71 47q6-4 11 0" stroke="#6a5570" stroke-width="3" fill="none"/>${eyes(58)}${cheek(68)}${smile(73)}`,
+  tanuki: `<ellipse cx="60" cy="118" rx="36" ry="28" fill="#9a6a41"/><ellipse cx="60" cy="122" rx="24" ry="22" fill="#f6dfb8"/><circle cx="30" cy="26" r="13" fill="#7a4f2d"/><circle cx="90" cy="26" r="13" fill="#7a4f2d"/><circle cx="30" cy="27" r="6" fill="#f3b6a0"/><circle cx="90" cy="27" r="6" fill="#f3b6a0"/><ellipse cx="60" cy="58" rx="43" ry="37" fill="#b98353"/><ellipse cx="41" cy="58" rx="15" ry="13" fill="#5f3c22"/><ellipse cx="79" cy="58" rx="15" ry="13" fill="#5f3c22"/><ellipse cx="60" cy="74" rx="17" ry="13" fill="#f6dfb8"/><circle cx="43" cy="57" r="7" fill="#fff"/><circle cx="77" cy="57" r="7" fill="#fff"/><circle cx="44" cy="58" r="4" fill="#2a1d2e"/><circle cx="76" cy="58" r="4" fill="#2a1d2e"/><ellipse cx="60" cy="68" rx="6" ry="4" fill="#2a1d2e"/>${smile(77)}<path d="M52 14Q64-6 82 6Q72 8 66 20Z" fill="#5fa14f"/>`,
+  kitsune: `<path d="M92 130Q128 110 112 78Q100 92 84 104Z" fill="#f09a3c"/><path d="M112 78q6 16-3 28l-11-14z" fill="#fff"/><path d="M34 140Q32 94 60 92T86 140Z" fill="#f09a3c"/><path d="M48 140Q46 104 60 100T72 140Z" fill="#fff"/><path d="M18 48L22 4 50 26H70L98 4 102 48Q96 78 60 94Q24 78 18 48Z" fill="#f09a3c"/><path d="M26 14l3 20 13-9zM94 14l-3 20-13-9z" fill="#5b341c"/><path d="M20 54Q42 54 60 80Q78 54 100 54Q92 80 60 94Q28 80 20 54Z" fill="#fff"/><path d="M36 50q8-7 14 1M84 50q-8-7-14 1" stroke="#2a1d2e" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="82" rx="5" ry="4" fill="#2a1d2e"/><circle cx="60" cy="32" r="4" fill="#e2402f"/>`,
+  tengu: `<path d="M2 74Q-6 120 30 132L40 96ZM118 74Q126 120 90 132L80 96Z" fill="#3b3550"/><path d="M26 140Q28 96 60 94T94 140Z" fill="#fff"/><path d="M42 102L60 120 78 102" fill="none" stroke="#f2b632" stroke-width="7"/><circle cx="60" cy="56" r="37" fill="#e2503f"/><path d="M60 19a37 37 0 0 1 25 64q16-34-25-64" fill="#bf3a2c"/><path d="M28 36Q18 60 30 84Q22 88 16 70Q12 44 28 36ZM92 36Q102 60 90 84Q98 88 104 70Q108 44 92 36Z" fill="#fff"/><path d="M34 44l16 5M86 44l-16 5" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${eyes(58, 16)}<path d="M54 64Q56 60 62 61L104 54Q112 60 104 66L64 74Q54 74 54 64Z" fill="#f47a66"/><path d="M64 74L104 66Q110 63 109 59L62 68Z" fill="#c94534"/><path d="M48 82q10 5 18 0" stroke="#2a1d2e" stroke-width="3" fill="none"/><path d="M48 20h24l-4-16H52z" fill="#231b2e"/>`,
+};
+// 装備をつけるとき、もとからの頭かざりは外す
+const HAT = {
+  hime: `<path d="M40 16Q60-6 80 16Q60 8 40 16Z" fill="#f2b632"/><circle cx="60" cy="8" r="5" fill="#e2402f"/>`,
+  tono: `<path d="M42 26Q44-2 64 0Q80 4 78 26Z" fill="#231b2e"/><path d="M76 6q24-2 20 28" stroke="#231b2e" stroke-width="5" fill="none"/>`,
+  tanuki: `<path d="M52 14Q64-6 82 6Q72 8 66 20Z" fill="#5fa14f"/>`,
+  tengu: `<path d="M48 20h24l-4-16H52z" fill="#231b2e"/>`,
+};
+const ch = (k, c = '', eq = {}) => {
+  const g = s => eq[s] ? GEAR[k].find(x => x[0] === eq[s])?.[4] || '' : '';
+  return `<svg class="ch ${c}" viewBox="0 -8 120 148" aria-hidden="true">${g('b')}${g('h') && HAT[k] ? CH[k].replace(HAT[k], '') : CH[k]}${g('h')}${g('t')}</svg>`;
+};
+const HERO = `<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="880" cy="130" r="92" fill="#f0503c"/><path d="M880 38a92 92 0 0 1 0 184a120 120 0 0 0 0-184" fill="#d63a2c"/>
+<path d="M300 330Q520 250 600 110H668Q750 250 980 330V420H300Z" fill="#5a78b8"/><path d="M668 110Q750 250 980 330V420H760Q700 220 640 110Z" fill="#465f9a"/><path d="M552 184Q584 146 600 110H668Q686 146 716 184L684 168 660 198 632 170 600 202Z" fill="#fff"/>
+<g fill="#fff3d0"><rect x="120" y="150" width="300" height="20" rx="10"/><rect x="60" y="180" width="220" height="20" rx="10"/><rect x="860" y="236" width="330" height="20" rx="10"/><rect x="960" y="206" width="180" height="20" rx="10"/></g>
+<path d="M-20 340Q180 220 420 320T820 310 1240 290V440H-20Z" fill="#7fae5c"/><path d="M-20 380Q260 300 560 372T1240 340V440H-20Z" fill="#4e8a50"/>
+<path d="M1230 60Q1120 90 1060 60M1230 120Q1150 130 1090 170" stroke="#5b341c" stroke-width="16" fill="none"/>
+<path d="M-30 50Q80 80 170 40M-30 120Q60 120 110 170" stroke="#7a4a2b" stroke-width="16" fill="none"/>
+${dots([[1070,62,2.4,0],[1130,84,2.8,30],[1190,70,2.6,-20],[1100,164,2.4,50],[1160,128,2.8,10],[1030,120,1.6,70],[1000,250,1.4,20],[1180,200,1.8,-40],[1076,290,1.5,15]], ([x,y,s,r], i) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 20L-2 8-13 12-9 4-20 0-10-4-13-13-4-9 0-21 4-9 13-13 10-4 20 0 9 4 13 12 2 8Z" fill="${i % 2 ? '#f0883c' : '#e2402f'}"/>`)}
+${dots([[20,60],[66,66],[112,60],[164,40],[40,122],[84,136],[112,172],[8,100],[140,74],[200,120],[170,200],[70,230],[240,60]], ([x,y], i) => `<g transform="translate(${x} ${y}) rotate(${i*31}) scale(${i > 8 ? 1.5 : 3})">${dots([0,72,144,216,288], r => `<ellipse cy="-6" rx="4.6" ry="6" fill="#ffc4d4" transform="rotate(${r})"/>`)}<circle r="2.6" fill="#ff7fa3"/></g>`)}
+</svg>`;
+
+</script>
+<script>
+// なかまの装備：[id, 名前, 場所(h頭 t手 b後ろ), もらえる なかよしレベル, 絵]
+const at = (x, y, s, r, b) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${b}</g>`;
+const fl = (x, y, s = 1, c = '#ffc4d4', d = '#ff7fa3') => at(x, y, s, 0, [0, 72, 144, 216, 288].map(r => `<ellipse cy="-6" rx="4.6" ry="6" fill="${c}" transform="rotate(${r})"/>`).join('') + `<circle r="3" fill="${d}"/>`);
+const mo = (x, y, s, r, c) => at(x, y, s, r, `<path d="M0 20L-2 8-13 12-9 4-20 0-10-4-13-13-4-9 0-21 4-9 13-13 10-4 20 0 9 4 13 12 2 8Z" fill="${c}"/>`);
+const ray = (n, x, y, a, b, w, c) => [...Array(n)].map((_, i) => `<path d="M${x} ${y - a}V${y - b}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" transform="rotate(${i * 360 / n} ${x} ${y})"/>`).join('');
+const GOLD = '#f2b632', GD = '#c98a00', RED = '#e2402f', INK = '#231b2e';
+const full = c => `<circle cx="60" cy="58" r="59" fill="${c}"/>`;
+const kasa = (a, b) => `<path d="M8 36Q34 18 60-8Q86 18 112 36Q60 52 8 36Z" fill="${a}"/><path d="M60-8Q86 18 112 36Q88 43 66 43Z" fill="${b}"/><path d="M22 28Q60 42 98 28M38 14Q60 22 82 14" stroke="${b}" stroke-width="2.500" fill="none"/>`;
+const GEAR = {
+  hime: [
+    ['h1', 'さくらのかんざし', 'h', 2, fl(86, 24, 1.5) + fl(99, 37, 1.1) + fl(72, 15, 1.1) + `<path d="M98 46v16M91 44v12" stroke="${GOLD}" stroke-width="2.500" stroke-dasharray="3 3"/>`],
+    ['t1', 'おうぎ', 't', 3, at(96, 128, 1, 12, `<path d="M0 6L-30-24A43 43 0 0 1 30-24Z" fill="#fff3d0"/><path d="M-22-16L-30-24A43 43 0 0 1 30-24L22-16A32 32 0 0 0-22-16Z" fill="${RED}"/><path d="M0 6L-18-33M0 6V-38M0 6L18-33" stroke="${GD}" stroke-width="2"/><circle cy="-22" r="6" fill="${GOLD}"/>`)],
+    ['b1', 'ふじの花', 'b', 5, `<path d="M0 4Q60-14 120 4" stroke="#7a4a2b" stroke-width="6" fill="none"/>` + [4, 18, 102, 116].map((x, i) => [0, 1, 2, 3, 4, 5].map(j => `<circle cx="${x + (j % 2 ? 3 : -3)}" cy="${12 + j * 11 + i % 2 * 8}" r="${9 - j}" fill="${j % 2 ? '#b79be8' : '#8f6fd0'}"/>`).join('')).join('')],
+    ['t2', '貝あわせの貝', 't', 7, at(96, 118, 1, 10, `<path d="M0 18Q-30 8-24-12Q-12-26 0-24Q12-26 24-12Q30 8 0 18Z" fill="#fff3d0" stroke="${GD}" stroke-width="3"/><path d="M0 16L-14-18M0 16V-22M0 16L14-18" stroke="#e8c98a" stroke-width="2"/>`) + fl(96, 115, .9, '#ff9db8', RED)],
+    ['h2', '金のかんむり', 'h', 9, `<path d="M32 24L28-2 44 9 60-8 76 9 92-2 88 24Q60 12 32 24Z" fill="${GOLD}"/><path d="M60-8L76 9 92-2 88 24Q76 17 60 17Z" fill="${GD}"/><circle cx="60" cy="9" r="5" fill="${RED}"/><circle cx="41" cy="15" r="3.500" fill="#5fc0e8"/><circle cx="79" cy="15" r="3.500" fill="#5fc0e8"/><path d="M30 24v20M90 24v20" stroke="${GOLD}" stroke-width="3" stroke-dasharray="4 3"/>`],
+    ['b2', 'かぐやの月', 'b', 12, full('#ffe38c') + `<circle cx="22" cy="30" r="8" fill="#f5cc5a"/><circle cx="104" cy="66" r="6" fill="#f5cc5a"/><path d="M-4 96q16-12 30 0h16M124 88q-14-12-30 0h-14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>`]],
+  tono: [
+    ['t1', 'しゃく', 't', 2, at(98, 114, 1, 8, `<path d="M-8 24L-10-26Q0-34 10-26L8 24Z" fill="#e8c98a"/><path d="M0-31Q8-31 10-26L8 24H0Z" fill="#cfa662"/>`)],
+    ['h1', '金のえぼし', 'h', 3, `<path d="M42 28Q44-8 64-7Q82-4 78 28Z" fill="${GOLD}"/><path d="M62-7Q82-4 78 28H64Z" fill="${GD}"/><path d="M41 24Q60 18 79 24V30Q60 24 41 30Z" fill="${RED}"/>`],
+    ['t2', 'けまりのまり', 't', 5, `<circle cx="96" cy="118" r="20" fill="#fff"/><path d="M96 98a20 20 0 0 1 0 40q12-20 0-40" fill="#e3dcef"/><path d="M78 110Q96 120 114 110M78 126Q96 116 114 126M96 98v40" stroke="${RED}" stroke-width="4" fill="none"/><circle cx="96" cy="118" r="5" fill="${GOLD}"/>`],
+    ['b1', '牛車の車輪', 'b', 7, `<circle cx="60" cy="62" r="54" fill="none" stroke="#5b341c" stroke-width="10"/><circle cx="60" cy="62" r="46" fill="none" stroke="${GOLD}" stroke-width="3"/>` + ray(12, 60, 62, 14, 48, 5, '#8a5a34')],
+    ['h2', '花の冠', 'h', 9, `<path d="M32 26Q34 4 60 4T88 26Q60 14 32 26Z" fill="${INK}"/><path d="M54 8L52-8H70L68 8Z" fill="${INK}"/><path d="M90 18Q110 20 104 60" stroke="${INK}" stroke-width="8" fill="none"/>` + fl(38, 18, 1.1) + fl(84, 18, 1.1) + fl(60, 13, 1.2, '#fff', GOLD)],
+    ['b2', '松と日の出', 'b', 12, full(RED) + `<path d="M-2 50q12-20 28-8 8 14-8 18H0zM122 40q-14-20-30-6-6 14 10 18h20zM-2 86q14-18 28-4 6 12-8 16H0zM122 80q-16-18-30-2-4 12 10 16h20z" fill="#2f7a4f"/>`]],
+  bozu: [
+    ['t1', 'じゅず', 't', 2, [...Array(14)].map((_, i) => { const a = i / 14 * 6.283; return `<circle cx="${94 + Math.cos(a) * 17}" cy="${112 + Math.sin(a) * 19}" r="5" fill="${i % 2 ? '#8a4a2a' : '#b5683c'}"/>`; }).join('') + `<path d="M94 132v8" stroke="${RED}" stroke-width="5"/>`],
+    ['h1', '旅のかさ', 'h', 3, kasa('#e8c070', '#c99a48')],
+    ['t2', 'ほうき', 't', 5, at(100, 100, 1, 10, `<path d="M0-44V18" stroke="#b98353" stroke-width="6" stroke-linecap="round"/><path d="M-6 12H6L15 40H-15Z" fill="#cdb15a"/><path d="M-5 16L-9 40M0 16V40M5 16L9 40" stroke="#9a7f35" stroke-width="2"/><path d="M-7 14H7" stroke="${RED}" stroke-width="4"/>`)],
+    ['b1', 'はすの花', 'b', 7, [-48, 48, -26, 26, -8, 8].map((r, i) => `<path d="M60 120Q36 66 60 12Q84 66 60 120Z" fill="${i % 2 ? '#ffb3cb' : '#ff9ab9'}" transform="rotate(${r} 60 120)"/>`).join('')],
+    ['h2', 'むらさきの頭巾', 'h', 9, `<path d="M22 58Q14 8 60 6T98 58Q92 32 60 32T22 58Z" fill="#7a5cc0"/><path d="M60 6Q106 8 98 58Q92 36 70 32Z" fill="#5b4a9e"/><path d="M26 42Q60 20 94 42" stroke="${GOLD}" stroke-width="4" fill="none"/><circle cx="60" cy="19" r="6" fill="${GOLD}"/>`],
+    ['b2', '金の後光', 'b', 12, ray(20, 60, 56, 40, 60, 5, GOLD) + `<circle cx="60" cy="56" r="47" fill="#ffe9a3" stroke="${GOLD}" stroke-width="5"/>`]],
+  tanuki: [
+    ['t1', 'とっくり', 't', 2, at(98, 112, 1, 10, `<path d="M-5-26H5V-14Q17-6 15 12Q13 24 0 24T-15 12Q-17-6-5-14Z" fill="#c98a5a"/><path d="M5-26V-14Q17-6 15 12Q13 24 0 24Q10 8 2-26Z" fill="#a5683e"/><circle cy="5" r="8" fill="#fff3d0"/><path d="M-6-18H6" stroke="${RED}" stroke-width="4"/>`)],
+    ['h1', '大きなかさ', 'h', 3, kasa('#d9a45a', '#a87432')],
+    ['t2', 'つづみ', 't', 5, at(96, 114, 1, -18, `<path d="M-18-16L18 16V-16L-18 16Z" fill="${RED}"/><ellipse cx="-18" rx="7" ry="20" fill="#fff3d0" stroke="${GD}" stroke-width="3"/><ellipse cx="18" rx="7" ry="20" fill="#fff3d0" stroke="${GD}" stroke-width="3"/><path d="M-16-16L16 8M-16 16L16-8" stroke="${GOLD}" stroke-width="2.500"/>`)],
+    ['b1', 'もみじの山', 'b', 7, [[10, 20, 1, 0], [32, 2, .8, 30], [108, 18, 1, -20], [88, 0, .8, 10], [2, 60, 1.1, 50], [118, 58, 1.1, 12], [8, 98, 1, 70], [112, 100, 1.100, -40], [60, -2, .7, 15]].map((a, i) => mo(...a, ['#e2402f', '#f0883c', '#f2b632'][i % 3])).join('')],
+    ['h2', '金のはっぱ', 'h', 9, `<path d="M36 22Q26-10 62-8Q96-8 84 20Q70 4 36 22Z" fill="${GOLD}"/><path d="M62-8Q96-8 84 20Q74 6 60 8Z" fill="${GD}"/><path d="M40 20Q58 0 80-1" stroke="#fff3d0" stroke-width="3" fill="none"/>`],
+    ['b2', 'お月見の夜', 'b', 12, full('#ffe38c') + [4, 14, 106, 116].map((x, i) => `<path d="M${x} 140Q${x + 2} 80 ${x + (i < 2 ? 4 : -4)} 44" stroke="#8a9a4a" stroke-width="3" fill="none"/><ellipse cx="${x + (i < 2 ? 5 : -5)}" cy="40" rx="5" ry="18" fill="#d9ab5c" transform="rotate(${i < 2 ? 16 : -16} ${x} 50)"/>`).join('')]],
+  kitsune: [
+    ['t1', '油あげ', 't', 2, at(94, 116, 1, -12, `<path d="M-22 14L0-22 22 14Q0 22-22 14Z" fill="#f5cf7a" stroke="#8a5218" stroke-width="2.500"/><path d="M0-22L22 14Q10 19 0 18Z" fill="#c07f28"/><path d="M-10 6l4-6M-2 10l4-7" stroke="#fff3d0" stroke-width="3" stroke-linecap="round"/>`)],
+    ['h1', 'おまつりのお面', 'h', 3, at(88, 22, 1, 20, `<path d="M-17-14L-12-24-3-15H3L12-24 17-14Q18 8 0 18Q-18 8-17-14Z" fill="#fff" stroke="#d5cfe0" stroke-width="1.500"/><path d="M-10-4q4-4 8 0M2-4q4-4 8 0" stroke="${INK}" stroke-width="2.500" fill="none"/><path d="M-13-17l1-4 4 4zM13-17l-1-4-4 4z" fill="${RED}"/><circle cy="10" r="2.500" fill="${INK}"/><path d="M-14 4l6 2M14 4l-6 2" stroke="${RED}" stroke-width="2.500"/>`)],
+    ['t2', '金のすず', 't', 5, `<path d="M96 84v14" stroke="${RED}" stroke-width="6"/><circle cx="96" cy="116" r="19" fill="${GOLD}"/><path d="M96 97a19 19 0 0 1 0 38q14-19 0-38" fill="${GD}"/><path d="M78 114H114" stroke="#fff3d0" stroke-width="3"/><circle cx="96" cy="122" r="4" fill="${INK}"/><path d="M96 122v12" stroke="${INK}" stroke-width="3"/>`],
+    ['b1', 'きつね火', 'b', 7, [[6, 44, 1], [114, 40, 1], [0, 92, .8], [60, 6, .9], [120, 86, .8]].map(([x, y, s]) => at(x, y, s, 0, `<path d="M4-28Q4-14 13-8Q10-14 12-19Q22-4 15 10Q10 20 0 20T-15 8Q-18-4-8-14Q-8-8-4-8Q-4-20 4-28Z" fill="#4aa3df"/><path d="M0-8Q9 4 6 11Q4 17 0 17T-7 10Q-7 2 0-8Z" fill="#e6f8ff"/>`)).join('')],
+    ['h2', '花のかんむり', 'h', 9, `<path d="M26 34Q60 14 94 34" stroke="#3f7d45" stroke-width="6" fill="none"/>` + fl(30, 30, 1.200, '#fff', GOLD) + fl(45, 23, 1.200, '#ffb3cb', RED) + fl(60, 20, 1.400, '#ffd561', RED) + fl(75, 23, 1.200, '#ffb3cb', RED) + fl(90, 30, 1.200, '#fff', GOLD)],
+    ['b2', '赤いとりい', 'b', 12, `<path d="M8 140V14H22V140ZM98 140V14H112V140Z" fill="${RED}"/><path d="M4 30H116V42H4Z" fill="#b92c20"/><path d="M-6-6Q60 8 126-6L122 12Q60 22-2 12Z" fill="${RED}"/><path d="M-6-8Q60 6 126-8L125-1Q60 13-5-1Z" fill="${INK}"/>`]],
+  tengu: [
+    ['t1', 'まきもの', 't', 2, at(96, 116, 1, -24, `<path d="M-24-9H24V9H-24Z" fill="#3f7d45"/><path d="M-6-9H6V9H-6Z" fill="${RED}"/><path d="M-30-5H-24V5H-30ZM24-5H30V5H24Z" fill="${GD}"/><path d="M-24-9H-18V9H-24ZM18-9H24V9H18Z" fill="${GOLD}"/>`)],
+    ['h1', '赤いはちまき', 'h', 3, `<path d="M24 42Q60 20 96 42L94 31Q60 9 26 31Z" fill="#fff"/><circle cx="60" cy="26" r="6.500" fill="${RED}"/><path d="M94 34L116 22 112 36 120 46 95 42Z" fill="#fff" stroke="#d5cfe0" stroke-width="1.500"/>`],
+    ['t2', '羽うちわ', 't', 5, at(98, 124, 1, 14, [-60, -36, -12, 12, 36, 60].map((r, i) => `<path d="M0 0Q-12-28 0-46Q12-28 0 0Z" fill="${i % 2 ? '#2f7a4f' : '#4e9a5e'}" transform="rotate(${r})"/>`).join('') + `<path d="M0-4V16" stroke="#5b341c" stroke-width="7" stroke-linecap="round"/>`)],
+    ['b1', 'あらしの雲', 'b', 7, `<path d="M-4 60Q-8 34 14 32Q18 6 46 8Q62-10 84 6Q108 4 108 30Q130 36 124 62Z" fill="#8f98c8"/><path d="M2 64L-4 92H8L2 122 26 82H14L22 64ZM112 62L104 88H114L108 116 128 80H118Z" fill="${GOLD}"/>`],
+    ['h2', '金のときん', 'h', 9, `<path d="M42 24L50-6H70L78 24Q60 16 42 24Z" fill="${GOLD}"/><path d="M60-6H70L78 24Q70 20 60 20Z" fill="${GD}"/><path d="M28 34Q60 14 92 34" stroke="${RED}" stroke-width="4" fill="none"/><circle cx="60" cy="8" r="4.500" fill="${RED}"/><circle cx="30" cy="38" r="6" fill="#fff"/><circle cx="90" cy="38" r="6" fill="#fff"/>`],
+    ['b2', '大きなにじ', 'b', 12, ['#e2402f', '#f0883c', '#ffd561', '#4e9a5e', '#3f8fd0', '#8f6fd0'].map((c, i) => `<circle cx="60" cy="66" r="${64 - i * 6}" fill="none" stroke="${c}" stroke-width="6.500"/>`).join('')]],
+};
+
+</script>
+<script>
+{
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const app = $('#app'), KEY = 'hyakunin-tabi-1';
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuf(a).slice(0, n);
+const P = n => POEMS[n - 1];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---- きろく（プレイヤーごと。この端末に残し、スプレッドシート版ではシートにも送る） ----
+const WEB = true; // GitHub Pages に置く画面では true（build.py が入れる）
+const CLOUD = WEB || !!window.google?.script?.run;
+const APP = 4, URL0 = 'https://script.google.com/macros/s/AKfycbz99UCKtMBAbli-h9yl0hD9ZfKhMl7RCDafoH_-BiKcmlvydq50NGTZX8r1KNdwB6KB/exec'; // 家族版の番号とアドレス（build.py が入れる）
+const mem = {}, store = { // ブラウザに保存できない設定でも、遊んでいる間は動くようにする
+  get: k => { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch (e) { return mem[k] ?? null; } },
+  set: (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
+  del: k => { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} },
+};
+const parse = t => { try { return JSON.parse(t); } catch (e) { return null; } };
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const META = 'hyakunin-tabi-players', local = id => `${KEY}:${id}`;
+const M = Object.assign({code: '', cur: '', ps: []}, parse(store.get(META))); // ps：{id, name, rev, dirty, lv, ok, av}
+const saveM = () => store.set(META, JSON.stringify(M));
+const fresh = () => ({m: {}, stop: {}, days: [], best: 0, win: 0, sound: true, k: {}, tr: {}, foe: {}, fast: 0, perf: 0, fix: 0, bwin: 0, av: 'hime', fc: 0, xp: 0, cx: {}, eq: {}, dice: 0, rolls: 0, six: 0, bonus: {x: 0, left: 0}, help: {}});
+const S = fresh();
+const saveL = () => { if (picked && M.cur) store.set(local(M.cur), JSON.stringify(S)); };
+const save = () => { if (!picked || !M.cur) return; saveL(); const p = me(); if (p) { Object.assign(p, {lv: level().l, ok: done(), av: S.av, eq: S.eq[S.av]}); if (CLOUD) { p.dirty = (p.dirty || 0) + 1; plan(4000); } saveM(); } };
+const me = () => M.ps.find(p => p.id === M.cur);
+const day = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+// s：おぼえた度（0〜5、3以上で「おぼえた」）、w：にがて度
+function mark(n, ok) {
+  const m = S.m[n] ||= {s: 0, w: 0}, was = {...m};
+  m.s = clamp(m.s + (ok ? 1 : -1), 0, 5); m.w = clamp(m.w + (ok ? -1 : 2), 0, 4);
+  const t = day(); if (!S.days.includes(t)) S.days.push(t);
+  if (ok && was.w > 0 && m.w === 0) S.fix++;
+  let x = ok ? (was.s >= 5 ? 5 : 10) : 2; // おぼえきった歌は少なめ、まちがえても少しもらえる
+  if (m.s >= 3 && !m.got) { m.got = 1; x += 30; } // はじめて「おぼえた」になったごほうび
+  return addXp(x);
+}
+const lv = n => { const m = S.m[n]; return !m ? 0 : m.s >= 3 ? 3 : 1; };
+const done = () => POEMS.filter(p => lv(p.n) === 3).length;
+const weak = () => POEMS.filter(p => S.m[p.n]?.w > 0).map(p => p.n);
+const RANKS = [[0, '見ならい'], [5, 'かるた入門'], [15, '歌の友だち'], [30, '歌の達人'], [50, '名人のたまご'], [75, '名人'], [100, 'かるた王']];
+const rank = () => RANKS.filter(r => done() >= r[0]).at(-1);
+function streak() { let c = 0; const d = new Date(); if (!S.days.includes(day(d))) d.setDate(d.getDate() - 1); while (S.days.includes(day(d))) { c++; d.setDate(d.getDate() - 1); } return c; }
+
+// ---- レベル・ごほうび・トロフィー ----
+const need = l => 50 + (l - 1) * 25; // 次のレベルまでに必要な けいけんち
+function level() { let l = 1, x = S.xp; while (x >= need(l)) x -= need(l++); return {l, x, n: need(l)}; }
+const AVS = [['hime', 'ひめ', 1], ['tono', 'とのさま', 2], ['bozu', 'ぼうさん', 4], ['tanuki', 'たぬき', 6], ['kitsune', 'きつね', 9], ['tengu', 'てんぐ', 12]];
+const COLS = [['#1f6b4a', '松のみどり', 1], ['#b92c20', 'もみじの赤', 3], ['#23679a', '海の青', 5], ['#c2557a', 'さくら色', 8], ['#5b4a9e', 'ふじのむらさき', 11], ['#b07a00', '名人の金', 15]];
+const paint = () => document.documentElement.style.setProperty('--fc', COLS[S.fc][0]);
+// なかよしレベル：いっしょに旅をした なかまだけが上がり、装備がふえる
+const cneed = l => 60 + (l - 1) * 30;
+function clevel(k) { let l = 1, x = S.cx[k] || 0; while (x >= cneed(l)) x -= cneed(l++); return {l, x, n: cneed(l)}; }
+const avName = k => AVS.find(a => a[0] === k)[1];
+const gears = () => Object.keys(GEAR).reduce((n, k) => { const l = clevel(k).l; return n + GEAR[k].filter(g => g[3] <= l).length; }, 0);
+const hero = (c = '') => ch(S.av, c, S.eq[S.av]);
+const cnt = f => POEMS.filter(f).length, got = p => lv(p.n) === 3, season = k => cnt(p => p.th === k && got(p));
+const stopN = k => Object.values(S.stop).filter(s => s >= k).length;
+// [id, 文字, 名前, 条件, 色(0銅 1銀 2金), 目標, 今の数]
+const TROPHY = [
+  ['go1', '旅', '旅の始まり', '宿を1つクリアする', 0, 1, () => stopN(1)],
+  ['go10', '旅', '旅のとちゅう', '宿を10こクリアする', 1, 10, () => stopN(1)],
+  ['go20', '旅', '旅の終点', '20の宿を全部クリアする', 2, 20, () => stopN(1)],
+  ['st1', '星', '一番星', '宿のクイズで星3つを取る', 0, 1, () => stopN(3)],
+  ['st10', '星', '星あつめ', '10の宿で星3つを取る', 1, 10, () => stopN(3)],
+  ['st20', '星', '満天の星', '20の宿全部で星3つを取る', 2, 20, () => stopN(3)],
+  ['ok5', '歌', '歌のめばえ', '5首おぼえる', 0, 5, done],
+  ['ok20', '歌', '歌の小づつみ', '20首おぼえる', 0, 20, done],
+  ['ok50', '歌', '半分とうたつ', '50首おぼえる', 1, 50, done],
+  ['ok100', '歌', '百首せいは', '百首ぜんぶおぼえる', 2, 100, done],
+  ['one', '字', 'むすめふさほせ', '1字決まりの7首をおぼえる', 1, 7, () => cnt(p => p.kim === 1 && got(p))],
+  ['haru', '春', '春のたより', '春の歌6首をおぼえる', 1, 6, () => season('春')],
+  ['natsu', '夏', '夏のたより', '夏の歌4首をおぼえる', 1, 4, () => season('夏')],
+  ['aki', '秋', '秋のたより', '秋の歌16首をおぼえる', 1, 16, () => season('秋')],
+  ['fuyu', '冬', '冬のたより', '冬の歌6首をおぼえる', 1, 6, () => season('冬')],
+  ['tanuki', '勝', 'たぬきに勝った', 'かるた勝負で、たぬきに勝つ', 0, 1, () => S.foe.tanuki || 0],
+  ['kitsune', '勝', 'きつねに勝った', 'かるた勝負で、きつねに勝つ', 1, 1, () => S.foe.kitsune || 0],
+  ['tengu', '勝', 'てんぐに勝った', 'かるた勝負で、てんぐに勝つ', 2, 1, () => S.foe.tengu || 0],
+  ['win20', '勝', 'かるたの強者', 'かるた勝負で20回勝つ', 2, 20, () => S.win],
+  ['perf', '全', 'ひとりじめ', '12まい以上の勝負で、1まいも取られずに勝つ', 2, 1, () => S.perf],
+  ['fast', '早', '早取り名人', '上の句だけで50まい取る', 1, 50, () => S.fast],
+  ['at100', '決', '耳がいい', '決まり字60秒で100点を取る', 0, 100, () => S.best],
+  ['at300', '決', '地ごく耳', '決まり字60秒で300点を取る', 1, 300, () => S.best],
+  ['at500', '決', '音の名人', '決まり字60秒で500点を取る', 2, 500, () => S.best],
+  ['fix', '直', 'にがてこくふく', 'にがてな歌を10回こくふくする', 1, 10, () => S.fix],
+  ['d3', '日', '三日ぼうずじゃない', '3日れんぞくで練習する', 0, 3, streak],
+  ['d7', '日', '一週間の旅', '7日れんぞくで練習する', 1, 7, streak],
+  ['d30', '日', '一か月の旅', '30日れんぞくで練習する', 2, 30, streak],
+  ['bou', '運', '運も実力', 'ぼうずめくりで一番になる', 0, 1, () => S.bwin],
+  ['g5', '装', 'おしゃれさん', '装備を5こ集める', 0, 5, gears],
+  ['g18', '装', '着がえ名人', '装備を18こ集める', 1, 18, gears],
+  ['g36', '装', '宝の蔵', '装備を36こ全部集める', 2, 36, gears],
+  ['dice', '賽', 'サイコロずき', 'サイコロを10回ふる', 0, 10, () => S.rolls],
+  ['six', '六', '大当たり', 'サイコロで六の目を3回出す', 1, 3, () => S.six],
+];
+const pend = {from: 0, tr: [], it: []}; let gained = 0; // まだお祝いしていないもの、この勝負でもらった けいけんち
+function check(quiet) {
+  for (const t of TROPHY) if (!S.tr[t[0]] && t[6]() >= t[5]) { S.tr[t[0]] = day(); if (!quiet) pend.tr.push(t); }
+  save();
+}
+const boost = () => S.bonus.left > 0 ? S.bonus.x : 1;
+function addXp(x) {
+  x *= boost(); const a = level().l, c = clevel(S.av).l; S.xp += x; S.cx[S.av] = (S.cx[S.av] || 0) + x; gained += x;
+  if (level().l > a) pend.from ||= a;
+  const d = clevel(S.av).l; if (d > c) pend.it.push(...GEAR[S.av].filter(g => g[3] > c && g[3] <= d).map(g => [S.av, g]));
+  check(); return x;
+}
+// 外から来たきろく（保存・シート・引っこしコード）は、知っている形のものだけ受け取る
+function clean(o) {
+  const f = fresh(), N = (v, hi = 1e7) => Number.isFinite(v) ? clamp(Math.round(v), 0, hi) : 0, isDay = d => /^\d{4}-\d{1,2}-\d{1,2}$/.test(d), obj = v => v && typeof v === 'object' ? v : {};
+  if (!o || typeof o !== 'object') return f;
+  for (const [n, m] of Object.entries(obj(o.m))) if (P(+n) && m) { f.m[+n] = {s: N(m.s, 5), w: N(m.w, 4)}; if (m.got) f.m[+n].got = 1; }
+  for (const [n, v] of Object.entries(obj(o.stop))) if (+n >= 1 && +n <= 20) f.stop[+n] = N(v, 3);
+  f.days = (Array.isArray(o.days) ? o.days : []).filter(isDay).slice(-400);
+  for (const k of ['best', 'win', 'fast', 'perf', 'fix', 'bwin', 'rolls', 'six', 'xp']) f[k] = N(o[k]);
+  f.dice = N(o.dice, 5); f.sound = o.sound !== false; f.fc = N(o.fc, COLS.length - 1); if (GEAR[o.av]) f.av = o.av;
+  for (const k of Object.keys(FOES)) if (obj(o.foe)[k]) f.foe[k] = N(o.foe[k]);
+  for (const t of TROPHY) if (isDay(obj(o.tr)[t[0]])) f.tr[t[0]] = o.tr[t[0]];
+  for (const k of Object.keys(GEAR)) { if (obj(o.cx)[k]) f.cx[k] = N(o.cx[k]); const e = obj(obj(o.eq)[k]); for (const g of GEAR[k]) if (e[g[2]] === g[0]) (f.eq[k] ||= {})[g[2]] = g[0]; }
+  f.bonus = {x: N(obj(o.bonus).x, 5), left: N(obj(o.bonus).left, 6e5)};
+  for (const k of Object.keys(HELP)) if (obj(o.help)[k]) f.help[k] = 1;
+  const k = obj(o.k); if (/^\w{1,8}$/.test(k.range)) f.k.range = k.range; if (FOES[k.foe]) f.k.foe = k.foe; for (const x of ['cnt', 'spd', 'seion']) if (k[x] !== undefined) f.k[x] = N(k[x], 999);
+  // 前の版から：練習した分の けいけんち と、いまのなかまの なかよしレベル
+  if (o.xp === undefined) { for (const m of Object.values(f.m)) { f.xp += m.s * 10; if (m.s >= 3) { m.got = 1; f.xp += 30; } } for (const v of Object.values(f.stop)) f.xp += v * 20; }
+  if (o.cx === undefined && f.xp) f.cx[f.av] = f.xp;
+  return f;
+}
+function use(o) { Object.assign(S, clean(o)); pend.from = 0; pend.tr = []; pend.it = []; check(true); paint(); sndLabel(); bonusBar(); }
+// 2つの端末で同時に進んだときは、進んでいる方を残してまとめる
+function merge(a, b) {
+  const o = clean(a); b = clean(b); const mx = (x, y) => { for (const k in y) x[k] = Math.max(x[k] || 0, y[k]); };
+  for (const k of ['best', 'win', 'fast', 'perf', 'fix', 'bwin', 'rolls', 'six', 'xp', 'dice']) o[k] = Math.max(o[k], b[k]);
+  mx(o.cx, b.cx); mx(o.stop, b.stop); mx(o.foe, b.foe); mx(o.help, b.help);
+  for (const n in b.m) { const x = o.m[n], y = b.m[n]; if (!x) o.m[n] = y; else { if (y.s > x.s) { x.s = y.s; x.w = y.w; } if (y.got) x.got = 1; } }
+  o.tr = {...b.tr, ...o.tr}; o.days = [...new Set([...o.days, ...b.days])].sort((x, y) => new Date(x.replace(/-/g, '/')) - new Date(y.replace(/-/g, '/')));
+  return o;
+}
+const MET = [['#cd8250', '#9c5a30'], ['#c3cad8', '#8f98ad'], ['#f5b921', '#c98a00']];
+const cup = (t, on) => { const [a, b] = on ? MET[t[4]] : ['#b9b3c9', '#9d96b0']; return `<svg class="cup" viewBox="0 0 100 110" aria-hidden="true"><path d="M24 22H8q0 34 28 34M76 22h16q0 34-28 34" fill="none" stroke="${b}" stroke-width="7"/><path d="M20 10h60q2 58-30 62Q18 68 20 10z" fill="${a}"/><path d="M62 10h18q2 58-30 62 16-14 12-62z" fill="${b}"/><path d="M44 70h12l3 18H41z" fill="${b}"/><rect x="28" y="86" width="44" height="16" rx="4" fill="${on ? '#5b341c' : '#857d99'}"/><circle cx="50" cy="38" r="20" fill="#fffdf4"/><text x="50" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="${on ? '#2a2350' : '#9d96b0'}">${on ? t[1] : '？'}</text></svg>`; };
+const xpBar = () => { const v = level(); return `<div class="xp"><b>レベル${v.l}</b><div class="bar"><i style="width:${v.x / v.n * 100}%"></i></div><span class="small">あと${v.n - v.x}</span></div>`; };
+const cBar = k => { const v = clevel(k), nx = GEAR[k].find(g => g[3] > v.l); return `<div class="xp"><b>なかよし${v.l}</b><div class="bar pink"><i style="width:${v.x / v.n * 100}%"></i></div><span class="small">あと${v.n - v.x}</span></div>${nx ? `<p class="small">つぎの装備「${nx[1]}」は なかよし${nx[3]}で もらえるよ。</p>` : '<p class="small">装備はぜんぶ集まった！</p>'}`; };
+const prize = () => pend.from || pend.tr.length || pend.it.length ? '<div class="prize"><b>ごほうびがあるよ！</b><button class="btn main" data-prize>ごほうびを見る</button></div>' : '';
+// 終わった直後の連打で、結果の画面が消えたり別の画面に進んだりしないように、少しの間タップを受けつけない
+let holdTo = 0;
+function hold(ms = 1200) { holdTo = performance.now() + ms; document.body.classList.add('hold'); setTimeout(() => { if (performance.now() >= holdTo - 20) document.body.classList.remove('hold'); }, ms); }
+addEventListener('click', e => { if (performance.now() < holdTo) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+const gainBox = () => `${prize()}<div class="panel gain">${hero()}<div class="stack" style="gap:6px"><b>けいけんち ＋${gained}</b>${xpBar()}${cBar(S.av)}</div></div>${wonDie ? `<div class="panel gain">${die(6, 'mini')}<div class="row"><p style="flex:1 1 180px"><b>サイコロを1こもらった！</b><br><span class="small">持っている数 ${S.dice}こ（5こまで）</span></p><button class="btn" data-go="sai" style="background:var(--soft)">サイコロをふる</button></div></div>` : ''}`;
+let wonDie = false;
+const giveDie = () => { if (S.dice < 5) { S.dice++; wonDie = true; } };
+const start0 = () => { gained = 0; wonDie = false; inGame = true; };
+function celebrate() { // 遊びのとちゅうではなく、終わったときにまとめてお祝いする
+  if (!pend.from && !pend.tr.length && !pend.it.length) return;
+  const d = $('#cel'), now = level().l, up = pend.from, t = pend.tr, it = pend.it, isNew = x => up && x[2] > up && x[2] <= now;
+  const gift = [...AVS.filter(isNew).map(x => `<div>${ch(x[0])}なかま「${x[1]}」</div>`), ...COLS.filter(isNew).map(x => `<div><span class="chip" style="background:${x[0]}"></span>ふだの色「${x[1]}」</div>`), ...it.map(([k, g]) => `<div>${ch(k, '', {[g[2]]: g[0]})}装備「${g[1]}」</div>`)];
+  d.innerHTML = `<div class="petals" aria-hidden="true">${[...Array(22)].map((_, i) => `<i style="left:${i * 37 % 100}%;animation-delay:${-i * .37}s;background:${['#ffc4d4', '#f2b632', '#e2402f'][i % 3]}"></i>`).join('')}</div><div class="panel q">${up ? `<h2>レベル${now}になった！</h2>${hero()}` : it.length ? `<h2>${avName(it[0][0])}と もっと なかよしになった！</h2>` : '<h2>トロフィーをもらった！</h2>'}
+${gift.length ? `<h3>ごほうび</h3><div class="gifts">${gift.join('')}</div>` : ''}${t.length ? `${up || it.length ? '<h3>トロフィーももらった！</h3>' : ''}<div class="gifts">${t.map(x => `<div>${cup(x, 1)}${x[2]}<span class="small">${x[3]}</span></div>`).join('')}</div>` : ''}
+<div class="row mid"><button class="btn main" id="c-ok">やったね！</button>${gift.length || t.length ? '<button class="btn" id="c-room" style="background:var(--soft)">わたしの部屋で見る</button>' : ''}</div></div>`;
+  pend.from = 0; pend.tr = []; pend.it = []; fan();
+  $('#c-ok').onclick = () => d.close(); if ($('#c-room')) $('#c-room').onclick = () => { d.close(); go('heya'); };
+  if (!d.open) d.showModal(); d.scrollTop = 0; hold(800);
+}
+function heya() {
+  const l = level().l, n = Object.keys(S.tr).length, open = x => x[2] <= l;
+  view('わたしの部屋', `<div class="panel me big-me">${hero()}<div class="stack" style="gap:10px"><h2>${esc(me().name)}の${avName(S.av)}</h2><p>${rank()[1]}</p>${xpBar()}${cBar(S.av)}</div></div>
+<div class="panel stack"><h3>${avName(S.av)}の装備</h3><p class="small">${avName(S.av)}といっしょに遊ぶと、なかよしレベルが上がって装備がふえるよ。タップで着がえよう。</p><div class="picks" id="y-eq">${GEAR[S.av].map(g => { const ok = g[3] <= clevel(S.av).l, on = S.eq[S.av]?.[g[2]] === g[0]; return `<button data-v="${g[0]}" aria-pressed="${on}" ${ok ? '' : 'disabled'}>${ch(S.av, '', {[g[2]]: g[0]})}${ok ? g[1] : '？？？'}<span class="small">${ok ? (on ? 'つけている' : {h: '頭', t: '手', b: 'うしろ'}[g[2]]) : `なかよし${g[3]}`}</span></button>`; }).join('')}</div>
+<h3>なかまをえらぶ</h3><div class="picks" id="y-av">${AVS.map(x => `<button data-v="${x[0]}" aria-pressed="${S.av === x[0]}" ${open(x) ? '' : 'disabled'}>${ch(x[0], '', S.eq[x[0]])}${open(x) ? x[1] : '？？？'}<span class="small">${open(x) ? `なかよし${clevel(x[0]).l}` : `レベル${x[2]}で会える`}</span></button>`).join('')}</div>
+<h3>ふだの色をえらぶ</h3><div class="picks" id="y-fc">${COLS.map((x, i) => `<button data-v="${i}" aria-pressed="${S.fc === i}" ${open(x) ? '' : 'disabled'}><span class="chip" style="background:${open(x) ? x[0] : '#b9b3c9'}"></span>${open(x) ? x[1] : `<span class="small">レベル${x[2]}でもらえる</span>`}</button>`).join('')}</div></div>
+<div class="panel stack"><div class="row"><h2 style="flex:1">トロフィー</h2><b>${n} / ${TROPHY.length}</b></div><div class="tros">${TROPHY.map(t => { const on = !!S.tr[t[0]], v = Math.min(t[6](), t[5]); return `<div class="${on ? '' : 'off'}">${cup(t, on)}<b>${t[2]}</b><span class="small">${t[3]}</span>${on ? `<span class="small">${S.tr[t[0]].replace(/-/g, '/')}</span>` : `<div class="bar"><i style="width:${v / t[5] * 100}%"></i></div><span class="small">${v} / ${t[5]}</span>`}</div>`; }).join('')}</div></div>`, 'home', 'heya');
+  const on = (id, f) => $(id).onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; f(b.dataset.v); save(); paint(); beep(660, 880); const y = scrollY; heya(); scrollTo(0, y); $(`${id} [data-v="${b.dataset.v}"]`).focus({preventScroll: true}); };
+  on('#y-av', v => S.av = v); on('#y-fc', v => S.fc = +v);
+  on('#y-eq', v => { const g = GEAR[S.av].find(g => g[0] === v), e = S.eq[S.av] ||= {}; if (e[g[2]] === v) delete e[g[2]]; else e[g[2]] = v; });
+}
+
+// ---- 音 ----
+let ac;
+function beep(...f) {
+  if (!S.sound) return;
+  try { ac ||= new AudioContext(); ac.resume(); f.forEach((h, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .1; o.type = 'triangle'; o.frequency.value = h; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .25); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .26); }); } catch (e) {}
+}
+const yes = () => beep(660, 880, 1100), no = () => beep(220, 180), fan = () => beep(523, 659, 784, 1047, 1319);
+const synth = window.speechSynthesis;
+let voice; const loadV = () => { const v = synth?.getVoices().filter(v => v.lang.replace('_', '-').startsWith('ja')) || []; voice = v.find(x => /Kyoko|O-ren|Google|Nanami/.test(x.name)) || v[0]; };
+if (synth) { loadV(); synth.addEventListener?.('voiceschanged', loadV); }
+function speak(t, end, rate = .75, begin) {
+  if (!S.sound || !synth || !voice) return false;
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.voice = voice; u.rate = rate;
+  if (end) u.onend = u.onerror = () => { const f = end; end = null; f?.(); }; if (begin) u.onstart = begin;
+  synth.speak(u); speak.u = u; return true;
+}
+// 五・七・五・七・七を、どの句も8拍ぶんの同じ間かくで読み始める（5音の句は、3拍の休みが入る）
+// 間かくは、その端末の声が7音の句を読むのにかかった時間から決める
+let reading = 0;
+const beats = t => t.replace(/[ゃゅょぁぃぅぇぉ\s]/g, '').length;
+const rests = t => Math.max(.5, 8 - beats(t));
+const span = {}; // 読む速さごとの、1句の間かく（ミリ秒）
+function recite(ku, end, rate = .75) {
+  const my = ++reading; let T = span[rate] || 1200 / rate, lag = 120;
+  const step = i => {
+    const call = Date.now(); let t0 = 0;
+    return speak(ku[i].replace(/は$/, 'わ'), () => { // 句の終わりの「は」は、どの歌でも助詞
+      if (my !== reading) return;
+      const t = Date.now(), d = t - (t0 || call), n = beats(ku[i]); if (t0) lag = clamp(t0 - call, 0, 400);
+      if (n === 7 && t0) span[rate] = clamp(((span[rate] || d * 8 / 7) + d * 8 / 7) / 2, 900 / rate, 2000 / rate);
+      if (i + 1 === ku.length) return end?.();
+      if (n >= 7) T = Math.max(T, d + 60); // 短い句がおくれるのは声の準備のせいなので、全体は遅くしない
+      later(() => { if (my === reading) step(i + 1); }, Math.max(20, T - d - lag));
+    }, rate, () => t0 = Date.now());
+  };
+  return step(0);
+}
+const hush = () => { reading++; synth?.cancel(); };
+
+// ---- 歌の表示 ----
+const raw = g => g.map(u => u.h).join(''), yomi = g => g.map(u => u.m).join('');
+const ru = u => u.h === u.m ? u.h : `<ruby>${u.h}<rt>${u.m}</rt></ruby>`;
+const seg = p => [...p.kami, ...p.shimo];
+function kana(g) { return g.map(ru).join(''); }
+function firstSeg(p, hl = true) { // 決まり字を色つきにする（句をまたぐ6字決まりにも対応）
+  let left = hl ? p.kim : 0;
+  return p.kami.map(g => g.map(u => { const on = left > 0; left -= u.m.length; return on ? `<b class="k">${ru(u)}</b>` : ru(u); }).join(''));
+}
+const uta = (p, c = '') => `<div class="uta ${c}">${[...firstSeg(p), ...p.shimo.map(kana)].map(x => `<p>${x}</p>`).join('')}</div>`;
+const yoko = a => `<div class="yoko">${a.map(x => `<span>${x}</span>`).join('')}</div>`;
+const who = p => `<ruby>${p.who}<rt>${p.whoK}</rt></ruby>`;
+const kimText = p => { let l = p.kim, s = ''; for (const u of p.kami.flat()) { if (l <= 0) break; s += ru(u); l -= u.m.length; } return s; };
+function fuda(p, at = '') {
+  let t = p.shimo.map(raw).join(''); if (S.k.seion) t = t.normalize('NFD').replace(/゙/g, '').normalize('NFC');
+  return `<button class="fuda" data-n="${p.n}" ${at} aria-label="${p.shimo.map(raw).join(' ')}"><div><b>${t.match(/.{1,5}/g).join('\n')}</b></div></button>`;
+}
+const THEME = {春: '春の歌', 夏: '夏の歌', 秋: '秋の歌', 冬: '冬の歌', 恋: '<ruby>恋<rt>こい</rt></ruby>の歌', 旅: '旅の歌', 別: '別れの歌', 雑: 'いろいろな歌'};
+const card = (p, c = '') => `<div class="pw">${pic(p)}</div><div class="tx">${uta(p, c)}<p style="text-align:center">${who(p)}</p></div>
+<div class="mean"><p><b>${p.n}番　${THEME[p.th]}</b></p><p>${p.mean}</p><p class="small">決まり字は「<b class="k">${kimText(p)}</b>」。「${kimText(p)}」と聞こえたら「${kana(p.shimo[0])}」の ふだを取ろう。</p><p class="kan">${p.kanji.join('　')}</p></div>`;
+const star = on => `<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.6 5.7 21.500l1.600-7.200L2 9.600 9 9z" fill="${on ? '#f2a900' : '#d5cfe0'}"/></svg>`;
+const stars = n => `<div class="st" role="img" aria-label="星${n}つ">${[1, 2, 3].map(i => star(i <= n)).join('')}</div>`;
+const sayBox = (c, t) => `<div class="say">${ch(c)}<div aria-live="polite">${t}</div></div>`;
+const readP = p => { hush(); recite([...p.kami, ...p.shimo].map(yomi)); };
+
+function open(n) {
+  const d = $('#dlg'), p = P(n);
+  d.innerHTML = `<div class="card">${card(p)}</div><div class="row mid"><button class="btn" id="d-prev" ${n === 1 ? 'disabled' : ''}>前の歌</button><button class="btn" id="d-read">読み上げる</button><button class="btn" id="d-next" ${n === 100 ? 'disabled' : ''}>次の歌</button><button class="btn main" id="d-close">とじる</button></div>`;
+  $('#d-prev').onclick = () => open(n - 1); $('#d-next').onclick = () => open(n + 1); $('#d-read').onclick = () => readP(p); $('#d-close').onclick = () => d.close();
+  if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+$('#dlg').addEventListener('close', hush);
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
+app.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(+b.dataset.open); const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); const z = e.target.closest('[data-prize]'); if (z) { z.closest('.prize').remove(); celebrate(); } });
+
+// ---- 画面の切りかえ ----
+// やり方を見ている間は、時計も相手も止まる
+let run = 0, stopAt = 0, lost = 0, inGame = false; const timers = new Set();
+const now = () => (stopAt || Date.now()) - lost;
+const arm = t => { t.at = Date.now(); t.id = setTimeout(() => { timers.delete(t); if (t.r === run) t.f(); }, t.ms); };
+const later = (f, ms) => { const t = {f, ms, r: run}; timers.add(t); if (!stopAt) arm(t); return t; };
+const reset = () => { run++; inGame = false; timers.forEach(t => clearTimeout(t.id)); timers.clear(); hush(); };
+function pause() { if (stopAt) return; stopAt = Date.now(); synth?.pause(); timers.forEach(t => { clearTimeout(t.id); t.ms = Math.max(0, t.ms - (stopAt - t.at)); }); }
+function resume() { if (!stopAt) return; lost += Date.now() - stopAt; stopAt = 0; synth?.resume(); timers.forEach(arm); }
+let here = ''; // スプレッドシート版はアドレスの # を使えないので、画面の名前を自分でおぼえる
+const go = h => { if (CLOUD) { here = h; route(); } else if (location.hash === '#' + h) route(); else location.hash = h; };
+let parent = 'home', helpKey = '';
+function view(title, html, up = 'home', hk = '') {
+  parent = up; helpKey = hk; $('#top').hidden = !title; $('#ttl').innerHTML = title || ''; $('#how').hidden = !hk; $('#back').hidden = !up;
+  app.innerHTML = title ? `<div class="wrap stack">${html}</div>` : html; bonusBar();
+  if (hk && !S.help[hk]) { S.help[hk] = 1; save(); showHelp(hk); }
+}
+const sndLabel = () => $('#snd').textContent = S.sound ? '音あり' : '音なし';
+$('#snd').onclick = () => { S.sound = !S.sound; if (!S.sound) hush(); save(); sndLabel(); };
+$('#back').onclick = () => go(parent);
+$('#how').onclick = () => showHelp(helpKey);
+let picked = false;
+function route() {
+  reset(); for (const d of $$('dialog')) if (d.open) d.close(); sndLabel(); scrollTo(0, 0);
+  if (!picked || !M.cur) return who0();
+  const h = CLOUD ? here : location.hash.slice(1), st = h.match(/^shuku-(\d+)$/);
+  if (st && +st[1] >= 1 && +st[1] <= 20) learn(+st[1]); else ({tabi, karuta, kimariji, bouzu, zukan, kiroku, heya, sai}[h] || home)();
+  later(celebrate, 300);
+}
+addEventListener('hashchange', route);
+
+// ---- ホーム ----
+const ids = s => [0, 1, 2, 3, 4].map(i => (s - 1) * 5 + 1 + i);
+const nextStop = () => { for (let i = 1; i <= 20; i++) if (!S.stop[i]) return i; return 0; };
+function home() {
+  const t = new Date(), p = P(Math.floor((new Date(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5 + .5)) * 37 % 100 + 1), nx = nextStop(), w = weak().length;
+  view('', `<div class="hero">${HERO}<h1><ruby>百人一首<rt>ひゃくにんいっしゅ</rt></ruby>たび</h1><div class="cast">${ch(S.av === 'tono' ? 'hime' : 'tono')}${hero()}${ch(S.av === 'bozu' ? 'hime' : 'bozu')}</div></div>
+<div class="go"><button class="btn main" data-go="${nx ? 'shuku-' + nx : 'tabi'}">${nx === 1 ? '旅に出る' : nx ? nx + '番目の宿へ進む' : '旅の地図を見る'}</button></div>
+<div class="wrap stack">
+<div class="row mid"><b>${esc(me().name)}さんの旅</b><button class="btn" id="h-who">プレイヤーを変える</button></div>
+<div class="games">
+<button data-go="tabi" style="background:#2f7a4f"><div class="art">${pic(P(17)).replace('class="pic"', 'class="pic" style="height:104px;width:86%;border-radius:14px"')}</div>旅の地図<span>5首ずつおぼえる</span></button>
+<button data-go="karuta" style="background:#d1492f">${ch('tanuki')}かるた勝負<span>聞いて、さがして、取る</span></button>
+<button data-go="kimariji" style="background:#5b4a9e">${ch('tengu')}<ruby>決<rt>き</rt></ruby>まり字60秒<span>はじめの音で分かるかな</span></button>
+<button data-go="bouzu" style="background:#23679a">${ch('bozu')}ぼうずめくり<span>運だめしでひと休み</span></button></div>
+<div class="two"><div class="panel me">${hero()}<div class="stack" style="gap:10px">${xpBar()}${cBar(S.av)}<div class="row"><p style="flex:1 1 130px">トロフィー ${Object.keys(S.tr).length} / ${TROPHY.length}</p><button class="btn" data-go="heya" style="background:var(--soft)">わたしの部屋</button></div></div></div>
+<div class="panel me">${die(S.dice || 1, 'mini')}<div class="stack" style="gap:10px"><h3>ごほうびサイコロ ${S.dice}こ</h3><p class="small">${S.dice ? 'ふると、けいけんちがふえるボーナスタイム！' : 'クイズや勝負でがんばると、もらえるよ。'}</p><div class="row"><button class="btn" data-go="sai" style="background:${S.dice ? 'var(--red);color:#fff' : 'var(--soft)'}">${S.dice ? 'サイコロをふる' : 'もらい方を見る'}</button></div></div></div></div>
+<div class="panel today"><div class="pw" style="padding:0">${pic(p)}</div><div class="stack"><h2>今日の一首</h2>${yoko([...firstSeg(p), ...p.shimo.map(kana)])}<div class="row"><button class="btn" data-open="${p.n}" style="background:var(--soft)">意味を見る</button></div></div></div>
+<div class="panel stack"><div class="row"><h2 style="flex:1">${rank()[1]}　${done()}首おぼえた</h2><button class="btn" data-go="zukan" style="background:var(--soft)">歌のずかん</button><button class="btn" data-go="kiroku" style="background:var(--soft)">きろくと設定</button></div><div class="bar"><i style="width:${done()}%"></i></div>${w ? `<div class="row"><p style="flex:1">にがてな歌が${w}首あるよ。</p><button class="btn" id="h-weak" style="background:var(--soft)">とっくんする</button></div>` : ''}</div></div>`);
+  $('#h-who').onclick = switchP;
+  askVer();
+  if (w) $('#h-weak').onclick = () => { reset(); quiz('にがて とっくん', pick(weak(), 5), 'home'); };
+}
+
+// ---- 旅の地図 ----
+function tabi() {
+  const nx = nextStop();
+  view('旅の地図', `${sayBox('hime', nx ? '20の宿をめぐって百首をおぼえましょう。すきな宿から始めてもいいですよ。' : 'すべての宿をめぐりましたね。星3つを目指して、もう一度どうぞ。')}<div class="map">${[...Array(20)].map((_, i) => `<button data-go="shuku-${i + 1}" class="${i + 1 === nx ? 'now' : ''}" aria-label="${i + 1}番目の宿">${pic(P(i * 5 + 1 + i % 5))}${i * 5 + 1}〜${i * 5 + 5}番${stars(S.stop[i + 1] || 0)}</button>`).join('')}</div>`, 'home', 'tabi');
+}
+
+// ---- おぼえる（5首） ----
+function learn(s) {
+  const a = ids(s); let i = 0, hide = false;
+  const draw = () => {
+    const p = P(a[i]); hush();
+    view(`${s}番目の宿`, `<div class="dots" aria-label="${i + 1}まい目、全部で5まい">${a.map((_, j) => `<i class="${j < i ? 'o' : j === i ? 'c' : ''}"></i>`).join('')}</div>
+<div class="panel card">${card(p, hide ? 'hide' : '')}</div>
+<div class="row mid"><button class="btn" id="l-read">読み上げる</button><button class="btn" id="l-hide" aria-pressed="${hide}">下の<ruby>句<rt>く</rt></ruby>をかくす</button></div>
+<div class="row mid"><button class="btn" id="l-prev" ${i ? '' : 'disabled'}>前の歌</button><button class="btn main" id="l-next">${i < 4 ? '次の歌' : 'クイズにちょうせん'}</button>${i < 4 ? '<button class="btn" id="l-skip">すぐクイズへ</button>' : ''}</div>
+<p class="small" style="text-align:center">声に出して3回読むと、おぼえやすいよ。</p>`, 'tabi', 'tabi');
+    $('#l-read').onclick = () => readP(p);
+    $('#l-hide').onclick = () => { hide = !hide; $('.uta').classList.toggle('hide', hide); $('#l-hide').setAttribute('aria-pressed', hide); };
+    $('#l-prev').onclick = () => { i--; draw(); };
+    const start = () => { reset(); quiz(`${s}番目の宿`, a, 'tabi', s); scrollTo(0, 0); };
+    $('#l-next').onclick = () => { if (i < 4) { i++; draw(); scrollTo(0, 0); } else start(); };
+    if ($('#l-skip')) $('#l-skip').onclick = start;
+  };
+  draw();
+}
+
+// ---- クイズ ----
+const others = (p, n, f) => { // まぎらわしくない「ちがう答え」を、近い番号をまぜて選ぶ
+  const seen = new Set([f(p)]), out = [];
+  for (const o of [...pick(POEMS.filter(x => x !== p && Math.abs(x.n - p.n) < 8), 2), ...shuf(POEMS)]) { if (out.length === n) break; const t = f(o); if (!seen.has(t)) { seen.add(t); out.push(o); } }
+  return out;
+};
+const choice = (p, f) => shuf([{t: f(p), ok: 1}, ...others(p, 3, f).map(o => ({t: f(o)}))]);
+const TYPES = {
+  shimo: p => ({ask: 'つづきの下の句はどれ？', body: `<div class="pw">${pic(p)}</div>${yoko(firstSeg(p))}`, opts: choice(p, x => x.shimo.map(kana).join('　'))}),
+  kami: p => ({ask: 'この下の句の、上の句はどれ？', body: yoko(p.shimo.map(kana)), opts: choice(p, x => x.kami.slice(0, 2).map(kana).join('　'))}),
+  blank: p => { const k = 1 + Math.random() * 4 | 0; return {ask: 'あいている所に入るのは？', body: yoko(seg(p).map((g, i) => i === k ? '<span class="blank">？</span>' : kana(g))), opts: choice(p, x => kana(seg(x)[k]))}; },
+  mean: p => ({ask: 'この意味の歌はどれ？', body: `<div class="pw">${pic(p)}</div><p style="text-align:left">${p.mean}</p>`, opts: choice(p, x => x.kami.slice(0, 2).map(kana).join('　'))}),
+  order: p => ({ask: '正しい順番にタップしよう', body: `<div class="pw">${pic(p)}</div>`, order: seg(p).map(kana)}),
+};
+function quiz(title, list, up, stop) {
+  const ty = shuf(['shimo', 'blank', 'mean', 'order', 'kami']);
+  const qs = [...shuf(list).map((n, i) => [n, i % 2 ? 'blank' : 'shimo']), ...shuf(list).map((n, i) => [n, ty[i % 5]])];
+  const first = qs.length, res = []; let i = 0, miss = 0; const bad = new Set();
+  start0();
+  const ask = () => {
+    if (i >= qs.length) return end();
+    const [n, t] = qs[i], p = P(n), q = TYPES[t](p); let finished = false;
+    view(title, `<div class="dots">${qs.map((_, j) => `<i class="${res[j] === undefined ? '' : res[j] ? 'o' : 'x'} ${j === i ? 'c' : ''}"></i>`).join('')}</div>
+<div class="panel q"><h2>${q.ask}</h2>${i >= first ? '<p class="small">さっきまちがえた歌だよ。もう一度！</p>' : ''}${q.body}${q.order ? '<div class="yoko" id="q-got" style="min-height:50px"></div>' : ''}</div>
+<div class="opts">${(q.order ? shuf(q.order) : q.opts.map(o => o.t)).map((x, j) => `<button class="opt" id="opt-${j}">${x}</button>`).join('')}</div><div id="q-fb" class="stack" aria-live="polite"></div>`, up, 'quiz');
+    const fin = ok => {
+      if (finished) return; finished = true; res[i] = ok; const x = mark(n, ok); ok ? yes() : no();
+      if (!ok) { bad.add(n); if (i < first) { miss++; qs.push([n, 'shimo']); } }
+      $$('.opt').forEach(b => b.disabled = true);
+      $('#q-fb').innerHTML = `${sayBox('hime', `<h3>${ok ? ['正かい！', 'すばらしい！', 'その通り！'][i % 3] : 'おしい！ 正しくはこの歌です。'} <span class="plus">＋${x}</span></h3>${yoko([...firstSeg(p), ...p.shimo.map(kana)])}`)}<div class="row mid"><button class="btn main" id="q-next">次へ</button></div>`;
+      readP(p); $('#q-next').onclick = () => { hush(); i++; ask(); scrollTo(0, 0); }; $('#q-next').focus({preventScroll: true});
+      $('#q-fb').scrollIntoView({block: 'end', behavior: 'smooth'});
+    };
+    if (q.order) {
+      let k = 0, slip = 0;
+      $$('.opt').forEach(b => b.onclick = () => {
+        // かなが同じ句でも順番どおりなら正かいにする
+        const t = document.createElement('i'); t.innerHTML = q.order[k];
+        if (b.innerHTML === t.innerHTML) { b.style.visibility = 'hidden'; $('#q-got').innerHTML += `<span>${q.order[k]}</span>`; beep(500 + k * 90); if (++k === 5) fin(slip < 2); }
+        else { slip++; no(); b.classList.add('bad'); later(() => b.classList.remove('bad'), 350); if (slip === 2) fin(false); }
+      });
+    } else $$('.opt').forEach((b, j) => b.onclick = () => { $$('.opt')[q.opts.findIndex(o => o.ok)].classList.add('good'); if (!q.opts[j].ok) b.classList.add('bad'); fin(!!q.opts[j].ok); });
+  };
+  const end = () => {
+    const s = miss === 0 ? 3 : miss <= 2 ? 2 : 1; if (stop) { S.stop[stop] = Math.max(S.stop[stop] || 0, s); } if (s > 1) giveDie(); addXp(s * 20); inGame = false; fan();
+    view(title, `<div class="panel q">${ch('hime').replace('class="ch', 'style="width:130px" class="ch')}<h2>${s === 3 ? '全部正かい！ お見事です' : 'クイズ、おつかれさま！'}</h2><div style="zoom:2.4">${stars(s)}</div><p>${first}問のうち${first - miss}問、一回で正かい。</p></div>${gainBox()}
+${bad.size ? `<div class="panel stack"><h3>もう一度見ておこう</h3>${listOf([...bad])}</div>` : ''}
+<div class="row mid">${stop && stop < 20 ? `<button class="btn main" data-go="shuku-${stop + 1}">次の宿へ</button>` : ''}<button class="btn" id="e-again">もう一回</button><button class="btn" id="e-kar">この歌でかるた</button></div>`, up);
+    hold(); $('#e-again').onclick = () => quiz(title, list, up, stop);
+    $('#e-kar').onclick = () => play({list: list.length < 5 ? [...new Set([...list, ...pick(POEMS, 6).map(p => p.n)])].slice(0, 6) : list, foe: 'tanuki', speed: 260});
+  };
+  ask();
+}
+const listOf = a => `<div class="list">${a.map(n => `<button data-open="${n}">${seg(P(n)).map(kana).join('　')}</button>`).join('')}</div>`;
+
+// ---- 出す歌のえらび方 ----
+function ranges() {
+  const seen = POEMS.filter(p => S.m[p.n]).map(p => p.n), r = [];
+  if (seen.length >= 6) r.push(['seen', `習った歌（${seen.length}首）`, seen]);
+  if (weak().length >= 6) r.push(['weak', `にがてな歌（${weak().length}首）`, weak()]);
+  for (let i = 0; i < 100; i += 20) r.push(['r' + i, `${i + 1}〜${i + 20}番`, POEMS.slice(i, i + 20).map(p => p.n)]);
+  for (const k of [1, 2, 3]) r.push(['k' + k, `${k}字決まりの歌`, POEMS.filter(p => p.kim === k).map(p => p.n)]);
+  r.push(['k4', '4〜6字決まりの歌', POEMS.filter(p => p.kim > 3).map(p => p.n)], ['all', '百首ぜんぶ', POEMS.map(p => p.n)]);
+  return r;
+}
+const rangeSel = () => `<select id="range">${ranges().map(([k, t]) => `<option value="${k}" ${S.k.range === k ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+const getRange = () => { S.k.range = $('#range').value; save(); return ranges().find(r => r[0] === S.k.range)[2]; };
+const seg2 = (name, opts, cur) => `<div class="seg">${opts.map(([v, t]) => `<label><input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${String(cur) === String(v) ? 'checked' : ''}>${t}</label>`).join('')}</div>`;
+const val = n => $(`[name=${n}]:checked`).value;
+
+// ---- かるた勝負 ----
+const FOES = {none: ['ひとりで練習', 'ゆっくり取れる'], tanuki: ['たぬき', 'のんびりや'], kitsune: ['きつね', '下の句で取る'], tengu: ['てんぐ', '決まり字で取る']};
+function karuta() {
+  const k = S.k;
+  view('かるた勝負', `<div class="panel stack"><fieldset><legend>だれと遊ぶ？</legend><div class="pickch">${Object.entries(FOES).map(([f, [a, b]]) => `<label><input type="radio" name="foe" id="foe-${f}" value="${f}" ${(k.foe || 'tanuki') === f ? 'checked' : ''}>${f === 'none' ? hero() : ch(f)}${a}<br><span class="small">${b}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend><label for="range">どの歌で遊ぶ？</label></legend>${rangeSel()}</fieldset>
+<fieldset><legend>ふだの数</legend>${seg2('cnt', [[6, '6まい'], [12, '12まい'], [20, '20まい']], k.cnt || 6)}</fieldset>
+<fieldset><legend>読む速さ</legend>${seg2('spd', [[340, 'ゆっくり'], [260, 'ふつう'], [190, 'はやい']], k.spd || 260)}</fieldset>
+<fieldset><legend>ふだの字</legend>${seg2('sei', [[0, '「が」「ば」のまま'], [1, '本物と同じ（てんてん なし）']], k.seion || 0)}</fieldset></div>
+<div class="row mid"><button class="btn main" id="k-go">始める</button></div>
+<p class="small" style="text-align:center">上の句が読まれたら、つづきの下の句のふだを、相手より先にタップ！</p>`, 'home', 'karuta');
+  $('#k-go').onclick = () => { Object.assign(k, {foe: val('foe'), cnt: +val('cnt'), spd: +val('spd'), seion: +val('sei')}); play({list: pick(getRange(), k.cnt), foe: k.foe, speed: k.spd}); };
+}
+function play(o) {
+  reset(); const solo = o.foe === 'none', name = FOES[o.foe][0], order = shuf(o.list), lost = []; let i = 0, me = 0, foe = 0, fast = 0, live = false, frozen = false, phase = 0, loop = 0; start0();
+  const len = o.list.length, cols = innerWidth < 700 ? (len > 6 ? 4 : 3) : len > 14 ? 7 : Math.min(len, 6);
+  view('かるた勝負', `<div class="panel score"><div>${hero()}<span><b id="s-me">0</b>あなた</span></div><div class="small">のこり<br><b id="s-left" style="font-size:22px">${order.length}</b></div><div>${solo ? '<span>練習中</span>' : `<span><b id="s-foe">0</b>${name}</span>${ch(o.foe)}`}</div></div>
+<div class="panel read"><div id="r-text"></div><p class="call" id="r-call" aria-live="polite"></p><div class="row mid"><button class="btn main" id="r-next" style="min-height:48px;font-size:18px">次の歌を読む</button><button class="btn" id="r-hint" style="background:var(--soft)" hidden>ヒント</button></div></div>
+<div class="tatami"><div class="fudas" style="--c:${cols}">${shuf(o.list).map(n => fuda(P(n))).join('')}</div></div>`, 'karuta', 'karuta');
+  const call = t => $('#r-call').textContent = t;
+  const F = n => $(`.fuda[data-n="${n}"]`);
+  $('#r-next').textContent = '読み始める'; call(solo ? 'じゅんびはいいかな？ ふだをよく見ておこう。' : `${name}との勝負！ ふだをよく見ておこう。`);
+  const read = () => {
+    const p = P(order[i]), my = ++loop; live = true; phase = 0; hush();
+    $('#r-next').hidden = true; $('#r-hint').hidden = false; $$('.fuda').forEach(f => f.classList.remove('dim'));
+    const un = g => g.map(u => `<i class="u" style="font-style:normal">${ru(u)}</i>`).join('');
+    $('#r-text').innerHTML = yoko(p.kami.map(un)) + yoko(p.shimo.map(un)); call('');
+    const us = $$('.u', $('#r-text')), up = p.kami.flat().length; let j = 0, voiceDone = true, t0;
+    const gaps = seg(p).flatMap(g => g.map((u, i) => o.speed * (i === g.length - 1 ? 1 + rests(yomi(g)) * .7 : 1))), upTo = n => gaps.slice(0, n).reduce((a, b) => a + b, 0);
+    const go2 = () => { if (my !== loop || !live) return; phase = 1; recite(p.shimo.map(yomi), null, rate); tick(); };
+    const rate = o.speed > 300 ? .6 : o.speed > 200 ? .75 : .95;
+    const tick = () => {
+      if (my !== loop || !live) return; us[j++].classList.add('on');
+      if (j === up) { t0 = now(); const w = () => { if (voiceDone || now() - t0 > 3000) go2(); else later(w, 150); }; later(w, 900); }
+      else if (j < us.length) later(tick, gaps[j - 1]);
+    };
+    voiceDone = !recite(p.kami.map(yomi), () => voiceDone = true, rate); later(tick, 300);
+    if (!solo) { // 相手が取るまでの時間：いつ歌が分かるか ＋ さがす時間
+      const r = Math.random(), board = 1 + order.length / 40;
+      const t = o.foe === 'tengu' ? upTo(p.kim) + (1500 + r * 2000) * board : o.foe === 'kitsune' ? upTo(up + 4) + 900 + (800 + r * 2600) * board : upTo(us.length) + 900 + (3500 + r * 4000) * board;
+      later(() => { if (my === loop && live) take(false); }, t + 300);
+    }
+  };
+  const take = mine => {
+    const p = P(order[i]), f = F(p.n); live = false; loop++; hush();
+    $$('.u').forEach(u => u.classList.add('on')); $('#r-text').innerHTML = yoko(firstSeg(p)) + yoko(p.shimo.map(kana));
+    f.classList.add('hit'); later(() => f.classList.add('gone'), 500);
+    if (mine) { me++; mark(p.n, true); yes(); if (!phase) { fast++; S.fast++; } call(phase ? '取った！' : '早い！ 上の句だけで取った！'); }
+    else { foe++; lost.push(p.n); no(); call(`${name}に取られた！`); }
+    $('#s-me').textContent = me; if (!solo) $('#s-foe').textContent = foe; $('#s-left').textContent = order.length - ++i;
+    $('#r-hint').hidden = true; $('#r-next').hidden = false; $('#r-next').textContent = i < order.length ? '次の歌を読む' : '結果を見る'; $$('.fuda').forEach(f => f.classList.remove('dim'));
+  };
+  $('#r-next').onclick = () => i < order.length ? read() : end();
+  $('#r-hint').onclick = () => { if (!live) return; const n = order[i], keep = new Set([n, ...pick(order.slice(i + 1), 2)]); $$('.fuda:not(.gone)').forEach(f => f.classList.toggle('dim', !keep.has(+f.dataset.n))); $('#r-hint').hidden = true; call('この中にあるよ。'); };
+  $('.fudas').onclick = e => {
+    const f = e.target.closest('.fuda'); if (!f || !live || frozen || f.classList.contains('gone')) return;
+    if (+f.dataset.n === order[i]) return take(true);
+    frozen = true; no(); f.classList.add('bad'); call('お手つき！ 少し休み…'); if (!lost.includes(order[i])) { lost.push(order[i]); mark(order[i], false); }
+    later(() => { frozen = false; f.classList.remove('bad'); if (live) call(''); }, 1500);
+  };
+  const end = () => {
+    const win = solo || me > foe; if (!solo && win) { S.win++; S.foe[o.foe] = (S.foe[o.foe] || 0) + 1; if (!foe && len >= 12) S.perf++; giveDie(); }
+    addXp(solo ? 10 : win ? {tanuki: 20, kitsune: 40, tengu: 60}[o.foe] : 10); inGame = false; win ? fan() : beep(440, 392, 349);
+    const again = [...new Set(lost)];
+    view('かるた勝負', `<div class="panel q"><div class="row mid">${(win ? hero() : ch(o.foe)).replace('class="ch', 'style="width:140px" class="ch')}</div><h2>${solo ? '全部取れたね！' : win ? `${name}に勝った！` : me === foe ? '引き分け！' : `${name}の勝ち。次は負けないぞ！`}</h2>${solo ? '' : `<p style="font-size:34px;font-weight:900">${me} 対 ${foe}</p>`}<p>上の句だけで取ったふだ：${fast}まい</p></div>${gainBox()}
+${again.length ? `<div class="panel stack"><h3>取れなかった歌</h3>${listOf(again)}</div>` : ''}<div class="row mid"><button class="btn main" id="e-again">もう一回勝負</button>${again.length ? '<button class="btn" id="e-quiz">取れなかった歌をとっくん</button>' : ''}<button class="btn" data-go="karuta">設定を変える</button></div>`, 'karuta');
+    hold(); $('#e-again').onclick = () => play(o); if (again.length) $('#e-quiz').onclick = () => { reset(); quiz('とっくん', again.slice(0, 5), 'karuta'); };
+  };
+}
+
+// ---- 決まり字60秒 ----
+function kimariji() {
+  view('決まり字60秒', `${sayBox('tengu', '<b>決まり字</b>とは「ここまで聞けば、どの歌か分かる」という、はじめの文字のこと。「む」で始まる歌は一首だけだから、「む」と聞いただけで取れるのじゃ。')}
+<div class="panel q"><p>れい：<b class="k">む</b>らさめの… → <b>きりたちのぼる…</b></p><label for="range"><b>どの歌で遊ぶ？</b></label>${rangeSel()}<button class="btn main" id="a-go">始める</button><p class="small">これまでの最高：${S.best}点</p></div>
+<div class="panel stack"><h3>1字決まりは「むすめふさほせ」</h3><p>この七つの文字で始まる歌は、一首ずつしかないよ。まずはここから！</p>${listOf([87, 18, 57, 22, 70, 81, 77])}</div>`, 'home', 'kimariji');
+  $('#a-go').onclick = () => attack(getRange());
+}
+function attack(list) {
+  reset(); let score = 0, combo = 0, left = 60, right = 0, last = 0, bag = []; start0(); const bad = new Set(); let t = now();
+  view('決まり字60秒', `<div class="score panel"><div><span><b id="a-s">0</b>点</span></div><div class="call" id="a-c" aria-live="polite"></div><div><span><b id="a-t">60</b>秒</span></div></div><div class="clock"><i></i></div><div class="big" id="a-q"></div><div class="tatami"><div class="fudas" id="a-f"></div></div>`, 'kimariji', 'kimariji');
+  const tick = () => { const n = now(); left -= (n - t) / 1000; t = n; if (left <= 0) return end(); $('#a-t').textContent = Math.ceil(left); $('.clock i').style.width = left / .6 + '%'; later(tick, 100); };
+  const ask = () => {
+    if (!bag.length) bag = shuf(list); let n = bag.pop(); if (n === last && bag.length) { bag.unshift(n); n = bag.pop(); } last = n;
+    const p = P(n); $('#a-q').innerHTML = `<b class="k" style="background:none">${kimText(p)}</b>…`;
+    const inR = list.filter(x => x !== n), o = [...pick(inR, 3)];
+    $('#a-f').innerHTML = shuf([n, ...o]).map(x => fuda(P(x))).join(''); let lock = false;
+    $('#a-f').onclick = e => {
+      const f = e.target.closest('.fuda'); if (!f || lock) return; lock = true; const ok = +f.dataset.n === n; mark(n, ok);
+      if (ok) { combo++; right++; const g = 10 + Math.min(combo - 1, 5) * 2; score += g; $('#a-s').textContent = score; $('#a-c').textContent = combo > 1 ? `${combo}れんぞく！` : '正かい！'; f.classList.add('hit'); beep(600 + combo * 40, 900 + combo * 40); later(ask, 300); }
+      else { combo = 0; bad.add(n); $('#a-c').textContent = 'ざんねん！'; f.classList.add('bad'); $(`#a-f [data-n="${n}"]`).classList.add('hit'); no(); later(ask, 1600); }
+    };
+  };
+  const end = () => {
+    reset(); const nb = score > S.best; if (nb) S.best = score; if (score >= 100) giveDie(); addXp(score / 10 | 0); fan();
+    view('決まり字60秒', `<div class="panel q">${ch('tengu').replace('class="ch', 'style="width:130px" class="ch')}<h2>${nb ? '新記録じゃ！' : 'そこまで！'}</h2><div class="big">${score}点</div><p>正かい ${right}問　最高 ${S.best}点</p></div>${gainBox()}${bad.size ? `<div class="panel stack"><h3>まちがえた歌</h3>${listOf([...bad])}</div>` : ''}<div class="row mid"><button class="btn main" id="e-again">もう一回</button><button class="btn" data-go="kimariji">歌を変える</button></div>`, 'kimariji');
+    hold(); $('#e-again').onclick = () => attack(list);
+  };
+  ask(); tick();
+}
+
+// ---- ぼうずめくり ----
+const kind = n => HIME.includes(n) ? 'hime' : BOZU.includes(n) ? 'bozu' : 'tono';
+function bouzu() {
+  view('ぼうずめくり', `<div class="panel stack"><h2>遊び方</h2><div class="trio"><div>${ch('tono')}とのさま<p class="small">そのふだをもらう</p></div><div>${ch('bozu')}ぼうず<p class="small">持っているふだを全部、場に出す</p></div><div>${ch('hime')}ひめ<p class="small">場にあるふだを全部もらう</p></div></div><p>山からじゅんばんに1まいずつめくって、さいごに一番多く持っていた人の勝ち。</p><fieldset><legend>ふだの数</legend>${seg2('bn', [[30, '30まい'], [60, '60まい'], [99, '99まい']], 30)}</fieldset></div><div class="row mid"><button class="btn main" id="b-go">始める</button></div>`, 'home', 'bouzu');
+  $('#b-go').onclick = () => {
+    const cnt = +val('bn'); reset(); start0(); const deck = pick(POEMS, cnt).map(p => p.n), N = ['あなた', 'たぬき', 'きつね'], hand = [0, 0, 0]; let pot = 0, turn = 0, busy = false;
+    view('ぼうずめくり', `<div class="trio" id="b-p"></div><div class="tatami" style="color:#1d1830"><div class="table"><div style="width:100%">山<br><button class="deck" id="b-d"></button></div><div id="b-c" style="width:100%;display:grid;place-items:center"><div class="yomi" style="align-content:center">山をタップして、めくってね</div></div><div>場<br><b style="font-size:40px;line-height:1.2" id="b-pot">0</b>まい</div></div></div><div class="panel"><p class="call" id="b-m" aria-live="polite" style="text-align:center">あなたの番だよ</p></div>`, 'bouzu', 'bouzu');
+    const draw = () => { $('#b-p').innerHTML = N.map((n, i) => `<div class="${i === turn ? 'on' : ''}">${i ? ch(['', 'tanuki', 'kitsune'][i]) : hero()}${n}<b>${hand[i]}</b></div>`).join(''); $('#b-d').innerHTML = `のこり<br>${deck.length}まい`; $('#b-d').disabled = turn !== 0 || busy; $('#b-pot').textContent = pot; };
+    const flip = () => {
+      if (!deck.length || busy) return; busy = true; const n = deck.pop(), p = P(n), k = kind(n), w = N[turn]; let m;
+      if (k === 'tono') { hand[turn]++; m = `${w}：とのさま！ 1まいもらう。`; beep(600); }
+      else if (k === 'bozu') { pot += hand[turn] + 1; m = `${w}：ぼうず！ ${hand[turn] ? '全部、場に出す…' : '持ちふだがなくて助かった！'}`; hand[turn] = 0; no(); }
+      else { hand[turn] += pot + 1; m = `${w}：ひめ！ ${pot ? '場の' + pot + 'まいももらう！' : '1まいもらう。'}`; pot = 0; yes(); }
+      $('#b-c').innerHTML = `<div class="yomi pop">${ch(k)}<div>${who(p)}</div><div style="font-family:'Klee One',serif">${p.kami.slice(0, 2).map(raw).join('<br>')}</div></div>`; $('#b-m').textContent = m; draw();
+      later(() => { busy = false; if (!deck.length) return end(); turn = (turn + 1) % 3; draw(); if (turn) later(flip, 500); else $('#b-m').textContent += ' あなたの番だよ'; }, 1300);
+    };
+    const end = () => { const mx = Math.max(...hand), win = hand[0] === mx, tie = hand.filter(h => h === mx).length > 1; if (win && !tie) S.bwin++; const gx = addXp(win ? 15 : 10); inGame = false; hold(); win ? fan() : beep(440, 392, 349); turn = -1; draw(); $('#b-m').innerHTML = `${tie ? '同じ数で引き分け！' : win ? 'あなたの勝ち！' : N[hand.indexOf(mx)] + 'の勝ち！'}<br><span class="plus">けいけんち ＋${gx}</span><br>${prize()}<button class="btn main" data-go="bouzu" style="margin-top:10px">もう一回</button>`; $('#b-m').scrollIntoView({block: 'center', behavior: 'smooth'}); };
+    $('#b-d').onclick = flip; draw();
+  };
+}
+
+// ---- ずかん ----
+function zukan() {
+  const list = [['all', 'ぜんぶ'], ['ok', 'おぼえた歌'], ['weak', 'にがてな歌'], ...Object.keys(THEME).map(k => [k, {恋: 'こいの歌', 雑: 'いろいろな歌'}[k] || THEME[k]])];
+  view('歌のずかん', `<div class="row"><label for="z-f" class="small">しぼりこみ</label><select id="z-f">${list.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select><input type="search" id="z-q" placeholder="歌や作者をさがす" aria-label="歌や作者をさがす" style="flex:1"></div><p class="small">練習すると絵に色がつき、おぼえると金のわくになるよ。</p><div class="zu" id="z-l"></div>`);
+  const draw = () => {
+    const f = $('#z-f').value, q = $('#z-q').value.replace(/\s/g, '');
+    const a = POEMS.filter(p => (f === 'all' || (f === 'ok' ? lv(p.n) === 3 : f === 'weak' ? S.m[p.n]?.w > 0 : p.th === f)) && (!q || (seg(p).map(raw).join('') + '|' + seg(p).map(yomi).join('') + '|' + p.kanji.join('') + '|' + p.who + '|' + p.whoK + '|' + p.n).includes(q)));
+    $('#z-l').innerHTML = a.map(p => `<button class="l${lv(p.n)}" data-open="${p.n}">${pic(p)}<span class="t">${raw(p.kami[0])}</span><span>${p.n}番　${p.who}</span></button>`).join('') || '<p>まだ歌がないよ。</p>';
+  };
+  $('#z-f').onchange = draw; $('#z-q').oninput = draw; draw();
+}
+
+// ---- きろく ----
+function kiroku() {
+  const nx = RANKS.find(r => r[0] > done());
+  view('きろくと設定', `<div class="panel stack"><h2>${rank()[1]}</h2><p>${nx ? `あと${nx[0] - done()}首おぼえると「${nx[1]}」！` : '百首ぜんぶおぼえた！ おめでとう！'}</p><div class="cell" role="img" aria-label="百首のうち${done()}首おぼえた">${POEMS.map(p => `<i class="l${lv(p.n)}"></i>`).join('')}</div><p class="small">1番から100番まで。うすい赤は練習中、こい赤はおぼえた歌。</p></div>
+<div class="panel figs"><div><b>${done()}</b>おぼえた歌</div><div><b>${streak()}</b>れんぞく日数</div><div><b>${S.best}</b>決まり字の最高点</div><div><b>${S.win}</b>かるたで勝った数</div></div>
+<div class="panel stack"><h3>おうちの方・先生へ</h3><p>かなは、かるたの札と同じ昔の書き方（歴史的仮名づかい）で、読み方がちがう文字に小さく今の読みをつけています。問題に正しく答えるとおぼえた度が上がり、まちがえた歌は「にがてな歌」として出題できます。</p><p>${voice ? '読み上げには、この端末に入っている日本語の声を使います。' : 'この端末では日本語の読み上げの声が見つかりません。歌は文字で表示されます。'}${CLOUD ? 'きろくは、ご自分のスプレッドシートに自動で保存され、ほかの端末でも続きから遊べます。' : 'きろくは、この端末のブラウザだけに残ります。'}</p>${CLOUD ? '<p id="c-sync" class="small" aria-live="polite"></p>' : ''}
+<h3>きろくの引っこし</h3><p class="small">ほかの版や、ほかの端末へ「${esc(me().name)}」さんのきろくを移せます。コードをコピーして、移す先のこの画面にはりつけてください。進んでいる方のきろくが残ります。</p><div class="row"><button class="btn" id="c-out" style="background:var(--soft)">引っこしコードをコピー</button></div><label for="c-in"><b>引っこしコードをはりつける</b></label><textarea id="c-in" rows="3"></textarea><div class="row"><button class="btn" id="c-load" style="background:var(--soft)">読みこむ</button></div><p id="c-msg" aria-live="polite"></p><h3>きろくを消す</h3><div class="row"><button class="btn" id="c-del" style="background:var(--soft)">きろくを全部消す</button>${CLOUD ? '' : '<button class="btn" id="c-gone" style="background:var(--soft)">このプレイヤーを消す</button>'}</div>${CLOUD ? '<p class="small">プレイヤーを消すときは、スプレッドシートの「きろく」から、その人の行を消してください。名前もシートで直せます。</p>' : ''}</div>`);
+  if ($('#c-gone')) { let ok = false; $('#c-gone').onclick = () => { if (!ok) { ok = true; $('#c-gone').textContent = '本当に消す（元にもどせません）'; return; } store.del(local(M.cur)); if (M.ps.length === 1) store.del(KEY); M.ps = M.ps.filter(p => p.id !== M.cur); M.cur = ''; picked = false; saveM(); who0(true); }; }
+  let sure = false; $('#c-del').onclick = () => { if (!sure) { sure = true; $('#c-del').textContent = '本当に消す（元にもどせません）'; return; } use({sound: S.sound, help: S.help}); save(); kiroku(); };
+  syncLabel(); const msg = t => $('#c-msg').textContent = t;
+  $('#c-out').onclick = async () => { const c = 'TABI' + btoa(JSON.stringify(S)); $('#c-in').value = c; try { await navigator.clipboard.writeText(c); msg('コピーしました。'); } catch (e) { $('#c-in').select(); msg(document.execCommand('copy') ? 'コピーしました。' : '下のらんのコードを全部えらんで、コピーしてください。'); } };
+  $('#c-load').onclick = () => { let o; try { o = JSON.parse(atob($('#c-in').value.trim().replace(/\s/g, '').replace(/^TABI/, ''))); } catch (e) {} if (!o || typeof o !== 'object' || !o.m) return msg('コードが正しくないようです。はじめから終わりまで、コピーできているか見てください。'); use(merge(S, o)); save(); kiroku(); $('#c-msg').textContent = '読みこみました。'; };
+}
+// ---- やり方の説明（はじめての時は自動、あとは「？」ボタン） ----
+const mini = n => fuda(P(n)).replace('<button', '<div').replace('</button>', '</div>').replace(/ aria-label="[^"]*"/, '').replace('class="fuda"', 'class="fuda" aria-hidden="true"');
+const HELP = {
+  tabi: ['旅の地図', '百首を、20の宿に分けて5首ずつおぼえるよ。', () => [
+    [pic(P(17)), '<b>宿をえらぶ。</b>どこから始めてもいいよ。'],
+    [ch('hime'), '<b>5首を見て、聞いて、声に出す。</b>「下の句をかくす」で、言えるかためそう。'],
+    [stars(3), '<b>クイズ10問にちょうせん。</b>全部一回で正かいなら星3つ、まちがい2つまでなら星2つ。']], '赤い文字は「決まり字」。そこまで聞けば、どの歌か分かる目じるしだよ。'],
+  quiz: ['クイズ', '5首の歌から、1首につき2問ずつ出るよ。', () => [
+    ['<b class="num">？</b>', '<b>正しい答えをタップ。</b>つづきの句、あいている所、歌の意味などが出るよ。'],
+    ['<b class="num">1→5</b>', '<b>ならべかえは、歌の順番にタップ。</b>1回までは、まちがえてもだいじょうぶ。'],
+    [ch('hime'), '<b>まちがえた歌は、さいごにもう一度。</b>答えのあとに歌を読み上げるから、よく聞こう。']], '星2つ以上で、サイコロを1こもらえるよ。'],
+  karuta: ['かるた勝負', '読まれた歌のつづきを、相手より先に取ろう。', () => [
+    [ch('tanuki'), '<b>相手と歌をえらぶ。</b>はじめは「ひとりで練習」か「たぬき」がおすすめ。'],
+    [mini(87), '<b>上の句を聞いて、下の句のふだをタップ。</b>ふだに書いてあるのは、歌の後半だけ。'],
+    ['<b class="num">×</b>', '<b>ちがうふだをさわると、お手つき。</b>1.5秒、動けなくなるよ。'],
+    ['<b class="num">勝</b>', '<b>多く取った方の勝ち。</b>たぬき、きつね、てんぐに勝つと、サイコロを1こもらえるよ。']], 'こまったら「ヒント」。ふだが3まいまでにしぼられるよ。'],
+  kimariji: ['決まり字60秒', 'はじめの数文字だけで、つづきを当てる早取りだよ。', () => [
+    ['<b class="num">む…</b>', '<b>大きな文字を見る。</b>歌の始まりの「決まり字」だよ。'],
+    [mini(87), '<b>つづきの下の句をタップ。</b>4まいの中に、正かいは1まい。'],
+    ['<b class="num">60</b>', '<b>60秒で何点取れるかな。</b>1問10点。れんぞく正かいで、1問20点までふえるよ。']], '「1字決まりの歌」からがおすすめ。100点で、サイコロを1こもらえるよ。'],
+  bouzu: ['ぼうずめくり', '歌を知らなくても遊べる、運だめし。', () => [
+    [ch('tono'), '<b>とのさま</b>が出たら、そのふだをもらう。'],
+    [ch('bozu'), '<b>ぼうず</b>が出たら、持っているふだを全部、場に出す。'],
+    [ch('hime'), '<b>ひめ</b>が出たら、場のふだを全部もらう。'],
+    ['<b class="num">山</b>', '<b>自分の番に、山をタップ。</b>山がなくなったとき、一番多く持っていた人の勝ち。']], '出てきた作者の名前も、見ておくとあとで役に立つよ。'],
+  sai: ['ごほうびサイコロ', 'ふると、けいけんちがふえるボーナスタイムになるよ。', () => [
+    ['<b class="num">賞</b>', '<b>サイコロをもらう。</b>クイズで星2つ以上、かるた勝負で勝つ、決まり字60秒で100点以上。どれかで1こ。'],
+    [die(5), '<b>サイコロをふる。</b>出た目で、何ばいになるか、何分つづくかが決まるよ。'],
+    ['<b class="num">2:00</b>', '<b>時間がへるのは、遊んでいる間だけ。</b>休んだり、歌をゆっくり見たりしてもへらないよ。']], '持てるのは5こまで。たまったらふろう！'],
+  heya: ['わたしの部屋', 'なかまを育てて、着がえさせよう。', () => [
+    [ch('hime'), '<b>なかまをえらぶ。</b>レベルが上がると、新しいなかまに会えるよ。'],
+    [ch('hime', '', {h: 'h1', t: 't1'}), '<b>いっしょに遊ぶと、なかよしレベルが上がる。</b>上がるのは、いま えらんでいる なかまだけ。'],
+    [ch('hime', '', {h: 'h2', t: 't2', b: 'b2'}), '<b>装備をもらって、タップで着がえ。</b>頭・手・うしろに、1つずつつけられるよ。']], '装備は、なかまごとに6こずつ。全部で36こあるよ。'],
+};
+function showHelp(k) {
+  const d = $('#help'), [t, lead, steps, tip] = HELP[k]; pause();
+  d.innerHTML = `<div class="panel stack"><div><h2 id="help-t">${t}のやり方</h2><p>${lead}</p></div><ol class="steps">${steps().map(([a, x]) => `<li><div class="sa" aria-hidden="true">${a}</div><p>${x}</p></li>`).join('')}</ol><p class="tip">${tip}</p><div class="row mid"><button class="btn main" id="help-ok">わかった！</button></div></div>`;
+  $('#help-ok').onclick = () => d.close(); if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+$('#help').addEventListener('close', resume);
+
+// ---- ごほうびサイコロとボーナスタイム ----
+const PIP = [[], [4], [2, 6], [2, 4, 6], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+function die(n, c = '') { return `<svg class="die ${c}" viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="17" fill="#fff3d0" stroke="#c99a48" stroke-width="5"/><path d="M14 88Q90 92 89 16" stroke="#ead29a" stroke-width="5" fill="none" stroke-linecap="round"/>${PIP[n].map(i => `<circle cx="${25 + i % 3 * 25}" cy="${25 + (i / 3 | 0) * 25}" r="${n === 1 ? 16 : 8.5}" fill="${n === 1 ? '#d93a2b' : '#2a2350'}"/>`).join('')}</svg>`; }
+const BON = [0, [2, 2, 'そよ風'], [2, 3, '花ふぶき'], [2, 4, 'もみじがり'], [3, 3, 'お月見のうたげ'], [3, 4, '都のおまつり'], [5, 3, 'みかどのごほうび']];
+const mmss = ms => `${ms / 6e4 | 0}:${String(Math.ceil(ms / 1000) % 60).padStart(2, '0')}`;
+function bonusBar() {
+  const b = $('#bonus'), left = Math.ceil(S.bonus.left / 1000) * 1000, on = picked && left > 0; b.hidden = !on;
+  if (on) b.innerHTML = `<b>ボーナスタイム！ けいけんち${S.bonus.x}ばい</b><span>のこり ${mmss(left)}${inGame ? '' : '（遊ぶと進むよ）'}</span>`;
+}
+let ticks = 0;
+setInterval(() => {
+  if (!inGame || stopAt || document.hidden || S.bonus.left <= 0) return;
+  S.bonus.left = Math.max(0, S.bonus.left - 1000); if (!S.bonus.left) { beep(880, 660); save(); } else if (++ticks % 5 === 0) saveL(); bonusBar();
+}, 1000);
+const CUP = `<svg class="cup2" viewBox="0 0 120 150" aria-hidden="true"><path d="M22 12H98L92 146H28Z" fill="#b5683c"/><path d="M70 12H98L92 146H72Z" fill="#8a4a2a"/><ellipse cx="60" cy="12" rx="38" ry="10" fill="#5b341c"/><path d="M23 34H97L96 48H24ZM27 112H93L92 126H28Z" fill="#f2b632"/>${fl(60, 82, 2.2)}</svg>`;
+function sai() {
+  const act = S.bonus.left > 0;
+  view('ごほうびサイコロ', `<div class="tatami dicebox"><div id="s-stage">${CUP}<div class="cube" hidden>${[1, 2, 3, 4, 5, 6].map(n => `<div class="f${n}">${die(n)}</div>`).join('')}</div></div></div>
+<div class="panel q" aria-live="polite" id="s-msg"><h2>${act ? 'いまはボーナスタイム中！' : S.dice ? `サイコロが${S.dice}こあるよ` : 'サイコロは、まだないよ'}</h2><p>${act ? 'ボーナスタイムが終わったら、またふれるよ。さあ、遊びに行こう！' : S.dice ? 'つつをふって、いい目を出そう。' : 'がんばって、もらいに行こう！'}</p>${!act && S.dice ? '<button class="btn main" id="s-go">サイコロをふる</button>' : goPlay}</div>
+<div class="panel stack"><h3>出た目のごほうび</h3><div class="bons">${BON.slice(1).map(([x, m, t], i) => `<div id="bon-${i + 1}">${die(i + 1)}<p><b>${t}</b><br>けいけんち${x}ばい・${m}分</p></div>`).join('')}</div></div>
+<div class="panel stack"><h3>サイコロのもらい方</h3><p>どれかをすると、1こもらえるよ。</p><div class="row"><button class="btn soft" data-go="tabi">クイズで星2つ以上</button><button class="btn soft" data-go="karuta">かるた勝負で勝つ</button><button class="btn soft" data-go="kimariji">決まり字60秒で100点</button></div></div>`, 'home', 'sai');
+  if ($('#s-go')) $('#s-go').onclick = () => {
+    const n = 1 + (Math.random() * 6 | 0), [x, m, t] = BON[n], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    S.dice--; S.rolls++; if (n === 6) S.six++; S.bonus = {x, left: m * 6e4}; check(); // 先に決めて残す（とちゅうで画面をとじても消えない）
+    $('#bonus').hidden = true; $('#s-msg').innerHTML = '<h2>ころころ…</h2>'; const cup = $('.cup2'), cube = $('.cube'); cup.classList.add('shake'); beep(300, 260, 320, 280, 340, 270, 330);
+    later(() => {
+      cup.classList.add('out'); cube.hidden = false; cube.getBoundingClientRect();
+      const [rx, ry] = [0, [0, 0], [-90, 0], [0, -90], [0, 90], [90, 0], [0, 180]][n]; cube.style.transform = `rotateX(${rx + 720}deg) rotateY(${ry + 1080}deg)`; beep(200, 180, 210);
+    }, calm ? 0 : 900);
+    later(() => {
+      fan(); $(`#bon-${n}`).classList.add('on'); bonusBar();
+      $('#s-msg').innerHTML = `<h2>${n}の目！ 「${t}」</h2><p style="font-size:22px;font-weight:900">けいけんちが${m}分間、${x}ばい！</p><p>時計は、ゲームで遊んでいる間だけ進むよ。</p>${goPlay}`; later(celebrate, 900);
+    }, calm ? 100 : 2700);
+  };
+}
+const goPlay = '<div class="row mid"><button class="btn main" data-go="tabi">旅の地図へ</button><button class="btn soft" data-go="karuta">かるた勝負</button><button class="btn soft" data-go="kimariji">決まり字60秒</button></div>';
+
+// ---- プレイヤー ----
+const okName = t => t.replace(/[\u0000-\u001f<>]/g, '').replace(/^[=+\-@'\s]+/, '').trim().slice(0, 10);
+const avOf = p => ch(GEAR[p.av] ? p.av : 'hime', '', p.eq || {});
+function who0(switching) { // 一人だけなら、すぐ始める
+  if (CLOUD) return M.code ? cloudList() : askCode();
+  if (!M.ps.length) return signup();
+  if (M.ps.length === 1 && !switching) return choose(M.ps[0]);
+  pickP();
+}
+function pickP(note = '') {
+  view('だれが遊ぶ？', `${note ? `<div class="panel"><p>${note}</p></div>` : ''}<div class="players">${M.ps.map(p => `<button data-p="${esc(p.id)}">${avOf(p)}<b>${esc(p.name)}</b><span class="small">レベル${+p.lv || 1}　${+p.ok || 0}首</span></button>`).join('')}</div><div class="row mid"><button class="btn" id="p-new" ${M.ps.length >= 12 ? 'disabled' : ''}>新しいプレイヤーを登録</button></div>`, '');
+  $$('[data-p]').forEach(b => b.onclick = () => choose(M.ps.find(p => p.id === b.dataset.p))); $('#p-new').onclick = signup;
+}
+function signup() {
+  const old = !CLOUD && !M.ps.length && parse(store.get(KEY));
+  view('プレイヤー登録', `<form class="panel q" id="p-f">${ch('hime').replace('class="ch', 'style="width:120px" class="ch')}<h2>あなたの名前は？</h2><label for="p-name">よび名でだいじょうぶ（10文字まで）</label><input type="text" id="p-name" maxlength="10" autocomplete="off" required>${old ? '<p class="small">今までのきろくは、この名前に引きつぐよ。</p>' : ''}<p id="p-msg" aria-live="polite"></p><button class="btn main" id="p-ok">この名前で始める</button></form>${M.ps.length ? '<div class="row mid"><button class="btn" id="p-back">えらぶ画面へ</button></div>' : ''}`, '');
+  if ($('#p-back')) $('#p-back').onclick = () => pickP();
+  $('#p-f').onsubmit = async e => {
+    e.preventDefault(); const name = okName($('#p-name').value), say = t => $('#p-msg').textContent = t;
+    if (!name) return say('名前を入れてね。'); if (M.ps.some(p => p.name === name)) return say('その名前は、もう使われているよ。');
+    const p = {id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, rev: 0, dirty: 0, lv: 1, ok: 0, av: 'hime'}, o = clean(old || null);
+    if (CLOUD) { $('#p-ok').disabled = true; say('登録しているよ…'); try { p.rev = (await rpc({op: 'add', id: p.id, name, data: JSON.stringify(o)})).rev; } catch (x) { if (!$('#p-ok')) return; $('#p-ok').disabled = false; return say(x.message === 'full' ? 'これ以上は登録できないよ。' : x.message === 'name' ? 'その名前は、もう使われているよ。' : '通信できなかったよ。もう一度ためしてね。'); } }
+    M.ps.push(p); enter(p, o);
+  };
+  $('#p-name').focus();
+}
+function enter(p, o) { M.cur = p.id; picked = true; use(o); saveL(); Object.assign(p, {lv: level().l, ok: done(), av: S.av, eq: S.eq[S.av]}); saveM(); if (p.dirty) plan(500); go('home'); }
+async function choose(p) {
+  const mine = parse(store.get(local(p.id)));
+  if (!CLOUD) return enter(p, mine);
+  view('読みこみ中', `<div class="panel q">${avOf(p).replace('class="ch', 'style="width:120px" class="ch')}<h2>${esc(p.name)}さんのきろくを読んでいるよ…</h2></div>`, '');
+  try {
+    const r = await rpc({op: 'load', id: p.id}), d = parse(r.data); p.rev = r.rev; state = 'ok';
+    enter(p, p.dirty && mine ? merge(mine, d) : d);
+  } catch (e) { if (e.message === 'code') return askCode(true); if (mine) { state = 'ng'; return enter(p, mine); } pickP('通信できなかったよ。もう一度えらんでね。'); }
+}
+async function switchP() {
+  $('#h-who').disabled = true; $('#h-who').textContent = '保存しているよ…';
+  for (let i = 0; i < 3 && CLOUD && me().dirty; i++) if (!await sync()) break;
+  saveL(); reset(); picked = false; scrollTo(0, 0); who0(true);
+}
+
+// ---- スプレッドシートとのやりとり ----
+// WEB：Googleのアカウントを使わずに（credentials: 'omit'）送る。子どものアカウントの制限を受けないようにするため
+const send = t => WEB ? fetch(URL0, {method: 'POST', body: t, credentials: 'omit', signal: window.AbortSignal?.timeout?.(30000)}).then(r => r.text()) : new Promise((ok, ng) => google.script.run.withSuccessHandler(ok).withFailureHandler(ng).api(t));
+const rpc = q => send(JSON.stringify({...q, v: APP, code: M.code})).catch(() => '').then(t => { const r = parse(t); if (!r || r.error) throw new Error(r?.error || 'net'); return r; }).catch(e => { if (e.message === 'old') isOld(); throw e; });
+// 新しい版が出たあとの古い画面：きろくは端末に残し、シートへの保存だけ止める
+let old = false, asked = 0;
+function isOld() { if (old) return; old = true; saveL(); $('#old').hidden = false; $('#old a').href = WEB ? `?v=${Date.now()}` : URL0; syncLabel(); }
+function askVer() { if (!CLOUD || old || !M.code || Date.now() - asked < 6e4) return; asked = Date.now(); rpc({op: 'ver'}).catch(() => {}); }
+function askCode(bad) {
+  view('百人一首たび', `<form class="panel q" id="g-f">${ch('tono').replace('class="ch', 'style="width:120px" class="ch')}<h2>家族のあいことばは？</h2><label for="g-c">スプレッドシートの「設定」に書いてある数字だよ</label><input type="text" id="g-c" inputmode="numeric" autocomplete="off" maxlength="20" required><p id="g-m" aria-live="polite">${bad ? 'あいことばが変わったみたい。もう一度入れてね。' : ''}</p><button class="btn main">入る</button></form>`, '');
+  $('#g-f').onsubmit = e => { e.preventDefault(); M.code = $('#g-c').value.trim().normalize('NFKC'); cloudList(true); };
+}
+async function cloudList(first) {
+  view('読みこみ中', '<div class="panel q"><h2>プレイヤーを読んでいるよ…</h2></div>', '');
+  try {
+    const r = await rpc({op: 'list'}); M.ps = r.ps.map(p => ({...M.ps.find(q => q.id === p.id), ...p})); saveM(); M.ps.length ? pickP() : signup();
+  } catch (e) {
+    if (e.message === 'code' || e.message === 'wait') { M.code = ''; saveM(); askCode(); $('#g-m').textContent = e.message === 'wait' ? 'まちがいが続いたので、10分待ってからためしてね。' : first ? 'あいことばが ちがうみたい。' : 'あいことばを入れてね。'; return; }
+    if (M.ps.length) return pickP('通信できないので、この端末にあるきろくで遊べます。つながったら、自動で保存するよ。');
+    if (first) { M.code = ''; askCode(); $('#g-m').textContent = '通信できなかったよ。もう一度ためしてね。'; } else { view('つながりません', '<div class="panel q"><h2>通信できなかったよ</h2><button class="btn main" id="g-r">もう一度</button></div>', ''); $('#g-r').onclick = () => cloudList(); }
+  }
+}
+let syncing = null, wait = 0, due = 0, state = 'ok';
+const plan = ms => { const t = Date.now() + ms; if (wait && due <= t) return; clearTimeout(wait); due = t; wait = setTimeout(() => { wait = 0; sync(); }, ms); }; // 早い方の予定で保存する
+const syncLabel = () => { if ($('#c-sync')) $('#c-sync').textContent = old ? 'ゲームが新しくなりました。上の「開き直す」を押すと、この端末のきろくも保存されます。' : state === 'ng' ? '今は通信できません。この端末に残してあり、つながったら自動で保存します。' : me()?.dirty ? '保存しています…' : 'スプレッドシートに保存ずみです。'; };
+function sync() {
+  const p = picked && me(); if (!CLOUD || !p || !p.dirty) return Promise.resolve(true); if (old) return Promise.resolve(false); if (syncing) return syncing;
+  const n = p.dirty;
+  return syncing = (async () => {
+    try {
+      const r = await rpc({op: 'save', id: p.id, rev: p.rev || 0, lv: level().l, ok: done(), av: S.av, data: JSON.stringify(S)}); p.rev = r.rev;
+      if (r.conflict) { if (picked && M.cur === p.id) { const it = {...pend}; use(merge(S, parse(r.data))); Object.assign(pend, it); saveL(); } plan(300); }
+      else if (p.dirty === n) p.dirty = 0; else plan(4000);
+      saveM(); state = 'ok'; return true;
+    } catch (e) { state = 'ng'; if (!old) plan(20000); return false; } finally { syncing = null; syncLabel(); }
+  })();
+}
+document.addEventListener('visibilitychange', () => { if (picked) { saveL(); if (document.hidden) sync(); else askVer(); } });
+addEventListener('online', () => sync());
+route();
+}
+
+</script>
+
+</body></html>
