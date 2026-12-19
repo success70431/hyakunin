@@ -160,7 +160,7 @@ p,.games span{word-break:auto-phrase}#how{font-weight:900;font-size:20px;min-wid
 .secret{display:grid;justify-items:center;gap:6px}.secret .ch{width:150px;animation:pop .6s}
 </style></head><body>
 <div id="old" role="status" hidden><b>ゲームが新しくなったよ！</b><span>開き直すと、続きから遊べるよ。</span><a class="btn" target="_top">開き直す</a></div>
-<header id="top" hidden><button class="btn" id="back">もどる</button><h1 id="ttl"></h1><button class="btn" id="how" aria-label="やり方を見る" hidden>？</button><button class="btn" id="snd"></button></header>
+<header id="top" hidden><button class="btn" id="back">もどる</button><h1 id="ttl"></h1><button class="btn" id="how" aria-label="やり方を見る" hidden>？</button><button class="btn" id="vo"></button><button class="btn" id="snd"></button></header>
 <div id="bonus" hidden></div>
 <main id="app"></main>
 <dialog id="dlg" aria-label="歌のくわしい説明"></dialog>
@@ -207,7 +207,7 @@ const POEMS = `
 山川に 風のかけたる しがらみは|流れもあへぬ 紅葉なりけり|やまがは^わに かぜのかけたる しがらみは|ながれもあへ^えぬ もみぢなりけり|春道列樹|はるみちのつらき|秋|d hill river momiji|山の川に、風がかけた「さく」がある。それは、流れきれずにたまった もみじだったよ。
 ひさかたの 光のどけき 春の日に|しづ心なく 花の散るらむ|ひさかたの ひかりのどけき はるのひに|しづごころなく はなのちるらむ^ん|紀友則|きのとものり|春|d sun sakura|日の光がのどかな春の日に、どうしてさくらの花は、落ち着きなく ちってしまうのだろう。
 誰をかも 知る人にせむ 高砂の|松も昔の 友ならなくに|たれをかも しるひとにせむ^ん たかさごの|まつもむかしの ともならなくに|藤原興風|ふじわらのおきかぜ|雑|e pine hill|年をとって、昔の友だちはもういない。だれを友にしよう。長生きの高砂の松も、昔からの友ではないし。
-人はいさ 心も知らず ふるさとは|花ぞ昔の 香ににほひける|ひとはいさ こころもしらず ふるさとは|はなぞむかしの かににほひ^いける|紀貫之|きのつらゆき|春|d hut ume|あなたの心は、さあどうでしょう。でも、なつかしいこの里の梅の花は、昔と同じようにいいかおりですよ。
+人はいさ 心も知らず ふるさとは|花ぞ昔の 香ににほひける|ひとはいさ こころもしらず ふるさとは|はなぞむかしの かににほ^おひ^いける|紀貫之|きのつらゆき|春|d hut ume|あなたの心は、さあどうでしょう。でも、なつかしいこの里の梅の花は、昔と同じようにいいかおりですよ。
 夏の夜は まだ宵ながら 明けぬるを|雲のいづこに 月宿るらむ|なつのよは まだよひ^いながら あけぬるを|くものいづこに つきやどるらむ^ん|清原深養父|きよはらのふかやぶ|夏|n moon cloud|夏の夜は短くて、まだ夜のはじめと思ううちに明けてしまった。月は雲のどこで休んでいるのかな。
 白露に 風の吹きしく 秋の野は|つらぬきとめぬ 玉ぞ散りける|しらつゆに かぜのふきしく あきののは|つらぬきとめぬ たまぞちりける|文屋朝康|ふんやのあさやす|秋|d wind grass dew|風がふく秋の野原。草のつゆが、糸を通していない しんじゅのように、きらきらと とびちっているよ。
 忘らるる 身をば思はず 誓ひてし|人の命の 惜しくもあるかな|わすらるる みをばおもは^わず ちかひ^いてし|ひとのいのちの を^おしくもあるかな|右近|うこん|恋|e heart tear|わすれられる わたしのことはいいの。でも、神様にちかったのに やぶったあなたの命が心配です。
@@ -233,7 +233,7 @@ const POEMS = `
 有馬山 猪名の笹原 風吹けば|いでそよ人を 忘れやはする|ありまやま ゐ^いなのささはら かぜふけば|いでそよひとを わすれやは^わする|大弐三位|だいにのさんみ|恋|d hill grass wind|有馬山の近くのささ原に風がふくと「そよそよ」と鳴る。そうよ、わたしがあなたをわすれるものですか。
 やすらはで 寝なましものを 小夜更けて|かたぶくまでの 月を見しかな|やすらは^わで ねなましものを さよふけて|かたぶくまでの つきをみしかな|赤染衛門|あかぞめえもん|恋|n moon hill|あなたが来ないと知っていたら ねてしまったのに。待っているうちに、西にしずむ月まで見てしまいましたよ。
 大江山 いく野の道の 遠ければ|まだふみも見ず 天の橋立|おほ^おえやま いくののみちの とほ^おければ|まだふみもみず あまのはしだて|小式部内侍|こしきぶのないし|雑|d hill letter|大江山をこえて行く道は遠いので、天の橋立に行ったことも、母からの「文（手紙）」を見たこともありません。
-いにしへの 奈良の都の 八重桜|けふ九重に にほひぬるかな|いにしへ^えの ならのみやこの やへ^えざくら|{けふ:きょう}ここのへ^えに にほひ^いぬるかな|伊勢大輔|いせのたいふ|春|d gate sakura|昔の都、奈良でさいていた やえざくらが、今日はこの宮中で、美しくさいていますよ。
+いにしへの 奈良の都の 八重桜|けふ九重に にほひぬるかな|いにしへ^えの ならのみやこの やへ^えざくら|{けふ:きょう}ここのへ^えに にほ^おひ^いぬるかな|伊勢大輔|いせのたいふ|春|d gate sakura|昔の都、奈良でさいていた やえざくらが、今日はこの宮中で、美しくさいていますよ。
 夜をこめて 鳥のそらねは はかるとも|よに逢坂の 関はゆるさじ|よをこめて とりのそらねは はかるとも|よに{あふ:おう}さかの せきはゆるさじ|清少納言|せいしょうなごん|雑|n gate bird|にわとりの鳴きまねで門番をだましても、わたしに会うための逢坂の関は、ぜったいに開きませんよ。
 今はただ 思ひ絶えなむ とばかりを|人づてならで いふよしもがな|いまはただ おもひ^いたえなむ^ん とばかりを|ひとづてならで いふ^うよしもがな|左京大夫道雅|さきょうのだいぶみちまさ|恋|e letter tear|今はただ「もうあきらめます」と、それだけを、人にたのまず自分で会って伝えたいのです。
 朝ぼらけ 宇治の川霧 たえだえに|あらはれわたる 瀬々の網代木|あさぼらけ うぢのかは^わぎり たえだえに|あらは^われわたる せぜのあじろぎ|権中納言定頼|ごんちゅうなごんさだより|冬|m river pole mist|夜が明けて、宇治川のきりが とぎれとぎれに晴れると、魚をとるための「くい」が見えてきたよ。
@@ -449,6 +449,11 @@ const GEAR = {
 
 </script>
 <script>
+// 読み上げの音声（web/voice*.bin）の中の、1本ずつの大きさ。voice/make.py が作る
+const VSIZE = {"1":[26994,21238,25454,21189,26062,20769,26328,20775,25977,21059,26463,21020,26084,21180,26499,20628,25687,21222,26018,21260,27226,21027,26303,21206,26259,21352,26015,21027,26232,21117,27116,20497,26021,21399,26627,21122,26059,21522,26475,21934,26360,22184,26268,21665,25954,21675,25708,21117,26267,20743,27348,21468,26436,20707,26492,21347,26204,20810,26508,21057,26289,20711,26021,21322,25968,20899,26617,21072,26071,20630,25929,20889,25624,20965,26399,21554,26358,21736,26092,21171,25903,20966,26720,21259,26304,20758,26674,20985,26327,21243,25866,21139,26685,20232,26296,21279,26340,21693,26281,21052,26235,20851,26285,21396,25712,20887,26156,21551,26314,21092,26283,21139,26051,21177,26507,21054,25820,21201,25732,21450,26207,21304,26459,21073,26233,20689,26511,21271,25730,21414,26203,20513,25423,21310,26136,21205,26741,21116,25924,21494,26133,21299,26289,21282,26322,21829,26855,20531,26194,21116,26233,21297,26312,21937,26098,21085,26054,21246,25810,21513,25538,21255,26014,20572,25823,21287,26310,20660,26068,21293,26029,21203,26120,21311,26302,20884,26437,21495,26254,20875,26577,21083,27455,20715,26146,21121,26093,20823,26180,21225,25514,20501,26470,21351,25842,20959,25514,21094,26562,21409],"2":[26715,21851,25650,21816,25922,21516,26471,21293,26789,21579,26268,21144,26591,21697,26642,21642,26227,21347,26473,21472,27120,21080,25590,20947,25643,21660,25996,20954,26623,21462,27306,20698,26505,21426,25940,20635,26025,20959,26634,21827,26719,21681,25722,21481,26179,21494,26289,20772,26376,21253,26770,21532,25930,21178,26034,21267,26664,20784,25964,20942,26186,21407,26447,21611,25602,20789,26940,21207,26413,20882,25788,21715,25794,21301,26566,21786,25525,21080,26447,21327,26429,21107,26578,21021,25242,20880,26428,21093,25939,21128,25646,21349,26581,21284,26113,20913,25697,21590,26299,21094,26590,20978,26232,21505,25978,21621,26160,21927,26584,21324,26291,21033,26235,21664,25821,21727,26410,21311,25871,20803,26099,21720,26456,20959,26434,20687,25726,21363,26516,21634,26173,21515,26326,21572,26593,21416,26267,21581,25581,21573,26456,21843,25790,21386,26753,22125,27068,21151,25816,21356,25879,21413,25703,22245,25757,21494,25833,21093,26429,21399,25954,21728,26144,21432,26061,21364,26309,21408,26396,21566,26040,20976,25538,21790,26642,21620,26439,21599,25907,20956,26538,21657,27382,21559,26359,21469,26000,21169,25858,20830,25870,21488,26658,21484,26041,21254,26537,21692,25738,21773]};
+
+</script>
+<script>
 {
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const app = $('#app'), KEY = 'hyakunin-tabi-1';
@@ -460,7 +465,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // ---- きろく（プレイヤーごと。この端末に残し、スプレッドシート版ではシートにも送る） ----
 const WEB = true; // GitHub Pages に置く画面では true（build.py が入れる）
 const CLOUD = WEB || !!window.google?.script?.run;
-const APP = 5, URL0 = 'https://script.google.com/macros/s/AKfycbz99UCKtMBAbli-h9yl0hD9ZfKhMl7RCDafoH_-BiKcmlvydq50NGTZX8r1KNdwB6KB/exec'; // 家族版の番号とアドレス（build.py が入れる）
+const APP = 6, URL0 = 'https://script.google.com/macros/s/AKfycbz99UCKtMBAbli-h9yl0hD9ZfKhMl7RCDafoH_-BiKcmlvydq50NGTZX8r1KNdwB6KB/exec'; // 家族版の番号とアドレス（build.py が入れる）
 const mem = {}, store = { // ブラウザに保存できない設定でも、遊んでいる間は動くようにする
   get: k => { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch (e) { return mem[k] ?? null; } },
   set: (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
@@ -471,7 +476,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const META = 'hyakunin-tabi-players', local = id => `${KEY}:${id}`;
 const M = Object.assign({code: '', cur: '', ps: []}, parse(store.get(META))); // ps：{id, name, rev, dirty, lv, ok, av}
 const saveM = () => store.set(META, JSON.stringify(M));
-const fresh = () => ({m: {}, stop: {}, days: [], best: 0, win: 0, sound: true, k: {}, tr: {}, foe: {}, fast: 0, perf: 0, fix: 0, bwin: 0, av: 'hime', fc: 0, xp: 0, cx: {}, eq: {}, dice: 0, rolls: 0, six: 0, bonus: {x: 0, left: 0}, help: {}, hid: {}});
+const fresh = () => ({m: {}, stop: {}, days: [], best: 0, win: 0, sound: true, k: {}, tr: {}, foe: {}, fast: 0, perf: 0, fix: 0, bwin: 0, av: 'hime', fc: 0, xp: 0, cx: {}, eq: {}, dice: 0, rolls: 0, six: 0, bonus: {x: 0, left: 0}, help: {}, hid: {}, vo: 1});
 const S = fresh();
 const saveL = () => { if (picked && M.cur) store.set(local(M.cur), JSON.stringify(S)); };
 const save = () => { if (!picked || !M.cur) return; saveL(); const p = me(); if (p) { Object.assign(p, {lv: level().l, ok: done(), av: S.av, eq: S.eq[S.av]}); if (CLOUD) { p.dirty = (p.dirty || 0) + 1; plan(4000); } saveM(); } };
@@ -574,7 +579,7 @@ function clean(o) {
   for (const [n, v] of Object.entries(obj(o.stop))) if (+n >= 1 && +n <= 20) f.stop[+n] = N(v, 3);
   f.days = (Array.isArray(o.days) ? o.days : []).filter(isDay).slice(-400);
   for (const k of ['best', 'win', 'fast', 'perf', 'fix', 'bwin', 'rolls', 'six', 'xp']) f[k] = N(o[k]);
-  f.dice = N(o.dice, 5); f.sound = o.sound !== false; f.fc = N(o.fc, COLS.length - 1); for (const h of HID) if (obj(o.hid)[h[0]]) f.hid[h[0]] = 1; if (AVS.some(a => a[0] === o.av) || f.hid[o.av]) f.av = o.av;
+  f.dice = N(o.dice, 5); f.sound = o.sound !== false; f.vo = o.vo === 2 ? 2 : 1; f.fc = N(o.fc, COLS.length - 1); for (const h of HID) if (obj(o.hid)[h[0]]) f.hid[h[0]] = 1; if (AVS.some(a => a[0] === o.av) || f.hid[o.av]) f.av = o.av;
   for (const k of Object.keys(FOES)) if (obj(o.foe)[k]) f.foe[k] = N(o.foe[k]);
   for (const t of TROPHY) if (isDay(obj(o.tr)[t[0]])) f.tr[t[0]] = o.tr[t[0]];
   for (const k of Object.keys(GEAR)) { if (obj(o.cx)[k]) f.cx[k] = N(o.cx[k]); const e = obj(obj(o.eq)[k]); for (const g of GEAR[k]) if (e[g[2]] === g[0]) (f.eq[k] ||= {})[g[2]] = g[0]; }
@@ -652,8 +657,8 @@ function speak(t, end, rate = .75, begin) {
 // 五・七・五・七・七を、どの句も8拍ぶんの同じ間かくで読み始める（5音の句は、3拍の休みが入る）
 // 間かくは、その端末の声が7音の句を読むのにかかった時間から決める
 let reading = 0;
+const once = f => { let d = false; return () => { if (!d) { d = true; f(); } }; };
 const beats = t => t.replace(/[ゃゅょぁぃぅぇぉ\s]/g, '').length;
-const rests = t => Math.max(.5, 8 - beats(t));
 const span = {}; // 読む速さごとの、1句の間かく（ミリ秒）
 function recite(ku, end, rate = .75) {
   const my = ++reading; let T = span[rate] || 1200 / rate, lag = 120;
@@ -670,7 +675,33 @@ function recite(ku, end, rate = .75) {
   };
   return step(0);
 }
-const hush = () => { reading++; synth?.cancel(); };
+// 作っておいた音声（声1・声2）。20首ずつの束を読みこみ、使えないときだけ端末の声で読む
+const VURL = WEB ? '' : 'https://success70431.github.io/hyakunin/', BEAT = 220, packs = {}, clips = {}, au = new Audio();
+const pack = (v, i) => packs[`${v}-${i}`] ||= fetch(`${VURL}voice${v}-${i}.bin`).then(r => { if (!r.ok) throw new Error('voice'); return r.arrayBuffer(); }).catch(e => { delete packs[`${v}-${i}`]; throw e; });
+async function clip(v, n, part) {
+  const k = `${v}-${n}-${part}`; if (clips[k]) return clips[k];
+  const i = Math.floor((n - 1) / 20), b = await pack(v, i + 1), s = VSIZE[v], at = (n - 1) * 2 + part; let o = 0; for (let j = i * 40; j < at; j++) o += s[j];
+  if (b.byteLength < o + s[at]) throw new Error('voice');
+  return clips[k] = URL.createObjectURL(new Blob([b.slice(o, o + s[at])], {type: 'audio/mp4'}));
+}
+async function preload() { const v = S.vo; for (let i = 1; i <= 5 && S.sound && S.vo === v; i++) try { await pack(v, i); } catch (e) { return; } }
+// スマホでは、はじめのタップのときに一度鳴らしておかないと、あとで音が出ない
+addEventListener('click', () => { if (au.src) return; au.src = 'data:audio/wav;base64,UklGRiUAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQEAAACA'; au.play().catch(() => {}); }, true);
+// part：0 上の句、1 下の句、null 両方。beat：1拍のミリ秒。begin：声が出始めたとき、end：読み終わったとき
+function yomiage(p, part, {beat = BEAT, rate = .75, begin, end} = {}) {
+  if (!S.sound) return false;
+  const my = ++reading, ks = seg(p).map(yomi), still = () => my === reading;
+  const device = i => { if (!still()) return; if (recite(part === null ? i ? ks.slice(3) : ks : part ? ks.slice(3) : ks.slice(0, 3), end, rate)) begin?.(); else { begin?.(); end?.(); } };
+  const go1 = async i => {
+    let u; try { u = await Promise.race([clip(S.vo, p.n, i), new Promise((_, ng) => setTimeout(() => ng(new Error('slow')), 5000))]); } catch (e) { return device(i); }
+    if (!still()) return;
+    let bad = false; const ng = () => { if (!bad) { bad = true; device(i); } };
+    au.onended = () => { if (still()) part === null && !i ? go1(1) : end?.(); }; au.onerror = ng; au.onplaying = () => { if (still() && begin) { const f = begin; begin = null; f(); } };
+    au.src = u; au.preservesPitch = true; au.playbackRate = au.defaultPlaybackRate = BEAT / beat; au.play().catch(e => { if (e.name !== 'AbortError') ng(); });
+  };
+  go1(part || 0); return true;
+}
+const hush = () => { reading++; synth?.cancel(); au.pause(); };
 
 // ---- 歌の表示 ----
 const raw = g => g.map(u => u.h).join(''), yomi = g => g.map(u => u.m).join('');
@@ -695,7 +726,7 @@ const card = (p, c = '') => `<div class="pw">${pic(p)}</div><div class="tx">${ut
 const star = on => `<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.6 5.7 21.500l1.600-7.200L2 9.600 9 9z" fill="${on ? '#f2a900' : '#d5cfe0'}"/></svg>`;
 const stars = n => `<div class="st" role="img" aria-label="星${n}つ">${[1, 2, 3].map(i => star(i <= n)).join('')}</div>`;
 const sayBox = (c, t) => `<div class="say">${ch(c)}<div aria-live="polite">${t}</div></div>`;
-const readP = p => { hush(); recite([...p.kami, ...p.shimo].map(yomi)); };
+const readP = p => { hush(); yomiage(p, null); };
 
 function open(n) {
   const d = $('#dlg'), p = P(n);
@@ -724,8 +755,9 @@ function view(title, html, up = 'home', hk = '') {
   app.innerHTML = title ? `<div class="wrap stack">${html}</div>` : html; bonusBar();
   if (hk && !S.help[hk]) { S.help[hk] = 1; save(); showHelp(hk); }
 }
-const sndLabel = () => $('#snd').textContent = S.sound ? '音あり' : '音なし';
-$('#snd').onclick = () => { S.sound = !S.sound; if (!S.sound) hush(); save(); sndLabel(); };
+const sndLabel = () => { $('#snd').textContent = S.sound ? '音あり' : '音なし'; $('#vo').textContent = `声${S.vo}`; $('#vo').hidden = !S.sound; $('#vo').setAttribute('aria-label', `読み上げの声${S.vo}。押すと、声${3 - S.vo}に変わる`); };
+$('#vo').onclick = () => { S.vo = 3 - S.vo; save(); sndLabel(); beep(S.vo === 1 ? 660 : 880); preload(); };
+$('#snd').onclick = () => { S.sound = !S.sound; if (S.sound) preload(); else hush(); save(); sndLabel(); };
 $('#back').onclick = () => go(parent);
 $('#how').onclick = () => showHelp(helpKey);
 let picked = false;
@@ -885,20 +917,21 @@ function play(o) {
     const un = g => g.map(u => `<i class="u" style="font-style:normal">${ru(u)}</i>`).join('');
     $('#r-text').innerHTML = yoko(p.kami.map(un)) + yoko(p.shimo.map(un)); call('');
     const us = $$('.u', $('#r-text')), up = p.kami.flat().length; let j = 0, voiceDone = true, t0;
-    const gaps = seg(p).flatMap(g => g.map((u, i) => o.speed * (i === g.length - 1 ? 1 + rests(yomi(g)) * .7 : 1))), upTo = n => gaps.slice(0, n).reduce((a, b) => a + b, 0);
-    const go2 = () => { if (my !== loop || !live) return; phase = 1; recite(p.shimo.map(yomi), null, rate); tick(); };
+    const bt = o.speed * .92; // 1拍の長さ。文字も声も、どの句も8拍
+    const gaps = seg(p).flatMap(g => { const n = beats(yomi(g)), b = n > 7 ? 6.8 / (n - 1) : 1; let left = 8; return g.map((u, i) => { const d = i === g.length - 1 ? left : beats(u.m) * b; left -= d; return d * bt; }); }), upTo = n => gaps.slice(0, n).reduce((a, b) => a + b, 0);
+    const go2 = () => { if (my !== loop || !live) return; phase = 1; const st = once(tick); if (yomiage(p, 1, {beat: bt, rate, begin: st})) later(st, 2500); else st(); };
     const rate = o.speed > 300 ? .6 : o.speed > 200 ? .75 : .95;
     const tick = () => {
       if (my !== loop || !live) return; us[j++].classList.add('on');
       if (j === up) { t0 = now(); const w = () => { if (voiceDone || now() - t0 > 3000) go2(); else later(w, 150); }; later(w, 900); }
       else if (j < us.length) later(tick, gaps[j - 1]);
     };
-    voiceDone = !recite(p.kami.map(yomi), () => voiceDone = true, rate); later(tick, 300);
-    if (!solo) { // 相手が取るまでの時間：いつ歌が分かるか ＋ さがす時間
+    const st0 = once(() => { if (my !== loop || !live) return; tick(); if (!solo) { // 相手が取るまでの時間：いつ歌が分かるか ＋ さがす時間
       const r = Math.random(), board = 1 + order.length / 40;
       const t = o.foe === 'tengu' ? upTo(p.kim) + (1500 + r * 2000) * board : o.foe === 'kitsune' ? upTo(up + 4) + 900 + (800 + r * 2600) * board : upTo(us.length) + 900 + (3500 + r * 4000) * board;
-      later(() => { if (my === loop && live) take(false); }, t + 300);
-    }
+      later(() => { if (my === loop && live) take(false); }, t);
+    } });
+    voiceDone = !yomiage(p, 0, {beat: bt, rate, begin: st0, end: () => voiceDone = true}); later(st0, voiceDone ? 300 : 5500);
   };
   const take = mine => {
     const p = P(order[i]), f = F(p.n); live = false; loop++; hush();
@@ -995,7 +1028,7 @@ function kiroku() {
   const nx = RANKS.find(r => r[0] > done());
   view('きろくと設定', `<div class="panel stack"><h2>${rank()[1]}</h2><p>${nx ? `あと${nx[0] - done()}首おぼえると「${nx[1]}」！` : '百首ぜんぶおぼえた！ おめでとう！'}</p><div class="cell" role="img" aria-label="百首のうち${done()}首おぼえた">${POEMS.map(p => `<i class="l${lv(p.n)}"></i>`).join('')}</div><p class="small">1番から100番まで。うすい赤は練習中、こい赤はおぼえた歌。</p></div>
 <div class="panel figs"><div><b>${done()}</b>おぼえた歌</div><div><b>${streak()}</b>れんぞく日数</div><div><b>${S.best}</b>決まり字の最高点</div><div><b>${S.win}</b>かるたで勝った数</div></div>
-<div class="panel stack"><h3>おうちの方・先生へ</h3><p>かなは、かるたの札と同じ昔の書き方（歴史的仮名づかい）で、読み方がちがう文字に小さく今の読みをつけています。問題に正しく答えるとおぼえた度が上がり、まちがえた歌は「にがてな歌」として出題できます。</p><p>${voice ? '読み上げには、この端末に入っている日本語の声を使います。' : 'この端末では日本語の読み上げの声が見つかりません。歌は文字で表示されます。'}${CLOUD ? 'きろくは、ご自分のスプレッドシートに自動で保存され、ほかの端末でも続きから遊べます。' : 'きろくは、この端末のブラウザだけに残ります。'}</p>${CLOUD ? '<p id="c-sync" class="small" aria-live="polite"></p>' : ''}
+<div class="panel stack"><h3>おうちの方・先生へ</h3><p>かなは、かるたの札と同じ昔の書き方（歴史的仮名づかい）で、読み方がちがう文字に小さく今の読みをつけています。問題に正しく答えるとおぼえた度が上がり、まちがえた歌は「にがてな歌」として出題できます。</p><p>読み上げの声は、上の「声1」「声2」のボタンで切り替えられます（声1は VOICEVOX:九州そら、声2は VOICEVOX:ずんだもん）。音声を読みこめないときは、この端末の声で読みます。${CLOUD ? 'きろくは、ご自分のスプレッドシートに自動で保存され、ほかの端末でも続きから遊べます。' : 'きろくは、この端末のブラウザだけに残ります。'}</p>${CLOUD ? '<p id="c-sync" class="small" aria-live="polite"></p>' : ''}
 <h3>きろくの引っこし</h3><p class="small">ほかの版や、ほかの端末へ「${esc(me().name)}」さんのきろくを移せます。コードをコピーして、移す先のこの画面にはりつけてください。進んでいる方のきろくが残ります。</p><div class="row"><button class="btn" id="c-out" style="background:var(--soft)">引っこしコードをコピー</button></div><label for="c-in"><b>引っこしコードをはりつける</b></label><textarea id="c-in" rows="3"></textarea><div class="row"><button class="btn" id="c-load" style="background:var(--soft)">読みこむ</button></div><p id="c-msg" aria-live="polite"></p><h3>きろくを消す</h3><div class="row"><button class="btn" id="c-del" style="background:var(--soft)">きろくを全部消す</button>${CLOUD ? '' : '<button class="btn" id="c-gone" style="background:var(--soft)">このプレイヤーを消す</button>'}</div>${CLOUD ? '<p class="small">プレイヤーを消すときは、スプレッドシートの「きろく」から、その人の行を消してください。名前もシートで直せます。</p>' : ''}</div>`);
   if ($('#c-gone')) { let ok = false; $('#c-gone').onclick = () => { if (!ok) { ok = true; $('#c-gone').textContent = '本当に消す（元にもどせません）'; return; } store.del(local(M.cur)); if (M.ps.length === 1) store.del(KEY); M.ps = M.ps.filter(p => p.id !== M.cur); M.cur = ''; picked = false; saveM(); who0(true); }; }
   let sure = false; $('#c-del').onclick = () => { if (!sure) { sure = true; $('#c-del').textContent = '本当に消す（元にもどせません）'; return; } use({sound: S.sound, help: S.help}); save(); kiroku(); };
@@ -1107,7 +1140,7 @@ function signup() {
   };
   $('#p-name').focus();
 }
-function enter(p, o) { M.cur = p.id; picked = true; use(o); saveL(); Object.assign(p, {lv: level().l, ok: done(), av: S.av, eq: S.eq[S.av]}); saveM(); if (p.dirty) plan(500); go('home'); }
+function enter(p, o) { M.cur = p.id; picked = true; use(o); saveL(); Object.assign(p, {lv: level().l, ok: done(), av: S.av, eq: S.eq[S.av]}); saveM(); if (p.dirty) plan(500); go('home'); preload(); }
 async function choose(p) {
   const mine = parse(store.get(local(p.id)));
   if (!CLOUD) return enter(p, mine);
