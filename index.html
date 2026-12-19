@@ -156,6 +156,8 @@ p,.games span{word-break:auto-phrase}#how{font-weight:900;font-size:20px;min-wid
 #old{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;background:#1f6b4a;color:#fff;padding:10px 16px;text-align:center}#old a{color:#2a2350;background:#fff;text-decoration:none}
 .prize{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;background:light-dark(#ffe38c,#6a4a12);border-radius:24px;padding:16px;font-size:19px}
 .btn{transition:opacity .25s}.hold .btn{opacity:.45}
+.ch.sil{filter:brightness(0);opacity:.3}
+.secret{display:grid;justify-items:center;gap:6px}.secret .ch{width:150px;animation:pop .6s}
 </style></head><body>
 <div id="old" role="status" hidden><b>ゲームが新しくなったよ！</b><span>開き直すと、続きから遊べるよ。</span><a class="btn" target="_top">開き直す</a></div>
 <header id="top" hidden><button class="btn" id="back">もどる</button><h1 id="ttl"></h1><button class="btn" id="how" aria-label="やり方を見る" hidden>？</button><button class="btn" id="snd"></button></header>
@@ -350,6 +352,10 @@ const CH = {
   tanuki: `<ellipse cx="60" cy="118" rx="36" ry="28" fill="#9a6a41"/><ellipse cx="60" cy="122" rx="24" ry="22" fill="#f6dfb8"/><circle cx="30" cy="26" r="13" fill="#7a4f2d"/><circle cx="90" cy="26" r="13" fill="#7a4f2d"/><circle cx="30" cy="27" r="6" fill="#f3b6a0"/><circle cx="90" cy="27" r="6" fill="#f3b6a0"/><ellipse cx="60" cy="58" rx="43" ry="37" fill="#b98353"/><ellipse cx="41" cy="58" rx="15" ry="13" fill="#5f3c22"/><ellipse cx="79" cy="58" rx="15" ry="13" fill="#5f3c22"/><ellipse cx="60" cy="74" rx="17" ry="13" fill="#f6dfb8"/><circle cx="43" cy="57" r="7" fill="#fff"/><circle cx="77" cy="57" r="7" fill="#fff"/><circle cx="44" cy="58" r="4" fill="#2a1d2e"/><circle cx="76" cy="58" r="4" fill="#2a1d2e"/><ellipse cx="60" cy="68" rx="6" ry="4" fill="#2a1d2e"/>${smile(77)}<path d="M52 14Q64-6 82 6Q72 8 66 20Z" fill="#5fa14f"/>`,
   kitsune: `<path d="M92 130Q128 110 112 78Q100 92 84 104Z" fill="#f09a3c"/><path d="M112 78q6 16-3 28l-11-14z" fill="#fff"/><path d="M34 140Q32 94 60 92T86 140Z" fill="#f09a3c"/><path d="M48 140Q46 104 60 100T72 140Z" fill="#fff"/><path d="M18 48L22 4 50 26H70L98 4 102 48Q96 78 60 94Q24 78 18 48Z" fill="#f09a3c"/><path d="M26 14l3 20 13-9zM94 14l-3 20-13-9z" fill="#5b341c"/><path d="M20 54Q42 54 60 80Q78 54 100 54Q92 80 60 94Q28 80 20 54Z" fill="#fff"/><path d="M36 50q8-7 14 1M84 50q-8-7-14 1" stroke="#2a1d2e" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="82" rx="5" ry="4" fill="#2a1d2e"/><circle cx="60" cy="32" r="4" fill="#e2402f"/>`,
   tengu: `<path d="M2 74Q-6 120 30 132L40 96ZM118 74Q126 120 90 132L80 96Z" fill="#3b3550"/><path d="M26 140Q28 96 60 94T94 140Z" fill="#fff"/><path d="M42 102L60 120 78 102" fill="none" stroke="#f2b632" stroke-width="7"/><circle cx="60" cy="56" r="37" fill="#e2503f"/><path d="M60 19a37 37 0 0 1 25 64q16-34-25-64" fill="#bf3a2c"/><path d="M28 36Q18 60 30 84Q22 88 16 70Q12 44 28 36ZM92 36Q102 60 90 84Q98 88 104 70Q108 44 92 36Z" fill="#fff"/><path d="M34 44l16 5M86 44l-16 5" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${eyes(58, 16)}<path d="M54 64Q56 60 62 61L104 54Q112 60 104 66L64 74Q54 74 54 64Z" fill="#f47a66"/><path d="M64 74L104 66Q110 63 109 59L62 68Z" fill="#c94534"/><path d="M48 82q10 5 18 0" stroke="#2a1d2e" stroke-width="3" fill="none"/><path d="M48 20h24l-4-16H52z" fill="#231b2e"/>`,
+  // かくれキャラ
+  usagi: `<circle cx="98" cy="122" r="11" fill="#fff"/><path d="M42 44Q22-2 38-6Q54-4 54 40ZM78 44Q98-2 82-6Q66-4 66 40Z" fill="#fff" stroke="#d5cfe0" stroke-width="2"/><path d="M82-6Q98-2 78 44L72 42Q90 10 82-6Z" fill="#dfe3f2"/><path d="M45 34Q34 6 40 3Q48 8 50 34ZM75 34Q86 6 80 3Q72 8 70 34Z" fill="#ffb3cb"/><path d="M14 140Q18 96 60 92Q102 96 106 140Z" fill="#5b4a9e"/><path d="M60 92Q102 96 106 140H76Z" fill="#46387f"/><path d="M48 94l12 18 12-18" fill="none" stroke="#ffe38c" stroke-width="7"/><circle cx="34" cy="124" r="6" fill="#ffe38c"/><circle cx="87" cy="118" r="5" fill="#ffe38c"/><circle cx="60" cy="62" r="35" fill="#fff" stroke="#d5cfe0" stroke-width="2"/><path d="M78 32a35 35 0 0 1-8 63q22-28 8-63" fill="#e6e9f5"/>${eyes(62)}${cheek(74)}<path d="M56 70h8l-4 5z" fill="#ef6f8f"/>${smile(77)}`,
+  oni: `<path d="M22 140Q22 100 60 96T98 140Z" fill="#4aa3df"/><path d="M60 96Q98 98 98 140H74Z" fill="#3585bf"/><path d="M24 122H96L98 140H22Z" fill="#ffd561"/><path d="M34 122l7 10 7-10zM56 128l7 10 7-10zM76 122l7 10 7-10z" fill="#231b2e"/><path d="M22 60Q10 22 38 22Q46 8 60 14Q76 6 84 22Q110 22 98 60Z" fill="#f0883c"/><path d="M34 24L32-6 50 16ZM86 24L88-6 70 16Z" fill="#fff3d0"/><path d="M88-6L70 16 86 24Z" fill="#e8c98a"/><circle cx="60" cy="60" r="35" fill="#63b6ea"/><path d="M78 30a35 35 0 0 1-8 63q22-28 8-63" fill="#4aa3df"/><path d="M24 54Q24 20 60 20T96 54Q88 42 78 47Q70 37 60 46Q50 37 42 47Q32 42 24 54Z" fill="#f0883c"/><path d="M36 50l12 4M84 50l-12 4" stroke="#231b2e" stroke-width="4" stroke-linecap="round"/>${eyes(62)}${cheek(74)}<path d="M48 76Q60 88 72 76Z" fill="#8e2230"/><path d="M50 77l3 6 3-5zM64 78l3 5 3-6z" fill="#fff"/>`,
+  ryu: `<path d="M96 138Q126 120 108 94Q100 84 92 94Q104 112 78 124Z" fill="#f2b632"/><path d="M108 94l14-8-5 15zM113 108l12 0-9 10z" fill="#e2402f"/><path d="M22 140Q20 98 60 94T98 140Z" fill="#f2b632"/><path d="M42 140Q42 104 60 100T78 140Z" fill="#fff3d0"/><path d="M44 114h32M42 127h36" stroke="#e8c98a" stroke-width="3"/><path d="M36 26Q22 16 24-4M28 10L14 4M84 26Q98 16 96-4M92 10L106 4" stroke="#8a5a34" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26 50L6 40 14 58 4 68 26 70ZM94 50L114 40 106 58 116 68 94 70Z" fill="#3f9d6a"/><path d="M60 16Q96 16 97 54Q98 74 84 84Q74 96 60 96T36 84Q22 74 23 54Q24 16 60 16Z" fill="#ffd561"/><path d="M76 20Q96 26 97 54Q98 74 84 84Q76 94 66 95Q94 60 76 20Z" fill="#f2b632"/><path d="M46 24Q50 6 60 2Q70 6 74 24Q60 34 46 24Z" fill="#3f9d6a"/><path d="M34 42q8-7 15-2M86 42q-8-7-15-2" stroke="#3f9d6a" stroke-width="5" fill="none" stroke-linecap="round"/>${eyes(54)}${cheek(66,29)}<ellipse cx="60" cy="76" rx="22" ry="13" fill="#fff3d0"/><circle cx="53" cy="71" r="2.2" fill="#a5713f"/><circle cx="67" cy="71" r="2.2" fill="#a5713f"/>${smile(79)}<path d="M39 76Q22 78 16 92M81 76Q98 78 104 92" stroke="#e2402f" stroke-width="3" fill="none" stroke-linecap="round"/>`,
 };
 // 装備をつけるとき、もとからの頭かざりは外す
 const HAT = {
@@ -426,6 +432,19 @@ const GEAR = {
     ['b1', 'あらしの雲', 'b', 7, `<path d="M-4 60Q-8 34 14 32Q18 6 46 8Q62-10 84 6Q108 4 108 30Q130 36 124 62Z" fill="#8f98c8"/><path d="M2 64L-4 92H8L2 122 26 82H14L22 64ZM112 62L104 88H114L108 116 128 80H118Z" fill="${GOLD}"/>`],
     ['h2', '金のときん', 'h', 9, `<path d="M42 24L50-6H70L78 24Q60 16 42 24Z" fill="${GOLD}"/><path d="M60-6H70L78 24Q70 20 60 20Z" fill="${GD}"/><path d="M28 34Q60 14 92 34" stroke="${RED}" stroke-width="4" fill="none"/><circle cx="60" cy="8" r="4.500" fill="${RED}"/><circle cx="30" cy="38" r="6" fill="#fff"/><circle cx="90" cy="38" r="6" fill="#fff"/>`],
     ['b2', '大きなにじ', 'b', 12, ['#e2402f', '#f0883c', '#ffd561', '#4e9a5e', '#3f8fd0', '#8f6fd0'].map((c, i) => `<circle cx="60" cy="66" r="${64 - i * 6}" fill="none" stroke="${c}" stroke-width="6.500"/>`).join('')]],
+  // かくれキャラ（3こずつ）
+  usagi: [
+    ['t1', 'おつきみだんご', 't', 2, at(95, 118, 1, 0, `<path d="M-19 8H19L14 24H-14Z" fill="#d8a94e"/><path d="M4 8H19L14 24H2Z" fill="#b5842f"/><g fill="#fff" stroke="#d5cfe0" stroke-width="1.500"><circle cx="-11" cy="1" r="8"/><circle cx="11" cy="1" r="8"/><circle cy="1" r="8"/><circle cx="-6" cy="-11" r="8"/><circle cx="6" cy="-11" r="8"/><circle cy="-22" r="8"/></g>`)],
+    ['h1', '星のかんむり', 'h', 4, `<path d="M28 40Q60 18 92 40" stroke="${GOLD}" stroke-width="6" fill="none"/>` + [[34, 33, .8], [60, 24, 1.3], [86, 33, .8]].map(a => at(a[0], a[1], a[2], 0, `<path d="M0-13L4-4 13-4 6 3 9 12 0 7-9 12-6 3-13-4-4-4Z" fill="#ffe38c" stroke="${GD}" stroke-width="2"/>`)).join('')],
+    ['b1', '大きな満月', 'b', 6, full('#ffe38c') + `<circle cx="14" cy="44" r="9" fill="#f5cc5a"/><circle cx="106" cy="70" r="7" fill="#f5cc5a"/><circle cx="100" cy="28" r="5" fill="#f5cc5a"/>`]],
+  oni: [
+    ['t1', 'かなぼう', 't', 2, at(100, 104, 1, 14, `<path d="M-5 34L-11-30Q0-40 11-30L5 34Z" fill="#6d6a75"/><path d="M0-35Q8-35 11-30L5 34H0Z" fill="#514e5a"/><path d="M-5-22h.1M5-14h.1M-4-4h.1M4 5h.1" stroke="#fff3d0" stroke-width="5" stroke-linecap="round"/><path d="M-5 22H5" stroke="${RED}" stroke-width="5"/>`)],
+    ['h1', 'まつりのはちまき', 'h', 4, `<path d="M25 44Q60 24 95 44L93 33Q60 13 27 33Z" fill="${RED}"/><path d="M93 36L114 26 109 38 118 48 94 44Z" fill="#b92c20"/><circle cx="60" cy="29" r="5.500" fill="#fff"/>`],
+    ['b1', 'かみなりだいこ', 'b', 6, `<circle cx="60" cy="58" r="50" fill="none" stroke="#8a5a34" stroke-width="4"/>` + [-80, -45, 0, 45, 80].map(r => `<g transform="rotate(${r} 60 58)"><circle cx="60" cy="8" r="13" fill="${RED}"/><circle cx="60" cy="8" r="9" fill="#fff3d0"/><path d="M62 1l-6 8h4l-2 6 6-8h-4z" fill="${GD}"/></g>`).join('')]],
+  ryu: [
+    ['t1', 'ねがいの玉', 't', 2, `<circle cx="95" cy="116" r="19" fill="#7cc0e0"/><path d="M95 97a19 19 0 0 1 0 38q15-19 0-38" fill="#4aa3df"/><ellipse cx="88" cy="108" rx="6" ry="4" fill="#fff" transform="rotate(-30 88 108)"/><path d="M76 130q8 12 20 8M115 124q-4 10-12 13" stroke="${GOLD}" stroke-width="5" fill="none" stroke-linecap="round"/>`],
+    ['h1', '王さまのかんむり', 'h', 4, `<path d="M36 24L32-5 47 8 60-8 73 8 88-5 84 24Q60 14 36 24Z" fill="${RED}"/><path d="M60-8L73 8 88-5 84 24Q72 19 60 19Z" fill="#b92c20"/><path d="M36 25Q60 14 84 25" stroke="${GOLD}" stroke-width="5" fill="none"/><circle cx="60" cy="8" r="5" fill="${GOLD}"/>`],
+    ['b1', '百首のにじ雲', 'b', 6, ['#e2402f', '#f0883c', '#4e9a5e', '#3f8fd0', '#8f6fd0'].map((c, i) => `<circle cx="60" cy="62" r="${64 - i * 6}" fill="none" stroke="${c}" stroke-width="6.500"/>`).join('') + [4, 116].map(x => `<g fill="#fff"><circle cx="${x}" cy="92" r="14"/><circle cx="${x + (x < 60 ? 14 : -14)}" cy="98" r="11"/><circle cx="${x}" cy="108" r="13"/></g>`).join('')]],
 };
 
 </script>
@@ -441,7 +460,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // ---- きろく（プレイヤーごと。この端末に残し、スプレッドシート版ではシートにも送る） ----
 const WEB = true; // GitHub Pages に置く画面では true（build.py が入れる）
 const CLOUD = WEB || !!window.google?.script?.run;
-const APP = 4, URL0 = 'https://script.google.com/macros/s/AKfycbz99UCKtMBAbli-h9yl0hD9ZfKhMl7RCDafoH_-BiKcmlvydq50NGTZX8r1KNdwB6KB/exec'; // 家族版の番号とアドレス（build.py が入れる）
+const APP = 5, URL0 = 'https://script.google.com/macros/s/AKfycbz99UCKtMBAbli-h9yl0hD9ZfKhMl7RCDafoH_-BiKcmlvydq50NGTZX8r1KNdwB6KB/exec'; // 家族版の番号とアドレス（build.py が入れる）
 const mem = {}, store = { // ブラウザに保存できない設定でも、遊んでいる間は動くようにする
   get: k => { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch (e) { return mem[k] ?? null; } },
   set: (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
@@ -452,7 +471,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const META = 'hyakunin-tabi-players', local = id => `${KEY}:${id}`;
 const M = Object.assign({code: '', cur: '', ps: []}, parse(store.get(META))); // ps：{id, name, rev, dirty, lv, ok, av}
 const saveM = () => store.set(META, JSON.stringify(M));
-const fresh = () => ({m: {}, stop: {}, days: [], best: 0, win: 0, sound: true, k: {}, tr: {}, foe: {}, fast: 0, perf: 0, fix: 0, bwin: 0, av: 'hime', fc: 0, xp: 0, cx: {}, eq: {}, dice: 0, rolls: 0, six: 0, bonus: {x: 0, left: 0}, help: {}});
+const fresh = () => ({m: {}, stop: {}, days: [], best: 0, win: 0, sound: true, k: {}, tr: {}, foe: {}, fast: 0, perf: 0, fix: 0, bwin: 0, av: 'hime', fc: 0, xp: 0, cx: {}, eq: {}, dice: 0, rolls: 0, six: 0, bonus: {x: 0, left: 0}, help: {}, hid: {}});
 const S = fresh();
 const saveL = () => { if (picked && M.cur) store.set(local(M.cur), JSON.stringify(S)); };
 const save = () => { if (!picked || !M.cur) return; saveL(); const p = me(); if (p) { Object.assign(p, {lv: level().l, ok: done(), av: S.av, eq: S.eq[S.av]}); if (CLOUD) { p.dirty = (p.dirty || 0) + 1; plan(4000); } saveM(); } };
@@ -484,8 +503,14 @@ const paint = () => document.documentElement.style.setProperty('--fc', COLS[S.fc
 // なかよしレベル：いっしょに旅をした なかまだけが上がり、装備がふえる
 const cneed = l => 60 + (l - 1) * 30;
 function clevel(k) { let l = 1, x = S.cx[k] || 0; while (x >= cneed(l)) x -= cneed(l++); return {l, x, n: cneed(l)}; }
-const avName = k => AVS.find(a => a[0] === k)[1];
-const gears = () => Object.keys(GEAR).reduce((n, k) => { const l = clevel(k).l; return n + GEAR[k].filter(g => g[3] <= l).length; }, 0);
+// かくれキャラ：[id, 名前, ヒント, 目標, 今の数]。一度会えたら S.hid に残り、あとで数がへっても消えない
+const HID = [
+  ['usagi', 'つきうさぎ', 'なかまが全員そろうと…？', AVS.length, () => AVS.filter(a => a[2] <= level().l).length],
+  ['oni', 'ちびおに', 'かるたで てんぐに5回勝つと…？', 5, () => S.foe.tengu || 0],
+  ['ryu', '金のりゅう', '百首ぜんぶ おぼえると…？', 100, () => done()],
+];
+const avName = k => [...AVS, ...HID].find(a => a[0] === k)[1];
+const gears = () => AVS.map(a => a[0]).reduce((n, k) => { const l = clevel(k).l; return n + GEAR[k].filter(g => g[3] <= l).length; }, 0);
 const hero = (c = '') => ch(S.av, c, S.eq[S.av]);
 const cnt = f => POEMS.filter(f).length, got = p => lv(p.n) === 3, season = k => cnt(p => p.th === k && got(p));
 const stopN = k => Object.values(S.stop).filter(s => s >= k).length;
@@ -523,11 +548,14 @@ const TROPHY = [
   ['g5', '装', 'おしゃれさん', '装備を5こ集める', 0, 5, gears],
   ['g18', '装', '着がえ名人', '装備を18こ集める', 1, 18, gears],
   ['g36', '装', '宝の蔵', '装備を36こ全部集める', 2, 36, gears],
+  ['hid3', '隠', 'ひみつの友だち', 'かくれキャラ3びき全部に会う', 2, 3, () => HID.filter(h => S.hid[h[0]]).length],
   ['dice', '賽', 'サイコロずき', 'サイコロを10回ふる', 0, 10, () => S.rolls],
   ['six', '六', '大当たり', 'サイコロで六の目を3回出す', 1, 3, () => S.six],
 ];
-const pend = {from: 0, tr: [], it: []}; let gained = 0; // まだお祝いしていないもの、この勝負でもらった けいけんち
+const pend = {from: 0, tr: [], it: [], hd: []}; let gained = 0; // まだお祝いしていないもの、この勝負でもらった けいけんち
 function check(quiet) {
+  // つきうさぎに会ってから、ほかの2ひきも出てくる。前から条件をみたしている人にも、次に開いたときにお祝いする
+  for (const h of HID) if (!S.hid[h[0]] && (h === HID[0] || S.hid.usagi) && h[4]() >= h[3]) { S.hid[h[0]] = 1; pend.hd.push(h); }
   for (const t of TROPHY) if (!S.tr[t[0]] && t[6]() >= t[5]) { S.tr[t[0]] = day(); if (!quiet) pend.tr.push(t); }
   save();
 }
@@ -546,7 +574,7 @@ function clean(o) {
   for (const [n, v] of Object.entries(obj(o.stop))) if (+n >= 1 && +n <= 20) f.stop[+n] = N(v, 3);
   f.days = (Array.isArray(o.days) ? o.days : []).filter(isDay).slice(-400);
   for (const k of ['best', 'win', 'fast', 'perf', 'fix', 'bwin', 'rolls', 'six', 'xp']) f[k] = N(o[k]);
-  f.dice = N(o.dice, 5); f.sound = o.sound !== false; f.fc = N(o.fc, COLS.length - 1); if (GEAR[o.av]) f.av = o.av;
+  f.dice = N(o.dice, 5); f.sound = o.sound !== false; f.fc = N(o.fc, COLS.length - 1); for (const h of HID) if (obj(o.hid)[h[0]]) f.hid[h[0]] = 1; if (AVS.some(a => a[0] === o.av) || f.hid[o.av]) f.av = o.av;
   for (const k of Object.keys(FOES)) if (obj(o.foe)[k]) f.foe[k] = N(o.foe[k]);
   for (const t of TROPHY) if (isDay(obj(o.tr)[t[0]])) f.tr[t[0]] = o.tr[t[0]];
   for (const k of Object.keys(GEAR)) { if (obj(o.cx)[k]) f.cx[k] = N(o.cx[k]); const e = obj(obj(o.eq)[k]); for (const g of GEAR[k]) if (e[g[2]] === g[0]) (f.eq[k] ||= {})[g[2]] = g[0]; }
@@ -558,12 +586,12 @@ function clean(o) {
   if (o.cx === undefined && f.xp) f.cx[f.av] = f.xp;
   return f;
 }
-function use(o) { Object.assign(S, clean(o)); pend.from = 0; pend.tr = []; pend.it = []; check(true); paint(); sndLabel(); bonusBar(); }
+function use(o) { Object.assign(S, clean(o)); pend.from = 0; pend.tr = []; pend.it = []; pend.hd = []; check(true); paint(); sndLabel(); bonusBar(); }
 // 2つの端末で同時に進んだときは、進んでいる方を残してまとめる
 function merge(a, b) {
   const o = clean(a); b = clean(b); const mx = (x, y) => { for (const k in y) x[k] = Math.max(x[k] || 0, y[k]); };
   for (const k of ['best', 'win', 'fast', 'perf', 'fix', 'bwin', 'rolls', 'six', 'xp', 'dice']) o[k] = Math.max(o[k], b[k]);
-  mx(o.cx, b.cx); mx(o.stop, b.stop); mx(o.foe, b.foe); mx(o.help, b.help);
+  mx(o.cx, b.cx); mx(o.stop, b.stop); mx(o.foe, b.foe); mx(o.help, b.help); mx(o.hid, b.hid);
   for (const n in b.m) { const x = o.m[n], y = b.m[n]; if (!x) o.m[n] = y; else { if (y.s > x.s) { x.s = y.s; x.w = y.w; } if (y.got) x.got = 1; } }
   o.tr = {...b.tr, ...o.tr}; o.days = [...new Set([...o.days, ...b.days])].sort((x, y) => new Date(x.replace(/-/g, '/')) - new Date(y.replace(/-/g, '/')));
   return o;
@@ -572,7 +600,7 @@ const MET = [['#cd8250', '#9c5a30'], ['#c3cad8', '#8f98ad'], ['#f5b921', '#c98a0
 const cup = (t, on) => { const [a, b] = on ? MET[t[4]] : ['#b9b3c9', '#9d96b0']; return `<svg class="cup" viewBox="0 0 100 110" aria-hidden="true"><path d="M24 22H8q0 34 28 34M76 22h16q0 34-28 34" fill="none" stroke="${b}" stroke-width="7"/><path d="M20 10h60q2 58-30 62Q18 68 20 10z" fill="${a}"/><path d="M62 10h18q2 58-30 62 16-14 12-62z" fill="${b}"/><path d="M44 70h12l3 18H41z" fill="${b}"/><rect x="28" y="86" width="44" height="16" rx="4" fill="${on ? '#5b341c' : '#857d99'}"/><circle cx="50" cy="38" r="20" fill="#fffdf4"/><text x="50" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="${on ? '#2a2350' : '#9d96b0'}">${on ? t[1] : '？'}</text></svg>`; };
 const xpBar = () => { const v = level(); return `<div class="xp"><b>レベル${v.l}</b><div class="bar"><i style="width:${v.x / v.n * 100}%"></i></div><span class="small">あと${v.n - v.x}</span></div>`; };
 const cBar = k => { const v = clevel(k), nx = GEAR[k].find(g => g[3] > v.l); return `<div class="xp"><b>なかよし${v.l}</b><div class="bar pink"><i style="width:${v.x / v.n * 100}%"></i></div><span class="small">あと${v.n - v.x}</span></div>${nx ? `<p class="small">つぎの装備「${nx[1]}」は なかよし${nx[3]}で もらえるよ。</p>` : '<p class="small">装備はぜんぶ集まった！</p>'}`; };
-const prize = () => pend.from || pend.tr.length || pend.it.length ? '<div class="prize"><b>ごほうびがあるよ！</b><button class="btn main" data-prize>ごほうびを見る</button></div>' : '';
+const prize = () => pend.from || pend.tr.length || pend.it.length || pend.hd.length ? '<div class="prize"><b>ごほうびがあるよ！</b><button class="btn main" data-prize>ごほうびを見る</button></div>' : '';
 // 終わった直後の連打で、結果の画面が消えたり別の画面に進んだりしないように、少しの間タップを受けつけない
 let holdTo = 0;
 function hold(ms = 1200) { holdTo = performance.now() + ms; document.body.classList.add('hold'); setTimeout(() => { if (performance.now() >= holdTo - 20) document.body.classList.remove('hold'); }, ms); }
@@ -582,13 +610,13 @@ let wonDie = false;
 const giveDie = () => { if (S.dice < 5) { S.dice++; wonDie = true; } };
 const start0 = () => { gained = 0; wonDie = false; inGame = true; };
 function celebrate() { // 遊びのとちゅうではなく、終わったときにまとめてお祝いする
-  if (!pend.from && !pend.tr.length && !pend.it.length) return;
-  const d = $('#cel'), now = level().l, up = pend.from, t = pend.tr, it = pend.it, isNew = x => up && x[2] > up && x[2] <= now;
+  if (!pend.from && !pend.tr.length && !pend.it.length && !pend.hd.length) return;
+  const d = $('#cel'), now = level().l, up = pend.from, t = pend.tr, it = pend.it, hd = pend.hd, isNew = x => up && x[2] > up && x[2] <= now;
   const gift = [...AVS.filter(isNew).map(x => `<div>${ch(x[0])}なかま「${x[1]}」</div>`), ...COLS.filter(isNew).map(x => `<div><span class="chip" style="background:${x[0]}"></span>ふだの色「${x[1]}」</div>`), ...it.map(([k, g]) => `<div>${ch(k, '', {[g[2]]: g[0]})}装備「${g[1]}」</div>`)];
-  d.innerHTML = `<div class="petals" aria-hidden="true">${[...Array(22)].map((_, i) => `<i style="left:${i * 37 % 100}%;animation-delay:${-i * .37}s;background:${['#ffc4d4', '#f2b632', '#e2402f'][i % 3]}"></i>`).join('')}</div><div class="panel q">${up ? `<h2>レベル${now}になった！</h2>${hero()}` : it.length ? `<h2>${avName(it[0][0])}と もっと なかよしになった！</h2>` : '<h2>トロフィーをもらった！</h2>'}
+  d.innerHTML = `<div class="petals" aria-hidden="true">${[...Array(22)].map((_, i) => `<i style="left:${i * 37 % 100}%;animation-delay:${-i * .37}s;background:${['#ffc4d4', '#f2b632', '#e2402f'][i % 3]}"></i>`).join('')}</div><div class="panel q">${hd.map(h => `<div class="secret"><h2>かくれキャラ「${h[1]}」が あらわれた！</h2>${ch(h[0])}<p>「わたしの部屋」で、なかまにえらべるよ。</p></div>`).join('')}${up ? `<h2>レベル${now}になった！</h2>${hero()}` : it.length ? `<h2>${avName(it[0][0])}と もっと なかよしになった！</h2>` : t.length ? '<h2>トロフィーをもらった！</h2>' : ''}
 ${gift.length ? `<h3>ごほうび</h3><div class="gifts">${gift.join('')}</div>` : ''}${t.length ? `${up || it.length ? '<h3>トロフィーももらった！</h3>' : ''}<div class="gifts">${t.map(x => `<div>${cup(x, 1)}${x[2]}<span class="small">${x[3]}</span></div>`).join('')}</div>` : ''}
-<div class="row mid"><button class="btn main" id="c-ok">やったね！</button>${gift.length || t.length ? '<button class="btn" id="c-room" style="background:var(--soft)">わたしの部屋で見る</button>' : ''}</div></div>`;
-  pend.from = 0; pend.tr = []; pend.it = []; fan();
+<div class="row mid"><button class="btn main" id="c-ok">やったね！</button>${gift.length || t.length || hd.length ? '<button class="btn" id="c-room" style="background:var(--soft)">わたしの部屋で見る</button>' : ''}</div></div>`;
+  pend.from = 0; pend.tr = []; pend.it = []; pend.hd = []; fan();
   $('#c-ok').onclick = () => d.close(); if ($('#c-room')) $('#c-room').onclick = () => { d.close(); go('heya'); };
   if (!d.open) d.showModal(); d.scrollTop = 0; hold(800);
 }
@@ -597,10 +625,11 @@ function heya() {
   view('わたしの部屋', `<div class="panel me big-me">${hero()}<div class="stack" style="gap:10px"><h2>${esc(me().name)}の${avName(S.av)}</h2><p>${rank()[1]}</p>${xpBar()}${cBar(S.av)}</div></div>
 <div class="panel stack"><h3>${avName(S.av)}の装備</h3><p class="small">${avName(S.av)}といっしょに遊ぶと、なかよしレベルが上がって装備がふえるよ。タップで着がえよう。</p><div class="picks" id="y-eq">${GEAR[S.av].map(g => { const ok = g[3] <= clevel(S.av).l, on = S.eq[S.av]?.[g[2]] === g[0]; return `<button data-v="${g[0]}" aria-pressed="${on}" ${ok ? '' : 'disabled'}>${ch(S.av, '', {[g[2]]: g[0]})}${ok ? g[1] : '？？？'}<span class="small">${ok ? (on ? 'つけている' : {h: '頭', t: '手', b: 'うしろ'}[g[2]]) : `なかよし${g[3]}`}</span></button>`; }).join('')}</div>
 <h3>なかまをえらぶ</h3><div class="picks" id="y-av">${AVS.map(x => `<button data-v="${x[0]}" aria-pressed="${S.av === x[0]}" ${open(x) ? '' : 'disabled'}>${ch(x[0], '', S.eq[x[0]])}${open(x) ? x[1] : '？？？'}<span class="small">${open(x) ? `なかよし${clevel(x[0]).l}` : `レベル${x[2]}で会える`}</span></button>`).join('')}</div>
+<h3>かくれキャラ</h3><div class="picks" id="y-hid">${HID.filter((h, i) => !i || S.hid.usagi).map(h => { const on = S.hid[h[0]]; return `<button data-v="${h[0]}" aria-pressed="${S.av === h[0]}" ${on ? '' : 'disabled'}>${ch(h[0], on ? '' : 'sil', on ? S.eq[h[0]] : {})}${on ? h[1] : '？？？'}<span class="small">${on ? `なかよし${clevel(h[0]).l}` : `${h[2]}<br>${Math.min(h[4](), h[3])} / ${h[3]}`}</span></button>`; }).join('')}</div>
 <h3>ふだの色をえらぶ</h3><div class="picks" id="y-fc">${COLS.map((x, i) => `<button data-v="${i}" aria-pressed="${S.fc === i}" ${open(x) ? '' : 'disabled'}><span class="chip" style="background:${open(x) ? x[0] : '#b9b3c9'}"></span>${open(x) ? x[1] : `<span class="small">レベル${x[2]}でもらえる</span>`}</button>`).join('')}</div></div>
 <div class="panel stack"><div class="row"><h2 style="flex:1">トロフィー</h2><b>${n} / ${TROPHY.length}</b></div><div class="tros">${TROPHY.map(t => { const on = !!S.tr[t[0]], v = Math.min(t[6](), t[5]); return `<div class="${on ? '' : 'off'}">${cup(t, on)}<b>${t[2]}</b><span class="small">${t[3]}</span>${on ? `<span class="small">${S.tr[t[0]].replace(/-/g, '/')}</span>` : `<div class="bar"><i style="width:${v / t[5] * 100}%"></i></div><span class="small">${v} / ${t[5]}</span>`}</div>`; }).join('')}</div></div>`, 'home', 'heya');
   const on = (id, f) => $(id).onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; f(b.dataset.v); save(); paint(); beep(660, 880); const y = scrollY; heya(); scrollTo(0, y); $(`${id} [data-v="${b.dataset.v}"]`).focus({preventScroll: true}); };
-  on('#y-av', v => S.av = v); on('#y-fc', v => S.fc = +v);
+  on('#y-av', v => S.av = v); on('#y-hid', v => S.av = v); on('#y-fc', v => S.fc = +v);
   on('#y-eq', v => { const g = GEAR[S.av].find(g => g[0] === v), e = S.eq[S.av] ||= {}; if (e[g[2]] === v) delete e[g[2]]; else e[g[2]] = v; });
 }
 
@@ -1006,7 +1035,7 @@ const HELP = {
   heya: ['わたしの部屋', 'なかまを育てて、着がえさせよう。', () => [
     [ch('hime'), '<b>なかまをえらぶ。</b>レベルが上がると、新しいなかまに会えるよ。'],
     [ch('hime', '', {h: 'h1', t: 't1'}), '<b>いっしょに遊ぶと、なかよしレベルが上がる。</b>上がるのは、いま えらんでいる なかまだけ。'],
-    [ch('hime', '', {h: 'h2', t: 't2', b: 'b2'}), '<b>装備をもらって、タップで着がえ。</b>頭・手・うしろに、1つずつつけられるよ。']], '装備は、なかまごとに6こずつ。全部で36こあるよ。'],
+    [ch('hime', '', {h: 'h2', t: 't2', b: 'b2'}), '<b>装備をもらって、タップで着がえ。</b>頭・手・うしろに、1つずつつけられるよ。']], '装備は、なかまごとに6こずつ。全部で36こあるよ。なかまが全員そろうと、かくれキャラに会えるかも…？'],
 };
 function showHelp(k) {
   const d = $('#help'), [t, lead, steps, tip] = HELP[k]; pause();
